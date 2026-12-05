@@ -1,0 +1,5 @@
+Method,Paired Hit@5,Paired Hit@10,Latency (ms)
+Fixed + Hybrid,0.989,0.991,18.74268880300224
+Adaptive + Hybrid,0.988,0.991,25.981140593532473
+Fixed + Hybrid + Reranking,0.991,0.994,261.25392510322854
+Adaptive + Hybrid + Reranking,0.993,0.993,180.0583141935058

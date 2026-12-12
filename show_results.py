@@ -181,6 +181,8 @@ def print_hallucination_results():
     print("checks whether the evidence supports that reason.")
     print()
     print(pd.DataFrame(rows).to_string(index=False))
+    print()
+    print("Hallucination rate = (not supported + contradicted) / " + str(sample_size) + ".")
 
     hand_check = hallucination_file.get("judge_hand_check")
     if hand_check is not None:
@@ -189,7 +191,9 @@ def print_hallucination_results():
               hand_check["agreed"], "agreed,",
               hand_check["judge_too_strict"], "too strict,",
               hand_check["judge_too_lenient"], "too lenient.")
-        print("So the rates are approximate, but the gap between setups is reliable.")
+        print("So the exact rates are approximate. The large gap between No-RAG and the")
+        print("two setups with evidence is reliable, but the small gap between Gold abstract")
+        print("and Hybrid RAG is not.")
 
 
 def main():

@@ -1,0 +1,132 @@
+"""
+Unit tests for src/evaluation/answer_metrics.py.
+
+Run from the repo root:
+    python -m unittest discover tests
+"""
+
+import unittest
+
+from src.evaluation.answer_metrics import (
+    build_confusion_matrix,
+    calculate_accuracy,
+    calculate_all_metrics,
+    calculate_always_yes_accuracy,
+    calculate_label_metrics,
+    extract_label,
+    median_response_time,
+)
+
+
+def make_result(gold_answer, prediction, response_time_ms=100):
+    # Building a result in the same shape the pipeline saves
+    return {
+        "gold_answer": gold_answer,
+        "prediction": prediction,
+        "response_time_ms": response_time_ms,
+    }
+
+
+class TestExtractLabel(unittest.TestCase):
+
+    def test_reads_capitalised_answers(self):
+        self.assertEqual(extract_label("Yes"), "yes")
+        self.assertEqual(extract_label("No."), "no")
+        self.assertEqual(extract_label("Maybe"), "maybe")
+
+    def test_ignores_punctuation_and_markdown(self):
+        self.assertEqual(extract_label("**No**"), "no")
+        self.assertEqual(extract_label("Answer: yes!"), "yes")
+
+    def test_does_not_mistake_similar_words_for_no(self):
+        # "not" and "know" contain "no" but are not the answer
+        self.assertEqual(extract_label("I do not know"), "unknown")
+
+    def test_takes_the_first_label_in_the_text(self):
+        self.assertEqual(extract_label("Yes, not maybe"), "yes")
+
+    def test_empty_answer_is_unknown(self):
+        self.assertEqual(extract_label(""), "unknown")
+
+
+class TestAccuracy(unittest.TestCase):
+
+    def test_counts_correct_predictions(self):
+        results = [
+            make_result("yes", "yes"),
+            make_result("no", "yes"),
+            make_result("maybe", "maybe"),
+            make_result("no", "no"),
+        ]
+        self.assertEqual(calculate_accuracy(results), 0.75)
+
+    def test_always_yes_baseline(self):
+        results = [
+            make_result("yes", "no"),
+            make_result("yes", "no"),
+            make_result("no", "no"),
+            make_result("maybe", "no"),
+        ]
+        self.assertEqual(calculate_always_yes_accuracy(results), 0.5)
+
+    def test_empty_results_give_zero(self):
+        self.assertEqual(calculate_accuracy([]), 0.0)
+
+
+class TestLabelMetrics(unittest.TestCase):
+
+    def setUp(self):
+        # gold "no" twice: one caught, one missed as "yes"; "no" predicted once wrongly for a "yes"
+        self.results = [
+            make_result("no", "no"),
+            make_result("no", "yes"),
+            make_result("yes", "no"),
+            make_result("yes", "yes"),
+        ]
+
+    def test_precision_recall_f1_for_one_label(self):
+        metrics = calculate_label_metrics(self.results, "no")
+        self.assertEqual(metrics["precision"], 0.5)
+        self.assertEqual(metrics["recall"], 0.5)
+        self.assertEqual(metrics["f1"], 0.5)
+
+    def test_label_never_predicted_scores_zero(self):
+        # nothing predicted "maybe", so this must not divide by zero
+        metrics = calculate_label_metrics(self.results, "maybe")
+        self.assertEqual(metrics["precision"], 0.0)
+        self.assertEqual(metrics["recall"], 0.0)
+        self.assertEqual(metrics["f1"], 0.0)
+
+    def test_macro_f1_is_the_average_of_the_three_labels(self):
+        all_metrics, macro_f1 = calculate_all_metrics(self.results)
+        expected = (all_metrics["yes"]["f1"] + all_metrics["no"]["f1"] + all_metrics["maybe"]["f1"]) / 3
+        self.assertAlmostEqual(macro_f1, expected)
+        self.assertAlmostEqual(macro_f1, 1 / 3)
+
+
+class TestConfusionMatrixAndTime(unittest.TestCase):
+
+    def test_confusion_matrix_counts(self):
+        results = [
+            make_result("no", "yes"),
+            make_result("no", "yes"),
+            make_result("maybe", "unknown"),
+        ]
+        matrix = build_confusion_matrix(results)
+
+        # rows are gold answers, columns are predictions
+        self.assertEqual(matrix.loc["no", "yes"], 2)
+        self.assertEqual(matrix.loc["maybe", "unknown"], 1)
+        self.assertEqual(matrix.loc["yes", "yes"], 0)
+
+    def test_median_ignores_one_slow_call(self):
+        results = [
+            make_result("yes", "yes", 70),
+            make_result("yes", "yes", 80),
+            make_result("yes", "yes", 600),
+        ]
+        self.assertEqual(median_response_time(results), 80)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,983 @@
+{
+  "generated_at": "2026-12-13",
+  "settings": {
+    "mode": "explain",
+    "chunking": "adaptive",
+    "retrieval": "hybrid",
+    "rerank": true,
+    "top_k": 3,
+    "compare_no_rag": false
+  },
+  "examples": [
+    {
+      "pubid": "12121321",
+      "question": "Do mossy fibers release GABA?",
+      "results": {
+        "label": {
+          "question": "Do mossy fibers release GABA?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "yes",
+            "reason": "mossy fibers release GABA as evidenced by the study's findings where they showed intense immunoreactivity for the inhibitory neurotransmitter GABA."
+          },
+          "no_rag": {
+            "label": "maybe",
+            "reason": "Research findings on whether mossy fibers release GABA have been inconsistent and contradictory."
+          },
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "12121321",
+              "chunk_id": "pubmedqa_12121321_adaptive_256_chunk_0",
+              "passage": "Mossy fibers are the sole excitatory projection from dentate gyrus granule cells to the hippocampus, forming part of the trisynaptic hippocampal circuit. They undergo significant plasticity during epileptogenesis and have been implicated in seizure generation. Mossy fibers are a highly unusual projection in the mammalian brain; in addition to glutamate, they release adenosine, dynorphin, zinc, and possibly other peptides. Mossy fiber terminals also show intense immunoreactivity for the inhibitory neurotransmitter gamma-aminobutyric acid (GABA), and immunoreactivity for GAD67. The purpose of this review is to present physiologic evidence of GABA release by mossy fibers and its modulation by epileptic activity.",
+              "text": "Mossy fibers are the sole excitatory projection from dentate gyrus granule cells to the hippocampus, forming part of the trisynaptic hippocampal circuit. They undergo significant plasticity during epileptogenesis and have been implicated in seizure generation. Mossy fibers are a highly unusual projection in the mammalian brain; in addition to glutamate, they release adenosine, dynorphin, zinc, and possibly other peptides. Mossy fiber terminals also show intense immunoreactivity for the inhibitory neurotransmitter gamma-aminobutyric acid (GABA), and immunoreactivity for GAD67. The purpose of this review is to present physiologic evidence of GABA release by mossy fibers and its modulation by epileptic activity. We used hippocampal slices from 3- to 5-week-old guinea pigs and made whole-cell voltage clamp recordings from CA3 pyramidal cells. We placed stimulating electrodes in stratum granulosum and adjusted their position in order to recruit mossy fiber to CA3 projections. We have shown that electrical stimuli that recruit dentate granule cells elicit monosynaptic GABAA receptor-mediated synaptic signals in CA3 pyramidal neurons. These inhibitory signals satisfy the criteria that distinguish mossy fiber-CA3 synapses: high sensitivity to metabotropic glutamate-receptor agonists, facilitation during repetitive stimulation, and N-methyl-D-aspartate (NMDA) receptor-independent long-term potentiation.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.358221054077148
+            },
+            {
+              "rank": 2,
+              "doc_id": "24622801",
+              "chunk_id": "pubmedqa_24622801_adaptive_256_chunk_3",
+              "passage": "Complete release of all tested antibacterial compounds was observed in less than 96 hours. Bactericidal and antibiofilm effect of DAC hydrogel in combination with various antibacterials was shown in vitro. Approximately 80% of the hydrogel coating was retrieved on the implant after press-fit insertion.",
+              "text": "Implant-related infections represent one of the most severe complications in orthopaedics. A fast-resorbable, antibacterial-loaded hydrogel may reduce or prevent bacterial colonization and biofilm formation of implanted biomaterials.QUESTIONS/ We asked: (1) Is a fast-resorbable hydrogel able to deliver antibacterial compounds in vitro? (2) Can a hydrogel (alone or antibacterial-loaded) coating on implants reduce bacterial colonization? And (3) is intraoperative coating feasible and resistant to press-fit implant insertion? We tested the ability of Disposable Antibacterial Coating (DAC) hydrogel (Novagenit Srl, Mezzolombardo, Italy) to deliver antibacterial agents using spectrophotometry and a microbiologic assay. Antibacterial and antibiofilm activity were determined by broth microdilution and a crystal violet assay, respectively. Coating resistance to press-fit insertion was tested in rabbit tibias and human femurs. Complete release of all tested antibacterial compounds was observed in less than 96 hours. Bactericidal and antibiofilm effect of DAC hydrogel in combination with various antibacterials was shown in vitro. Approximately 80% of the hydrogel coating was retrieved on the implant after press-fit insertion.",
+              "score": 0.026742581090407176,
+              "rerank_score": -10.430660247802734
+            },
+            {
+              "rank": 3,
+              "doc_id": "25885219",
+              "chunk_id": "pubmedqa_25885219_adaptive_256_chunk_3",
+              "passage": "Brain AGAT (<0.01) and GAMT (<0.001) mRNA expression were also decreased at term.",
+              "text": "Pregnancy induces adaptations in maternal metabolism to meet the increased need for nutrients by the placenta and fetus. Creatine is an important intracellular metabolite obtained from the diet and also synthesised endogenously. Experimental evidence suggests that the fetus relies on a maternal supply of creatine for much of gestation. However, the impact of pregnancy on maternal creatine homeostasis is unclear. We hypothesise that alteration of maternal creatine homeostasis occurs during pregnancy to ensure adequate levels of this essential substrate are available for maternal tissues, the placenta and fetus. This study aimed to describe maternal creatine homeostasis from mid to late gestation in the precocial spiny mouse. Plasma creatine concentration and urinary excretion were measured from mid to late gestation in pregnant (n = 8) and age-matched virgin female spiny mice (n = 6). At term, body composition and organ weights were assessed and tissue total creatine content determined. mRNA expression of the creatine synthesising enzymes arginine:glycine amidinotransferase (AGAT) and guanidinoacetate methyltransferase (GAMT), and the creatine transporter (CrT1) were assessed by RT-qPCR. Protein expression of AGAT and GAMT was also assessed by western blot analysis. Plasma creatine and renal creatine excretion decreased significantly from mid to late gestation (P<0.001, P<0.05, respectively). Pregnancy resulted in increased lean tissue (P<0.01), kidney (P<0.01), liver (P<0.01) and heart (P<0.05) mass at term. CrT1 expression was increased in the heart (P<0.05) and skeletal muscle (P<0.05) at term compared to non-pregnant tissues, and creatine content of the heart (P<0.05) and kidney (P<0.001) were also increased at this time. CrT1 mRNA expression was down-regulated in the liver (<0.01) and brain (<0.01) of pregnant spiny mice at term. Renal AGAT mRNA (P<0.01) and protein (P<0.05) expression were both significantly up-regulated at term, with decreased expression of AGAT mRNA (<0.01) and GAMT protein (<0.05) observed in the term pregnant heart. Brain AGAT (<0.01) and GAMT (<0.001) mRNA expression were also decreased at term.",
+              "score": 0.0136986301369863,
+              "rerank_score": -11.095254898071289
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 449,
+            "generation_ms": 4634,
+            "total_ms": 5083
+          },
+          "reference": {
+            "pubid": "12121321",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        },
+        "explain": {
+          "question": "Do mossy fibers release GABA?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": "Yes, mossy fibers release GABA. In the reviewed abstract [1], it states that \"mossy fiber terminals also show intense immunoreactivity for the inhibitory neurotransmitter gamma-aminobutyric acid (GABA).",
+            "cited_ranks": [
+              1
+            ]
+          },
+          "no_rag": null,
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "12121321",
+              "chunk_id": "pubmedqa_12121321_adaptive_256_chunk_0",
+              "passage": "Mossy fibers are the sole excitatory projection from dentate gyrus granule cells to the hippocampus, forming part of the trisynaptic hippocampal circuit. They undergo significant plasticity during epileptogenesis and have been implicated in seizure generation. Mossy fibers are a highly unusual projection in the mammalian brain; in addition to glutamate, they release adenosine, dynorphin, zinc, and possibly other peptides. Mossy fiber terminals also show intense immunoreactivity for the inhibitory neurotransmitter gamma-aminobutyric acid (GABA), and immunoreactivity for GAD67. The purpose of this review is to present physiologic evidence of GABA release by mossy fibers and its modulation by epileptic activity.",
+              "text": "Mossy fibers are the sole excitatory projection from dentate gyrus granule cells to the hippocampus, forming part of the trisynaptic hippocampal circuit. They undergo significant plasticity during epileptogenesis and have been implicated in seizure generation. Mossy fibers are a highly unusual projection in the mammalian brain; in addition to glutamate, they release adenosine, dynorphin, zinc, and possibly other peptides. Mossy fiber terminals also show intense immunoreactivity for the inhibitory neurotransmitter gamma-aminobutyric acid (GABA), and immunoreactivity for GAD67. The purpose of this review is to present physiologic evidence of GABA release by mossy fibers and its modulation by epileptic activity. We used hippocampal slices from 3- to 5-week-old guinea pigs and made whole-cell voltage clamp recordings from CA3 pyramidal cells. We placed stimulating electrodes in stratum granulosum and adjusted their position in order to recruit mossy fiber to CA3 projections. We have shown that electrical stimuli that recruit dentate granule cells elicit monosynaptic GABAA receptor-mediated synaptic signals in CA3 pyramidal neurons. These inhibitory signals satisfy the criteria that distinguish mossy fiber-CA3 synapses: high sensitivity to metabotropic glutamate-receptor agonists, facilitation during repetitive stimulation, and N-methyl-D-aspartate (NMDA) receptor-independent long-term potentiation.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.358221054077148
+            },
+            {
+              "rank": 2,
+              "doc_id": "24622801",
+              "chunk_id": "pubmedqa_24622801_adaptive_256_chunk_3",
+              "passage": "Complete release of all tested antibacterial compounds was observed in less than 96 hours. Bactericidal and antibiofilm effect of DAC hydrogel in combination with various antibacterials was shown in vitro. Approximately 80% of the hydrogel coating was retrieved on the implant after press-fit insertion.",
+              "text": "Implant-related infections represent one of the most severe complications in orthopaedics. A fast-resorbable, antibacterial-loaded hydrogel may reduce or prevent bacterial colonization and biofilm formation of implanted biomaterials.QUESTIONS/ We asked: (1) Is a fast-resorbable hydrogel able to deliver antibacterial compounds in vitro? (2) Can a hydrogel (alone or antibacterial-loaded) coating on implants reduce bacterial colonization? And (3) is intraoperative coating feasible and resistant to press-fit implant insertion? We tested the ability of Disposable Antibacterial Coating (DAC) hydrogel (Novagenit Srl, Mezzolombardo, Italy) to deliver antibacterial agents using spectrophotometry and a microbiologic assay. Antibacterial and antibiofilm activity were determined by broth microdilution and a crystal violet assay, respectively. Coating resistance to press-fit insertion was tested in rabbit tibias and human femurs. Complete release of all tested antibacterial compounds was observed in less than 96 hours. Bactericidal and antibiofilm effect of DAC hydrogel in combination with various antibacterials was shown in vitro. Approximately 80% of the hydrogel coating was retrieved on the implant after press-fit insertion.",
+              "score": 0.026742581090407176,
+              "rerank_score": -10.430660247802734
+            },
+            {
+              "rank": 3,
+              "doc_id": "25885219",
+              "chunk_id": "pubmedqa_25885219_adaptive_256_chunk_3",
+              "passage": "Brain AGAT (<0.01) and GAMT (<0.001) mRNA expression were also decreased at term.",
+              "text": "Pregnancy induces adaptations in maternal metabolism to meet the increased need for nutrients by the placenta and fetus. Creatine is an important intracellular metabolite obtained from the diet and also synthesised endogenously. Experimental evidence suggests that the fetus relies on a maternal supply of creatine for much of gestation. However, the impact of pregnancy on maternal creatine homeostasis is unclear. We hypothesise that alteration of maternal creatine homeostasis occurs during pregnancy to ensure adequate levels of this essential substrate are available for maternal tissues, the placenta and fetus. This study aimed to describe maternal creatine homeostasis from mid to late gestation in the precocial spiny mouse. Plasma creatine concentration and urinary excretion were measured from mid to late gestation in pregnant (n = 8) and age-matched virgin female spiny mice (n = 6). At term, body composition and organ weights were assessed and tissue total creatine content determined. mRNA expression of the creatine synthesising enzymes arginine:glycine amidinotransferase (AGAT) and guanidinoacetate methyltransferase (GAMT), and the creatine transporter (CrT1) were assessed by RT-qPCR. Protein expression of AGAT and GAMT was also assessed by western blot analysis. Plasma creatine and renal creatine excretion decreased significantly from mid to late gestation (P<0.001, P<0.05, respectively). Pregnancy resulted in increased lean tissue (P<0.01), kidney (P<0.01), liver (P<0.01) and heart (P<0.05) mass at term. CrT1 expression was increased in the heart (P<0.05) and skeletal muscle (P<0.05) at term compared to non-pregnant tissues, and creatine content of the heart (P<0.05) and kidney (P<0.001) were also increased at this time. CrT1 mRNA expression was down-regulated in the liver (<0.01) and brain (<0.01) of pregnant spiny mice at term. Renal AGAT mRNA (P<0.01) and protein (P<0.05) expression were both significantly up-regulated at term, with decreased expression of AGAT mRNA (<0.01) and GAMT protein (<0.05) observed in the term pregnant heart. Brain AGAT (<0.01) and GAMT (<0.001) mRNA expression were also decreased at term.",
+              "score": 0.0136986301369863,
+              "rerank_score": -11.095254898071289
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 155,
+            "generation_ms": 2655,
+            "total_ms": 2810
+          },
+          "reference": {
+            "pubid": "12121321",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "pubid": "21689015",
+      "question": "Can dogs prime autistic children for therapy?",
+      "results": {
+        "label": {
+          "question": "Can dogs prime autistic children for therapy?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "yes",
+            "reason": "the research results support the idea that dogs can prime autistic children for therapy."
+          },
+          "no_rag": {
+            "label": "maybe",
+            "reason": "Research findings on whether dogs can prime autistic children for therapy have been mixed and inconclusive."
+          },
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "21689015",
+              "chunk_id": "pubmedqa_21689015_adaptive_256_chunk_0",
+              "passage": "Canine-assisted therapy has been receiving growing attention as a means of aiding children with autism spectrum disorder (ASD). Yet, only limited studies have been done and a great deal of literature related to this intervention is anecdotal. The present study aims at providing additional quantitative evidence on the potential of dogs to positively modulate the behavior of children with ASD.SETTINGS/",
+              "text": "Canine-assisted therapy has been receiving growing attention as a means of aiding children with autism spectrum disorder (ASD). Yet, only limited studies have been done and a great deal of literature related to this intervention is anecdotal. The present study aims at providing additional quantitative evidence on the potential of dogs to positively modulate the behavior of children with ASD.SETTINGS/ A 12-year-old boy diagnosed with ASD was exposed, at his usual treatment location (the Portuguese Association for Developmental Disorders and Autism at Vila Nova de Gaia, Portugal), to the following treatment conditions: (1) one-to-one structured activities with a therapist assisted by a certified therapy dog, and (2) one-to-one structured activities with the same therapist alone (as a control). To accurately assess differences in the behavior of the participant between these treatment conditions, the therapist followed a strict research protocol. The behavior of the participant was continuously video-recorded during both treatment conditions for further analysis and comparison. Treatment outcomes: In the presence of the dog, the participant exhibited more frequent and longer durations of positive behaviors (such as smiling and positive physical contacting) as well as less frequent and shorter durations of negative behaviors (such as aggressive manifestations).",
+              "score": 0.03278688524590164,
+              "rerank_score": 3.9411516189575195
+            },
+            {
+              "rank": 2,
+              "doc_id": "27896825",
+              "chunk_id": "pubmedqa_27896825_adaptive_256_chunk_2",
+              "passage": "Seventy-three children with WDTC treated between 2004 and 2015.",
+              "text": "Current guidelines recommend total thyroidectomy for nearly all children with well-differentiated thyroid cancer (WDTC). These guidelines, however, derive from older data accrued prior to current high-resolution imaging. We speculate that there is a subpopulation of children who may be adequately treated with lobectomy. Retrospective analysis of prospectively maintained database. Seventy-three children with WDTC treated between 2004 and 2015. We applied two different risk-stratification criteria to this population. First, we determined the number of patients meeting American Thyroid Association (ATA) 'low-risk' criteria, defined as disease grossly confined to the thyroid with either N0/Nx or incidental microscopic N1a disease. Second, we defined a set of 'very-low-risk' histopathological criteria, comprising unifocal tumours ≤4 cm without predefined high-risk factors, and determined the proportion of patients that met these criteria. Twenty-seven (37%) males and 46 (63%) females were included in this study, with a mean age of 13·4 years. Ipsilateral- and contralateral multifocality were identified in 27 (37·0%) and 19 (26·0%) of specimens. Thirty-seven (51%) patients had lymph node metastasis (N1a = 18/N1b = 19). Pre-operative ultrasound identified all cases with clinically significant nodal disease. Of the 73 patients, 39 (53·4%) met ATA low-risk criteria and 16 (21·9%) met 'very-low-risk' criteria. All 'very-low-risk' patients demonstrated excellent response to initial therapy without persistence/recurrence after a mean follow-up of 36·4 months.",
+              "score": 0.024080267558528427,
+              "rerank_score": -9.729986190795898
+            },
+            {
+              "rank": 3,
+              "doc_id": "17279467",
+              "chunk_id": "pubmedqa_17279467_adaptive_256_chunk_0",
+              "passage": "Cyclical pamidronate therapy in a 2-year-old child with skeletal fragility resulted in remodelling of vertebral fractures and improvement in bone mineral density (BMD) at distal radial and spinal sites. The BMD at both sites decreased precipitously within 24 months of stopping treatment, raising the question as to whether bisphosphonates can be stopped in a growing child with skeletal fragility.",
+              "text": "Cyclical pamidronate therapy in a 2-year-old child with skeletal fragility resulted in remodelling of vertebral fractures and improvement in bone mineral density (BMD) at distal radial and spinal sites. The BMD at both sites decreased precipitously within 24 months of stopping treatment, raising the question as to whether bisphosphonates can be stopped in a growing child with skeletal fragility. At age 23 months, a male toddler sustained a low trauma fracture of his right femur. Skeletal radiographs revealed generalised osteopenia with multiple vertebral body fractures. He was diagnosed with type IV osteogenesis imperfecta; however, no mutations were found in COL1A1 or COL1A2 genes. This case report presents bone densitometry data before, during and after bisphosphonate treatment. Axial QCT was main outcome from 2 years of age; DXA and pQCT were taken after age 5. QCT confirmed that he had low spinal trabecular volumetric BMD (Z-score -2.4). After 4 years of treatment his vertebral fractures had been remodelled and all bone densitometry values (QCT, DXA and pQCT) were within normal range and therefore treatment was discontinued. Shortly after this he suffered stress fractures of his left mid tibia and at the sclerotic metaphyseal line corresponding to his first APD treatment. He had marked reduction in spinal trabecular and distal radial vBMD; change in BMAD was less marked.",
+              "score": 0.014285714285714285,
+              "rerank_score": -9.84152889251709
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 156,
+            "generation_ms": 5423,
+            "total_ms": 5579
+          },
+          "reference": {
+            "pubid": "21689015",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        },
+        "explain": {
+          "question": "Can dogs prime autistic children for therapy?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": "Yes, according to Abstract [1], exposure to a therapy dog while undergoing one-to-one structured activities with a therapist led to increased frequency and duration of positive behaviors such as smiling and physical contact, alongside reduced occurrences of negative behaviors like aggression, among a 12-year-old boy diagnosed with autism spectrum disorder (ASD). This suggests that dogs might serve as an effective tool in enhancing therapeutic interventions for children with ASD.",
+            "cited_ranks": [
+              1
+            ]
+          },
+          "no_rag": null,
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "21689015",
+              "chunk_id": "pubmedqa_21689015_adaptive_256_chunk_0",
+              "passage": "Canine-assisted therapy has been receiving growing attention as a means of aiding children with autism spectrum disorder (ASD). Yet, only limited studies have been done and a great deal of literature related to this intervention is anecdotal. The present study aims at providing additional quantitative evidence on the potential of dogs to positively modulate the behavior of children with ASD.SETTINGS/",
+              "text": "Canine-assisted therapy has been receiving growing attention as a means of aiding children with autism spectrum disorder (ASD). Yet, only limited studies have been done and a great deal of literature related to this intervention is anecdotal. The present study aims at providing additional quantitative evidence on the potential of dogs to positively modulate the behavior of children with ASD.SETTINGS/ A 12-year-old boy diagnosed with ASD was exposed, at his usual treatment location (the Portuguese Association for Developmental Disorders and Autism at Vila Nova de Gaia, Portugal), to the following treatment conditions: (1) one-to-one structured activities with a therapist assisted by a certified therapy dog, and (2) one-to-one structured activities with the same therapist alone (as a control). To accurately assess differences in the behavior of the participant between these treatment conditions, the therapist followed a strict research protocol. The behavior of the participant was continuously video-recorded during both treatment conditions for further analysis and comparison. Treatment outcomes: In the presence of the dog, the participant exhibited more frequent and longer durations of positive behaviors (such as smiling and positive physical contacting) as well as less frequent and shorter durations of negative behaviors (such as aggressive manifestations).",
+              "score": 0.03278688524590164,
+              "rerank_score": 3.9411516189575195
+            },
+            {
+              "rank": 2,
+              "doc_id": "27896825",
+              "chunk_id": "pubmedqa_27896825_adaptive_256_chunk_2",
+              "passage": "Seventy-three children with WDTC treated between 2004 and 2015.",
+              "text": "Current guidelines recommend total thyroidectomy for nearly all children with well-differentiated thyroid cancer (WDTC). These guidelines, however, derive from older data accrued prior to current high-resolution imaging. We speculate that there is a subpopulation of children who may be adequately treated with lobectomy. Retrospective analysis of prospectively maintained database. Seventy-three children with WDTC treated between 2004 and 2015. We applied two different risk-stratification criteria to this population. First, we determined the number of patients meeting American Thyroid Association (ATA) 'low-risk' criteria, defined as disease grossly confined to the thyroid with either N0/Nx or incidental microscopic N1a disease. Second, we defined a set of 'very-low-risk' histopathological criteria, comprising unifocal tumours ≤4 cm without predefined high-risk factors, and determined the proportion of patients that met these criteria. Twenty-seven (37%) males and 46 (63%) females were included in this study, with a mean age of 13·4 years. Ipsilateral- and contralateral multifocality were identified in 27 (37·0%) and 19 (26·0%) of specimens. Thirty-seven (51%) patients had lymph node metastasis (N1a = 18/N1b = 19). Pre-operative ultrasound identified all cases with clinically significant nodal disease. Of the 73 patients, 39 (53·4%) met ATA low-risk criteria and 16 (21·9%) met 'very-low-risk' criteria. All 'very-low-risk' patients demonstrated excellent response to initial therapy without persistence/recurrence after a mean follow-up of 36·4 months.",
+              "score": 0.024080267558528427,
+              "rerank_score": -9.729986190795898
+            },
+            {
+              "rank": 3,
+              "doc_id": "17279467",
+              "chunk_id": "pubmedqa_17279467_adaptive_256_chunk_0",
+              "passage": "Cyclical pamidronate therapy in a 2-year-old child with skeletal fragility resulted in remodelling of vertebral fractures and improvement in bone mineral density (BMD) at distal radial and spinal sites. The BMD at both sites decreased precipitously within 24 months of stopping treatment, raising the question as to whether bisphosphonates can be stopped in a growing child with skeletal fragility.",
+              "text": "Cyclical pamidronate therapy in a 2-year-old child with skeletal fragility resulted in remodelling of vertebral fractures and improvement in bone mineral density (BMD) at distal radial and spinal sites. The BMD at both sites decreased precipitously within 24 months of stopping treatment, raising the question as to whether bisphosphonates can be stopped in a growing child with skeletal fragility. At age 23 months, a male toddler sustained a low trauma fracture of his right femur. Skeletal radiographs revealed generalised osteopenia with multiple vertebral body fractures. He was diagnosed with type IV osteogenesis imperfecta; however, no mutations were found in COL1A1 or COL1A2 genes. This case report presents bone densitometry data before, during and after bisphosphonate treatment. Axial QCT was main outcome from 2 years of age; DXA and pQCT were taken after age 5. QCT confirmed that he had low spinal trabecular volumetric BMD (Z-score -2.4). After 4 years of treatment his vertebral fractures had been remodelled and all bone densitometry values (QCT, DXA and pQCT) were within normal range and therefore treatment was discontinued. Shortly after this he suffered stress fractures of his left mid tibia and at the sclerotic metaphyseal line corresponding to his first APD treatment. He had marked reduction in spinal trabecular and distal radial vBMD; change in BMAD was less marked.",
+              "score": 0.014285714285714285,
+              "rerank_score": -9.84152889251709
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 138,
+            "generation_ms": 3326,
+            "total_ms": 3464
+          },
+          "reference": {
+            "pubid": "21689015",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "pubid": "17051586",
+      "question": "Can folic acid protect against congenital heart defects in Down syndrome?",
+      "results": {
+        "label": {
+          "question": "Can folic acid protect against congenital heart defects in Down syndrome?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "no",
+            "reason": "The research results indicate that there is no protective effect of folic acid on congenital heart anomalies among Down syndrome (DS) children."
+          },
+          "no_rag": {
+            "label": "maybe",
+            "reason": "Research findings on the relationship between folic acid supplementation and congenital heart defects in individuals with Down syndrome have been inconsistent."
+          },
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "17051586",
+              "chunk_id": "pubmedqa_17051586_adaptive_256_chunk_0",
+              "passage": "Several studies have suggested a protective effect of folic acid (FA) on congenital heart anomalies. Down syndrome (DS) infants are known to have a high frequency of heart anomalies. Not all children with DS suffer from heart anomalies, which raises the question whether maternal factors might affect the risk of these anomalies. Our objectives were to investigate whether first-trimester FA use protects against heart anomalies among DS children.",
+              "text": "Several studies have suggested a protective effect of folic acid (FA) on congenital heart anomalies. Down syndrome (DS) infants are known to have a high frequency of heart anomalies. Not all children with DS suffer from heart anomalies, which raises the question whether maternal factors might affect the risk of these anomalies. Our objectives were to investigate whether first-trimester FA use protects against heart anomalies among DS children. Women with liveborn DS children participating in the Slone Epidemiology Center Birth Defects Study between 1976 and 1997 were included. We performed case-control analyses using DS, with heart anomalies as cases and DS, without heart anomalies as controls. Subanalyses were performed for defects that have been associated with FA in non-DS populations (conotruncal, ventricular septal [VSD]) and for those that are associated with DS (ostium secundum type atrial septal defects [ASD]and endocardial cushion defects [ECD]). Exposure was defined as the use of any FA-containing product for an average of at least 4 days per week during the first 12 weeks of pregnancy, whereas no exposure was defined as no use of FA in these 12 weeks. Of the 223 cases, 110 (49%) were exposed versus 84 (46%) of the 184 controls. After adjustment for possible confounders, no protective effect of FA was found on heart anomalies overall (OR 0.95, 95% CI: 0.61-1.47) nor separately for conotruncal defects, VSDs, ASDs, or ECDs.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.995772361755371
+            },
+            {
+              "rank": 2,
+              "doc_id": "11035130",
+              "chunk_id": "pubmedqa_11035130_adaptive_256_chunk_0",
+              "passage": "It is postulated that some aspects of methotrexate toxicity may be related to its action as an anti-folate. Folic acid (FA) is often given as an adjunct to methotrexate therapy, but there is no conclusive proof that it decreases the toxicity of methotrexate and there is a theoretical risk that it may decrease the efficacy of methotrexate.",
+              "text": "It is postulated that some aspects of methotrexate toxicity may be related to its action as an anti-folate. Folic acid (FA) is often given as an adjunct to methotrexate therapy, but there is no conclusive proof that it decreases the toxicity of methotrexate and there is a theoretical risk that it may decrease the efficacy of methotrexate. To look at the effect of stopping FA supplementation in UK rheumatoid arthritis (RA) patients established on methotrexate<20 mg weekly and FA 5 mg daily, to report all toxicity (including absolute changes in haematological and liver enzyme indices) and to report changes in the efficacy of methotrexate. In a prospective, randomized, double-blind, placebo-controlled study, 75 patients who were established on methotrexate<20 mg weekly and FA 5 mg daily were asked to stop their FA and were randomized to one of two groups: placebo or FA 5 mg daily. Patients were evaluated for treatment toxicity and efficacy before entry and then at intervals of 3 months for 1 yr. Overall, 25 (33%) patients concluded the study early, eight (21%) in the group remaining on FA and 17 (46%) in the placebo group (P = 0.02). Two patients in the placebo group discontinued because of neutropenia. At 9 months there was an increased incidence of nausea in the placebo group (45 vs. 7%, P = 0.001). The placebo group had significantly lower disease activity on a few of the variables measured, but these were probably not of clinical significance.",
+              "score": 0.02964254577157803,
+              "rerank_score": -6.204330921173096
+            },
+            {
+              "rank": 3,
+              "doc_id": "17606778",
+              "chunk_id": "pubmedqa_17606778_adaptive_256_chunk_0",
+              "passage": "Complex regional pain syndrome type I is treated symptomatically. A protective effect of vitamin C (ascorbic acid) has been reported previously. A dose-response study was designed to evaluate its effect in patients with wrist fractures.",
+              "text": "Complex regional pain syndrome type I is treated symptomatically. A protective effect of vitamin C (ascorbic acid) has been reported previously. A dose-response study was designed to evaluate its effect in patients with wrist fractures. In a double-blind, prospective, multicenter trial, 416 patients with 427 wrist fractures were randomly allocated to treatment with placebo or treatment with 200, 500, or 1500 mg of vitamin C daily for fifty days. The effect of gender, age, fracture type, and cast-related complaints on the occurrence of complex regional pain syndrome was analyzed. Three hundred and seventeen patients with 328 fractures were randomized to receive vitamin C, and ninety-nine patients with ninety-nine fractures were randomized to receive a placebo. The prevalence of complex regional pain syndrome was 2.4% (eight of 328) in the vitamin C group and 10.1% (ten of ninety-nine) in the placebo group (p=0.002); all of the affected patients were elderly women. Analysis of the different doses of vitamin C showed that the prevalence of complex regional pain syndrome was 4.2% (four of ninety-six) in the 200-mg group (relative risk, 0.41; 95% confidence interval, 0.13 to 1.27), 1.8% (two of 114) in the 500-mg group (relative risk, 0.17; 95% confidence interval, 0.04 to 0.77), and 1.7% (two of 118) in the 1500-mg group (relative risk, 0.17; 95% confidence interval, 0.04 to 0.75). Early cast-related complaints predicted the development of complex regional pain syndrome (relative risk, 5.35; 95% confidence interval, 2.13 to 13.42).",
+              "score": 0.027809742999616416,
+              "rerank_score": -8.037951469421387
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 160,
+            "generation_ms": 5482,
+            "total_ms": 5642
+          },
+          "reference": {
+            "pubid": "17051586",
+            "gold_answer": "no",
+            "gold_doc_rank": 1
+          }
+        },
+        "explain": {
+          "question": "Can folic acid protect against congenital heart defects in Down syndrome?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": "The abstract [1] does not provide evidence to support the claim that folic acid can protect against congenital heart defects specifically in Down syndrome individuals. The study did find no protective effect of folic acid on heart anomalies overall or for specific types of heart defects such as conotruncal defects, VSDs, ASDs, or ECDs.",
+            "cited_ranks": [
+              1
+            ]
+          },
+          "no_rag": null,
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "17051586",
+              "chunk_id": "pubmedqa_17051586_adaptive_256_chunk_0",
+              "passage": "Several studies have suggested a protective effect of folic acid (FA) on congenital heart anomalies. Down syndrome (DS) infants are known to have a high frequency of heart anomalies. Not all children with DS suffer from heart anomalies, which raises the question whether maternal factors might affect the risk of these anomalies. Our objectives were to investigate whether first-trimester FA use protects against heart anomalies among DS children.",
+              "text": "Several studies have suggested a protective effect of folic acid (FA) on congenital heart anomalies. Down syndrome (DS) infants are known to have a high frequency of heart anomalies. Not all children with DS suffer from heart anomalies, which raises the question whether maternal factors might affect the risk of these anomalies. Our objectives were to investigate whether first-trimester FA use protects against heart anomalies among DS children. Women with liveborn DS children participating in the Slone Epidemiology Center Birth Defects Study between 1976 and 1997 were included. We performed case-control analyses using DS, with heart anomalies as cases and DS, without heart anomalies as controls. Subanalyses were performed for defects that have been associated with FA in non-DS populations (conotruncal, ventricular septal [VSD]) and for those that are associated with DS (ostium secundum type atrial septal defects [ASD]and endocardial cushion defects [ECD]). Exposure was defined as the use of any FA-containing product for an average of at least 4 days per week during the first 12 weeks of pregnancy, whereas no exposure was defined as no use of FA in these 12 weeks. Of the 223 cases, 110 (49%) were exposed versus 84 (46%) of the 184 controls. After adjustment for possible confounders, no protective effect of FA was found on heart anomalies overall (OR 0.95, 95% CI: 0.61-1.47) nor separately for conotruncal defects, VSDs, ASDs, or ECDs.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.995772361755371
+            },
+            {
+              "rank": 2,
+              "doc_id": "11035130",
+              "chunk_id": "pubmedqa_11035130_adaptive_256_chunk_0",
+              "passage": "It is postulated that some aspects of methotrexate toxicity may be related to its action as an anti-folate. Folic acid (FA) is often given as an adjunct to methotrexate therapy, but there is no conclusive proof that it decreases the toxicity of methotrexate and there is a theoretical risk that it may decrease the efficacy of methotrexate.",
+              "text": "It is postulated that some aspects of methotrexate toxicity may be related to its action as an anti-folate. Folic acid (FA) is often given as an adjunct to methotrexate therapy, but there is no conclusive proof that it decreases the toxicity of methotrexate and there is a theoretical risk that it may decrease the efficacy of methotrexate. To look at the effect of stopping FA supplementation in UK rheumatoid arthritis (RA) patients established on methotrexate<20 mg weekly and FA 5 mg daily, to report all toxicity (including absolute changes in haematological and liver enzyme indices) and to report changes in the efficacy of methotrexate. In a prospective, randomized, double-blind, placebo-controlled study, 75 patients who were established on methotrexate<20 mg weekly and FA 5 mg daily were asked to stop their FA and were randomized to one of two groups: placebo or FA 5 mg daily. Patients were evaluated for treatment toxicity and efficacy before entry and then at intervals of 3 months for 1 yr. Overall, 25 (33%) patients concluded the study early, eight (21%) in the group remaining on FA and 17 (46%) in the placebo group (P = 0.02). Two patients in the placebo group discontinued because of neutropenia. At 9 months there was an increased incidence of nausea in the placebo group (45 vs. 7%, P = 0.001). The placebo group had significantly lower disease activity on a few of the variables measured, but these were probably not of clinical significance.",
+              "score": 0.02964254577157803,
+              "rerank_score": -6.204330921173096
+            },
+            {
+              "rank": 3,
+              "doc_id": "17606778",
+              "chunk_id": "pubmedqa_17606778_adaptive_256_chunk_0",
+              "passage": "Complex regional pain syndrome type I is treated symptomatically. A protective effect of vitamin C (ascorbic acid) has been reported previously. A dose-response study was designed to evaluate its effect in patients with wrist fractures.",
+              "text": "Complex regional pain syndrome type I is treated symptomatically. A protective effect of vitamin C (ascorbic acid) has been reported previously. A dose-response study was designed to evaluate its effect in patients with wrist fractures. In a double-blind, prospective, multicenter trial, 416 patients with 427 wrist fractures were randomly allocated to treatment with placebo or treatment with 200, 500, or 1500 mg of vitamin C daily for fifty days. The effect of gender, age, fracture type, and cast-related complaints on the occurrence of complex regional pain syndrome was analyzed. Three hundred and seventeen patients with 328 fractures were randomized to receive vitamin C, and ninety-nine patients with ninety-nine fractures were randomized to receive a placebo. The prevalence of complex regional pain syndrome was 2.4% (eight of 328) in the vitamin C group and 10.1% (ten of ninety-nine) in the placebo group (p=0.002); all of the affected patients were elderly women. Analysis of the different doses of vitamin C showed that the prevalence of complex regional pain syndrome was 4.2% (four of ninety-six) in the 200-mg group (relative risk, 0.41; 95% confidence interval, 0.13 to 1.27), 1.8% (two of 114) in the 500-mg group (relative risk, 0.17; 95% confidence interval, 0.04 to 0.77), and 1.7% (two of 118) in the 1500-mg group (relative risk, 0.17; 95% confidence interval, 0.04 to 0.75). Early cast-related complaints predicted the development of complex regional pain syndrome (relative risk, 5.35; 95% confidence interval, 2.13 to 13.42).",
+              "score": 0.027809742999616416,
+              "rerank_score": -8.037951469421387
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 144,
+            "generation_ms": 3221,
+            "total_ms": 3365
+          },
+          "reference": {
+            "pubid": "17051586",
+            "gold_answer": "no",
+            "gold_doc_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "pubid": "23414523",
+      "question": "Does binge drinking during early pregnancy increase the risk of psychomotor deficits?",
+      "results": {
+        "label": {
+          "question": "Does binge drinking during early pregnancy increase the risk of psychomotor deficits?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "no",
+            "reason": "binge drinking during early pregnancy does not appear to increase the risk of psychomotor deficits as evidenced by the absence of any significant associations found in the study examining the effects of binge alcohol consumption on child motor function at age 5."
+          },
+          "no_rag": {
+            "label": "maybe",
+            "reason": "Research findings on binge drinking during early pregnancy and its impact on psychomotor development are mixed."
+          },
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "23414523",
+              "chunk_id": "pubmedqa_23414523_adaptive_256_chunk_0",
+              "passage": "The potential effects of binge drinking during pregnancy on child motor function have only been assessed in a few, small studies. We aimed to examine the effects of binge alcohol consumption during early pregnancy, including number of binge episodes and timing of binge drinking, on child motor function at age 5.",
+              "text": "The potential effects of binge drinking during pregnancy on child motor function have only been assessed in a few, small studies. We aimed to examine the effects of binge alcohol consumption during early pregnancy, including number of binge episodes and timing of binge drinking, on child motor function at age 5. We performed a prospective follow-up study of 678 women and their children sampled from the Danish National Birth Cohort based on maternal alcohol consumption during pregnancy. At 5 years of age, the children were tested with the Movement Assessment Battery for Children. Parental education, maternal IQ, prenatal maternal smoking, the child's age at testing, sex of child, and tester were considered core confounders, while the full model also controlled for prenatal maternal average alcohol intake, maternal age and prepregnancy body mass index, parity, home environment, postnatal parental smoking, health status, participation in organized sport, and indicators for hearing and vision impairment. There were no systematic or significant differences in motor function between children of mothers reporting isolated episodes of binge drinking and children of mothers with no binge episodes. No association was observed with respect to the number of binge episodes (maximum of 12) and timing of binge drinking.",
+              "score": 0.03278688524590164,
+              "rerank_score": 4.201234340667725
+            },
+            {
+              "rank": 2,
+              "doc_id": "21880023",
+              "chunk_id": "pubmedqa_21880023_adaptive_256_chunk_0",
+              "passage": "To study whether exercise during pregnancy reduces the risk of postnatal depression.",
+              "text": "To study whether exercise during pregnancy reduces the risk of postnatal depression. Randomized controlled trial. Trondheim and Stavanger University Hospitals, Norway. Eight hundred and fifty-five pregnant women were randomized to intervention or control groups. The intervention was a 12 week exercise program, including aerobic and strengthening exercises, conducted between week 20 and 36 of pregnancy. One weekly group session was led by physiotherapists, and home exercises were encouraged twice a week. Control women received regular antenatal care. Edinburgh Postnatal Depression Scale (EPDS) completed three months after birth. Scores of 10 or more and 13 or more suggested probable minor and major depression, respectively. Fourteen of 379 (3.7%) women in the intervention group and 17 of 340 (5.0%) in the control group had an EPDS score of ≥10 (p=0.46), and four of 379 (1.2%) women in the intervention group and eight of 340 (2.4%) in the control group had an EPDS score of ≥13 (p=0.25). Among women who did not exercise prior to pregnancy, two of 100 (2.0%) women in the intervention group and nine of 95 (9.5%) in the control group had an EPDS score of ≥10 (p=0.03).",
+              "score": 0.030798389007344232,
+              "rerank_score": -3.8347675800323486
+            },
+            {
+              "rank": 3,
+              "doc_id": "8017535",
+              "chunk_id": "pubmedqa_8017535_adaptive_256_chunk_0",
+              "passage": "This study was undertaken to examine whether use of alcohol, cigarettes, marijuana, cocaine, and other illicit drugs is related to the likelihood of sexual behaviors that increase risk for human immunodeficiency virus (HIV) infection among youth.",
+              "text": "This study was undertaken to examine whether use of alcohol, cigarettes, marijuana, cocaine, and other illicit drugs is related to the likelihood of sexual behaviors that increase risk for human immunodeficiency virus (HIV) infection among youth. The 1990 national Youth Risk Behavior Survey was used to collect self-reported information about a broad range of health risk behaviors from a representative sample of 11,631 high school students in the United States. Students who reported no substance use were least likely to report having had sexual intercourse, having had four or more sex partners, and not having used a condom at last sexual intercourse. Adjusted for age, sex, and race/ethnicity, odds ratios for each of these sexual risk behaviors were greatest among students who had used marijuana, cocaine, or other illicit drugs. Students who had used only alcohol or cigarettes had smaller but still significant increases in the likelihood of having had sexual intercourse and of having had four or more sex partners.",
+              "score": 0.01722753485655887,
+              "rerank_score": -5.346390724182129
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 157,
+            "generation_ms": 4393,
+            "total_ms": 4550
+          },
+          "reference": {
+            "pubid": "23414523",
+            "gold_answer": "no",
+            "gold_doc_rank": 1
+          }
+        },
+        "explain": {
+          "question": "Does binge drinking during early pregnancy increase the risk of psychomotor deficits?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": "No, binge drinking during early pregnancy does not appear to significantly increase the risk of psychomotor deficits as measured by the Movement Assessment Battery for Children at age 5. The study found no difference in motor function between children whose mothers experienced isolated episodes of binge drinking compared to those without any binge episodes. Additionally, there was no association observed regarding the number of binge episodes or the timing of binge drinking. However, this conclusion should be interpreted cautiously due to the limited scope of the study focusing solely on motor function outcomes.",
+            "cited_ranks": []
+          },
+          "no_rag": null,
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "23414523",
+              "chunk_id": "pubmedqa_23414523_adaptive_256_chunk_0",
+              "passage": "The potential effects of binge drinking during pregnancy on child motor function have only been assessed in a few, small studies. We aimed to examine the effects of binge alcohol consumption during early pregnancy, including number of binge episodes and timing of binge drinking, on child motor function at age 5.",
+              "text": "The potential effects of binge drinking during pregnancy on child motor function have only been assessed in a few, small studies. We aimed to examine the effects of binge alcohol consumption during early pregnancy, including number of binge episodes and timing of binge drinking, on child motor function at age 5. We performed a prospective follow-up study of 678 women and their children sampled from the Danish National Birth Cohort based on maternal alcohol consumption during pregnancy. At 5 years of age, the children were tested with the Movement Assessment Battery for Children. Parental education, maternal IQ, prenatal maternal smoking, the child's age at testing, sex of child, and tester were considered core confounders, while the full model also controlled for prenatal maternal average alcohol intake, maternal age and prepregnancy body mass index, parity, home environment, postnatal parental smoking, health status, participation in organized sport, and indicators for hearing and vision impairment. There were no systematic or significant differences in motor function between children of mothers reporting isolated episodes of binge drinking and children of mothers with no binge episodes. No association was observed with respect to the number of binge episodes (maximum of 12) and timing of binge drinking.",
+              "score": 0.03278688524590164,
+              "rerank_score": 4.201234340667725
+            },
+            {
+              "rank": 2,
+              "doc_id": "21880023",
+              "chunk_id": "pubmedqa_21880023_adaptive_256_chunk_0",
+              "passage": "To study whether exercise during pregnancy reduces the risk of postnatal depression.",
+              "text": "To study whether exercise during pregnancy reduces the risk of postnatal depression. Randomized controlled trial. Trondheim and Stavanger University Hospitals, Norway. Eight hundred and fifty-five pregnant women were randomized to intervention or control groups. The intervention was a 12 week exercise program, including aerobic and strengthening exercises, conducted between week 20 and 36 of pregnancy. One weekly group session was led by physiotherapists, and home exercises were encouraged twice a week. Control women received regular antenatal care. Edinburgh Postnatal Depression Scale (EPDS) completed three months after birth. Scores of 10 or more and 13 or more suggested probable minor and major depression, respectively. Fourteen of 379 (3.7%) women in the intervention group and 17 of 340 (5.0%) in the control group had an EPDS score of ≥10 (p=0.46), and four of 379 (1.2%) women in the intervention group and eight of 340 (2.4%) in the control group had an EPDS score of ≥13 (p=0.25). Among women who did not exercise prior to pregnancy, two of 100 (2.0%) women in the intervention group and nine of 95 (9.5%) in the control group had an EPDS score of ≥10 (p=0.03).",
+              "score": 0.030798389007344232,
+              "rerank_score": -3.8347675800323486
+            },
+            {
+              "rank": 3,
+              "doc_id": "8017535",
+              "chunk_id": "pubmedqa_8017535_adaptive_256_chunk_0",
+              "passage": "This study was undertaken to examine whether use of alcohol, cigarettes, marijuana, cocaine, and other illicit drugs is related to the likelihood of sexual behaviors that increase risk for human immunodeficiency virus (HIV) infection among youth.",
+              "text": "This study was undertaken to examine whether use of alcohol, cigarettes, marijuana, cocaine, and other illicit drugs is related to the likelihood of sexual behaviors that increase risk for human immunodeficiency virus (HIV) infection among youth. The 1990 national Youth Risk Behavior Survey was used to collect self-reported information about a broad range of health risk behaviors from a representative sample of 11,631 high school students in the United States. Students who reported no substance use were least likely to report having had sexual intercourse, having had four or more sex partners, and not having used a condom at last sexual intercourse. Adjusted for age, sex, and race/ethnicity, odds ratios for each of these sexual risk behaviors were greatest among students who had used marijuana, cocaine, or other illicit drugs. Students who had used only alcohol or cigarettes had smaller but still significant increases in the likelihood of having had sexual intercourse and of having had four or more sex partners.",
+              "score": 0.01722753485655887,
+              "rerank_score": -5.346390724182129
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 147,
+            "generation_ms": 3810,
+            "total_ms": 3957
+          },
+          "reference": {
+            "pubid": "23414523",
+            "gold_answer": "no",
+            "gold_doc_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "pubid": "23347337",
+      "question": "Is intensive chemotherapy safe for rural cancer patients?",
+      "results": {
+        "label": {
+          "question": "Is intensive chemotherapy safe for rural cancer patients?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "yes",
+            "reason": "the research results support the idea that intensive chemotherapy is generally safe for rural cancer patients when administered at the same doses as urban patients."
+          },
+          "no_rag": {
+            "label": "maybe",
+            "reason": "Research findings on the safety of intensive chemotherapy for rural cancer patients have been mixed and inconclusive."
+          },
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "23347337",
+              "chunk_id": "pubmedqa_23347337_adaptive_256_chunk_0",
+              "passage": "To provide equality of cancer care to rural patients, Townsville Cancer Centre administers intensive chemotherapy regimens to rural patients with node-positive breast and metastatic colorectal cancers at the same doses as urban patients. Side-effects were usually managed by rural general practitioners locally.AIM: The aim is to determine the safety of this practice by comparing the profile of serious adverse events and dose intensities between urban and rural patients at the Townsville Cancer Centre.",
+              "text": "To provide equality of cancer care to rural patients, Townsville Cancer Centre administers intensive chemotherapy regimens to rural patients with node-positive breast and metastatic colorectal cancers at the same doses as urban patients. Side-effects were usually managed by rural general practitioners locally.AIM: The aim is to determine the safety of this practice by comparing the profile of serious adverse events and dose intensities between urban and rural patients at the Townsville Cancer Centre. A retrospective audit was conducted in patients with metastatic colorectal and node-positive breast cancers during a 24-month period. Fisher's exact test was used for analysis. Rurality was determined as per rural, remote and metropolitan classification. Of the 121 patients included, 70 and 51 patients had breast and colon cancers respectively. The urban versus rural patient split among all patients, breast and colorectal cancer subgroups was 68 versus 53, 43 versus 27 and 25 versus 26 respectively. A total of 421 cycles was given with dose intensity of>95% for breast cancer in both groups (P>0.05). Rate of febrile neutropenia was 9.3% versus 7.4% (P = 0.56). For XELOX, rate of diarrhoea was 20% versus 19% (P = 0.66) and rate of vomiting was 20% versus 11% (P = 0.11). Only two patients were transferred to Townsville for admission. No toxic death occurred in either group.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.20879077911377
+            },
+            {
+              "rank": 2,
+              "doc_id": "26561905",
+              "chunk_id": "pubmedqa_26561905_adaptive_256_chunk_4",
+              "passage": "Teleoncology model for managing cancer patients in rural towns.",
+              "text": "To compare the dose intensity and toxicity profiles for patients undergoing chemotherapy at the Townsville Cancer Centre (TCC), a tertiary cancer centre in northern Queensland, with those for patients treated in Mount Isa, supervised by the same medical oncologists via teleoncology. A quasi-experimental design comparing two patient groups. TCC and Mount Isa Hospital, which both operate under the auspices of the Townsville Teleoncology Network (TTN). Eligible patients who received chemotherapy at TCC or Mt Isa Hospital between 1 May 2007 and 30 April 2012. Teleoncology model for managing cancer patients in rural towns. Dose intensity (doses, number of cycles and lines of treatment) and toxicity rates (rate of serious side effects, hospital admissions and mortality). Over 5 years, 89 patients received a total of 626 cycles of various chemotherapy regimens in Mount Isa. During the same period, 117 patients who received a total of 799 cycles of chemotherapy at TCC were eligible for inclusion in the comparison group. There were no significant differences between the Mount Isa and TCC patients in most demographic characteristics, mean numbers of treatment cycles, dose intensities, proportions of side effects, and hospital admissions. There were no toxicity-related deaths in either group.",
+              "score": 0.031054405392392875,
+              "rerank_score": 0.03725314512848854
+            },
+            {
+              "rank": 3,
+              "doc_id": "12419743",
+              "chunk_id": "pubmedqa_12419743_adaptive_256_chunk_0",
+              "passage": "To determine whether patients with high-risk metastatic breast cancer draw benefit from combination chemotherapy as first-line treatment.",
+              "text": "To determine whether patients with high-risk metastatic breast cancer draw benefit from combination chemotherapy as first-line treatment. A total of 260 women with measurable metastatic breast cancer fulfilling high-risk criteria, previously untreated with chemotherapy for their metastatic disease, were randomized to receive either mitoxantrone 12 mg/m(2) or the combination of fluorouracil 500 mg/m(2), epirubicin 50 mg/m(2) and cyclophosphamide 500 mg/m(2) (FEC) every 3 weeks. Treatment was continued until complete remission plus two cycles, or until disease progression. In the case of partial remission or stable disease, treatment was stopped after 12 cycles. Second-line treatment was vindesine, mitomycin and prednisolone. Gain from treatment was estimated using a modified Brunner's score composed of time to progression, patients' rating of the treatment benefit, alopecia, vomiting and performance status. After recruitment from 1992 to 1997 and observation from 1997 to 1999, the final evaluation showed that single-agent treatment with mitoxantrone does not differ significantly from combination treatment with FEC in terms of response, objective remission rate, remission duration, time to response, time to best response, time to progression or overall survival. There was, however, a significant difference in gain from treatment using a modified Brunner's score favoring the single-agent treatment arm. There was no evidence that any subgroup would fare better with combination treatment.",
+              "score": 0.029418126757516764,
+              "rerank_score": -4.91194486618042
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 136,
+            "generation_ms": 6800,
+            "total_ms": 6936
+          },
+          "reference": {
+            "pubid": "23347337",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        },
+        "explain": {
+          "question": "Is intensive chemotherapy safe for rural cancer patients?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": "Yes, the study found that the safety of intensive chemotherapy regimens administered to rural patients at the Townsville Cancer Centre was comparable to that of urban patients. The study analyzed serious adverse events and dose intensities over a 24-month period and did not observe significant differences between the two groups. Additionally, there were no toxic deaths reported in either group.",
+            "cited_ranks": []
+          },
+          "no_rag": null,
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "23347337",
+              "chunk_id": "pubmedqa_23347337_adaptive_256_chunk_0",
+              "passage": "To provide equality of cancer care to rural patients, Townsville Cancer Centre administers intensive chemotherapy regimens to rural patients with node-positive breast and metastatic colorectal cancers at the same doses as urban patients. Side-effects were usually managed by rural general practitioners locally.AIM: The aim is to determine the safety of this practice by comparing the profile of serious adverse events and dose intensities between urban and rural patients at the Townsville Cancer Centre.",
+              "text": "To provide equality of cancer care to rural patients, Townsville Cancer Centre administers intensive chemotherapy regimens to rural patients with node-positive breast and metastatic colorectal cancers at the same doses as urban patients. Side-effects were usually managed by rural general practitioners locally.AIM: The aim is to determine the safety of this practice by comparing the profile of serious adverse events and dose intensities between urban and rural patients at the Townsville Cancer Centre. A retrospective audit was conducted in patients with metastatic colorectal and node-positive breast cancers during a 24-month period. Fisher's exact test was used for analysis. Rurality was determined as per rural, remote and metropolitan classification. Of the 121 patients included, 70 and 51 patients had breast and colon cancers respectively. The urban versus rural patient split among all patients, breast and colorectal cancer subgroups was 68 versus 53, 43 versus 27 and 25 versus 26 respectively. A total of 421 cycles was given with dose intensity of>95% for breast cancer in both groups (P>0.05). Rate of febrile neutropenia was 9.3% versus 7.4% (P = 0.56). For XELOX, rate of diarrhoea was 20% versus 19% (P = 0.66) and rate of vomiting was 20% versus 11% (P = 0.11). Only two patients were transferred to Townsville for admission. No toxic death occurred in either group.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.20879077911377
+            },
+            {
+              "rank": 2,
+              "doc_id": "26561905",
+              "chunk_id": "pubmedqa_26561905_adaptive_256_chunk_4",
+              "passage": "Teleoncology model for managing cancer patients in rural towns.",
+              "text": "To compare the dose intensity and toxicity profiles for patients undergoing chemotherapy at the Townsville Cancer Centre (TCC), a tertiary cancer centre in northern Queensland, with those for patients treated in Mount Isa, supervised by the same medical oncologists via teleoncology. A quasi-experimental design comparing two patient groups. TCC and Mount Isa Hospital, which both operate under the auspices of the Townsville Teleoncology Network (TTN). Eligible patients who received chemotherapy at TCC or Mt Isa Hospital between 1 May 2007 and 30 April 2012. Teleoncology model for managing cancer patients in rural towns. Dose intensity (doses, number of cycles and lines of treatment) and toxicity rates (rate of serious side effects, hospital admissions and mortality). Over 5 years, 89 patients received a total of 626 cycles of various chemotherapy regimens in Mount Isa. During the same period, 117 patients who received a total of 799 cycles of chemotherapy at TCC were eligible for inclusion in the comparison group. There were no significant differences between the Mount Isa and TCC patients in most demographic characteristics, mean numbers of treatment cycles, dose intensities, proportions of side effects, and hospital admissions. There were no toxicity-related deaths in either group.",
+              "score": 0.031054405392392875,
+              "rerank_score": 0.03725314512848854
+            },
+            {
+              "rank": 3,
+              "doc_id": "12419743",
+              "chunk_id": "pubmedqa_12419743_adaptive_256_chunk_0",
+              "passage": "To determine whether patients with high-risk metastatic breast cancer draw benefit from combination chemotherapy as first-line treatment.",
+              "text": "To determine whether patients with high-risk metastatic breast cancer draw benefit from combination chemotherapy as first-line treatment. A total of 260 women with measurable metastatic breast cancer fulfilling high-risk criteria, previously untreated with chemotherapy for their metastatic disease, were randomized to receive either mitoxantrone 12 mg/m(2) or the combination of fluorouracil 500 mg/m(2), epirubicin 50 mg/m(2) and cyclophosphamide 500 mg/m(2) (FEC) every 3 weeks. Treatment was continued until complete remission plus two cycles, or until disease progression. In the case of partial remission or stable disease, treatment was stopped after 12 cycles. Second-line treatment was vindesine, mitomycin and prednisolone. Gain from treatment was estimated using a modified Brunner's score composed of time to progression, patients' rating of the treatment benefit, alopecia, vomiting and performance status. After recruitment from 1992 to 1997 and observation from 1997 to 1999, the final evaluation showed that single-agent treatment with mitoxantrone does not differ significantly from combination treatment with FEC in terms of response, objective remission rate, remission duration, time to response, time to best response, time to progression or overall survival. There was, however, a significant difference in gain from treatment using a modified Brunner's score favoring the single-agent treatment arm. There was no evidence that any subgroup would fare better with combination treatment.",
+              "score": 0.029418126757516764,
+              "rerank_score": -4.91194486618042
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 149,
+            "generation_ms": 2540,
+            "total_ms": 2689
+          },
+          "reference": {
+            "pubid": "23347337",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "pubid": "20497880",
+      "question": "Is transurethral catheterisation the ideal method of bladder drainage?",
+      "results": {
+        "label": {
+          "question": "Is transurethral catheterisation the ideal method of bladder drainage?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "no",
+            "reason": "Transurethral catheterization may cause significant discomfort and increase the risk of urinary tract infections, leading to lower patient satisfaction scores compared to other methods like suprapubic catheterization."
+          },
+          "no_rag": {
+            "label": "maybe",
+            "reason": "Transurethral catheterization may be effective for certain conditions but has limitations such as potential discomfort and risk of urethral injury, making it less ideal compared to other methods like suprapubic catheterization or indwelling catheters."
+          },
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "20497880",
+              "chunk_id": "pubmedqa_20497880_adaptive_256_chunk_0",
+              "passage": "Bladder catheterisation is a routine part of major abdominal surgery. Transurethral catheterisation is the most common method of bladder drainage but is also notorious for its discomfort and increased risk of urinary tract infection. The present study aimed to establish patient satisfaction with transurethral catheterisation and to assess the incidence of clinically significant urinary tract infections after transurethral catheterisation through survey.",
+              "text": "Bladder catheterisation is a routine part of major abdominal surgery. Transurethral catheterisation is the most common method of bladder drainage but is also notorious for its discomfort and increased risk of urinary tract infection. The present study aimed to establish patient satisfaction with transurethral catheterisation and to assess the incidence of clinically significant urinary tract infections after transurethral catheterisation through survey. All patients who underwent major open abdominal surgery between October 2006 and December 2008 and required standard transurethral bladder catheterisation, were asked to participate in the study. Fifty patients were recruited. Male patients were more dissatisfied than their female counterparts with transurethral catheterisation (satisfaction score: 4.18/10 vs. 2.75/10; p = 0.05). Male patients had more than double the score for pain at the urinary meatus with the catheter in situ (p =0.012) and during urine catheter removal (p = 0.013). Half the patients in the study also had symptoms of urinary tract infection after catheter removal.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.307642936706543
+            },
+            {
+              "rank": 2,
+              "doc_id": "19913785",
+              "chunk_id": "pubmedqa_19913785_adaptive_256_chunk_0",
+              "passage": "Little is known about whether a routinely inserted endoscopic nasobiliary drainage (ENBD) tube improves the clinical course in patients with choledocholithiasis-induced acute cholangitis after clearance of choledocholithiasis.",
+              "text": "Little is known about whether a routinely inserted endoscopic nasobiliary drainage (ENBD) tube improves the clinical course in patients with choledocholithiasis-induced acute cholangitis after clearance of choledocholithiasis. The aim of this study was to investigate the need for ENBD on the clinical outcomes of patients with acute cholangitis undergoing endoscopic clearance of common bile duct (CBD) stones. Prospective, randomized study. Tertiary referral center. A total of 104 patients with choledocholithiasis-induced acute cholangitis who underwent primary endoscopic treatment were compared according to insertion of an ENBD tube (51 in the ENBD group and 53 in the no-ENBD group). Insertion of an ENBD tube after clearance of CBD stones. Recurrence of cholangitis and length of hospital stay after clearance of CBD stones. Baseline clinical characteristics were similar between both groups. There were no significant differences in the recurrence rate of cholangitis at 24 weeks (3.9% for the ENBD group vs 3.8% for the no-ENBD group at 24 weeks; P = .99) and length of hospital stay (7.9 days [standard error = 1.2] for the ENBD group vs 7.9 days [standard error = 0.7]for the no-ENBD group; P = .98). However, procedure time was longer (26.2 [SE = 1.8] minutes vs 22.7 [SE = 1.0]minutes, respectively; P = .01) and the discomfort score was higher (4.9 [SE = 0.4] vs 2.8 [SE = 0.3], respectively; P = .02) in the ENBD group than in the no-ENBD group. Single-center study.",
+              "score": 0.015151515151515152,
+              "rerank_score": -5.046675682067871
+            },
+            {
+              "rank": 3,
+              "doc_id": "11799314",
+              "chunk_id": "pubmedqa_11799314_adaptive_256_chunk_1",
+              "passage": "We present the case of a 45-year-old female, with unresectable gallbladder carcinoma, grade IV, histologically diagnosed during laparotomy. The patient was treated with palliative intent with percutaneous transhepatic biliary drainage. Furthermore, she received external radiotherapy by (60)Co, using a three-field technique (anterior-posterior and right lateral). The total dose was 3,000 cGy in 10 fractions, with 300 cGy per fraction, 5 days weekly.",
+              "text": "Gallbladder carcinoma is characterized by delayed diagnosis, ineffective treatment and poor prognosis. Surgical resection has been thought to be the treatment of choice, while the role of radiotherapy as adjuvant or palliative treatment has not been fully clarified in the literature. We present the case of a 45-year-old female, with unresectable gallbladder carcinoma, grade IV, histologically diagnosed during laparotomy. The patient was treated with palliative intent with percutaneous transhepatic biliary drainage. Furthermore, she received external radiotherapy by (60)Co, using a three-field technique (anterior-posterior and right lateral). The total dose was 3,000 cGy in 10 fractions, with 300 cGy per fraction, 5 days weekly. The patient showed clinico-laboratory improvement and was discharged with a permanent percutaneous transhepatic endoprosthesis. During follow-up (10 and 12 months postirradiation), abdominal CTs showed no local extension of the tumor, while the patient had a good performance status. So far, 1 year after the diagnosis of gallbladder cancer she is still alive.",
+              "score": 0.010416666666666666,
+              "rerank_score": -6.620822906494141
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 153,
+            "generation_ms": 3559,
+            "total_ms": 3712
+          },
+          "reference": {
+            "pubid": "20497880",
+            "gold_answer": "no",
+            "gold_doc_rank": 1
+          }
+        },
+        "explain": {
+          "question": "Is transurethral catheterisation the ideal method of bladder drainage?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": "The abstract [1] suggests that male patients may have lower satisfaction with transurethral catheterization due to greater discomfort and increased risk of urinary tract infection. Additionally, half of the patients experienced symptoms of urinary tract infection after catheter removal. This indicates that there might be some dissatisfaction among male patients regarding the comfort and safety aspects of transurethral catheterization. However, the abstract does not provide clear evidence supporting the claim that transurethral catheterization is the ideal method of bladder drainage. It highlights potential drawbacks such as discomfort and infection risks, which could suggest that alternative methods might offer better overall patient experience and outcomes. Therefore, based solely on these abstracts, we cannot definitively conclude that transurethral catheterization is the ideal method of bladder drainage. More comprehensive studies would be needed to make such a determination.",
+            "cited_ranks": [
+              1
+            ]
+          },
+          "no_rag": null,
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "20497880",
+              "chunk_id": "pubmedqa_20497880_adaptive_256_chunk_0",
+              "passage": "Bladder catheterisation is a routine part of major abdominal surgery. Transurethral catheterisation is the most common method of bladder drainage but is also notorious for its discomfort and increased risk of urinary tract infection. The present study aimed to establish patient satisfaction with transurethral catheterisation and to assess the incidence of clinically significant urinary tract infections after transurethral catheterisation through survey.",
+              "text": "Bladder catheterisation is a routine part of major abdominal surgery. Transurethral catheterisation is the most common method of bladder drainage but is also notorious for its discomfort and increased risk of urinary tract infection. The present study aimed to establish patient satisfaction with transurethral catheterisation and to assess the incidence of clinically significant urinary tract infections after transurethral catheterisation through survey. All patients who underwent major open abdominal surgery between October 2006 and December 2008 and required standard transurethral bladder catheterisation, were asked to participate in the study. Fifty patients were recruited. Male patients were more dissatisfied than their female counterparts with transurethral catheterisation (satisfaction score: 4.18/10 vs. 2.75/10; p = 0.05). Male patients had more than double the score for pain at the urinary meatus with the catheter in situ (p =0.012) and during urine catheter removal (p = 0.013). Half the patients in the study also had symptoms of urinary tract infection after catheter removal.",
+              "score": 0.03278688524590164,
+              "rerank_score": 8.307642936706543
+            },
+            {
+              "rank": 2,
+              "doc_id": "19913785",
+              "chunk_id": "pubmedqa_19913785_adaptive_256_chunk_0",
+              "passage": "Little is known about whether a routinely inserted endoscopic nasobiliary drainage (ENBD) tube improves the clinical course in patients with choledocholithiasis-induced acute cholangitis after clearance of choledocholithiasis.",
+              "text": "Little is known about whether a routinely inserted endoscopic nasobiliary drainage (ENBD) tube improves the clinical course in patients with choledocholithiasis-induced acute cholangitis after clearance of choledocholithiasis. The aim of this study was to investigate the need for ENBD on the clinical outcomes of patients with acute cholangitis undergoing endoscopic clearance of common bile duct (CBD) stones. Prospective, randomized study. Tertiary referral center. A total of 104 patients with choledocholithiasis-induced acute cholangitis who underwent primary endoscopic treatment were compared according to insertion of an ENBD tube (51 in the ENBD group and 53 in the no-ENBD group). Insertion of an ENBD tube after clearance of CBD stones. Recurrence of cholangitis and length of hospital stay after clearance of CBD stones. Baseline clinical characteristics were similar between both groups. There were no significant differences in the recurrence rate of cholangitis at 24 weeks (3.9% for the ENBD group vs 3.8% for the no-ENBD group at 24 weeks; P = .99) and length of hospital stay (7.9 days [standard error = 1.2] for the ENBD group vs 7.9 days [standard error = 0.7]for the no-ENBD group; P = .98). However, procedure time was longer (26.2 [SE = 1.8] minutes vs 22.7 [SE = 1.0]minutes, respectively; P = .01) and the discomfort score was higher (4.9 [SE = 0.4] vs 2.8 [SE = 0.3], respectively; P = .02) in the ENBD group than in the no-ENBD group. Single-center study.",
+              "score": 0.015151515151515152,
+              "rerank_score": -5.046675682067871
+            },
+            {
+              "rank": 3,
+              "doc_id": "11799314",
+              "chunk_id": "pubmedqa_11799314_adaptive_256_chunk_1",
+              "passage": "We present the case of a 45-year-old female, with unresectable gallbladder carcinoma, grade IV, histologically diagnosed during laparotomy. The patient was treated with palliative intent with percutaneous transhepatic biliary drainage. Furthermore, she received external radiotherapy by (60)Co, using a three-field technique (anterior-posterior and right lateral). The total dose was 3,000 cGy in 10 fractions, with 300 cGy per fraction, 5 days weekly.",
+              "text": "Gallbladder carcinoma is characterized by delayed diagnosis, ineffective treatment and poor prognosis. Surgical resection has been thought to be the treatment of choice, while the role of radiotherapy as adjuvant or palliative treatment has not been fully clarified in the literature. We present the case of a 45-year-old female, with unresectable gallbladder carcinoma, grade IV, histologically diagnosed during laparotomy. The patient was treated with palliative intent with percutaneous transhepatic biliary drainage. Furthermore, she received external radiotherapy by (60)Co, using a three-field technique (anterior-posterior and right lateral). The total dose was 3,000 cGy in 10 fractions, with 300 cGy per fraction, 5 days weekly. The patient showed clinico-laboratory improvement and was discharged with a permanent percutaneous transhepatic endoprosthesis. During follow-up (10 and 12 months postirradiation), abdominal CTs showed no local extension of the tumor, while the patient had a good performance status. So far, 1 year after the diagnosis of gallbladder cancer she is still alive.",
+              "score": 0.010416666666666666,
+              "rerank_score": -6.620822906494141
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 152,
+            "generation_ms": 5948,
+            "total_ms": 6100
+          },
+          "reference": {
+            "pubid": "20497880",
+            "gold_answer": "no",
+            "gold_doc_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "pubid": "25432938",
+      "question": "Did Chile's traffic law reform push police enforcement?",
+      "results": {
+        "label": {
+          "question": "Did Chile's traffic law reform push police enforcement?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "yes",
+            "reason": "Chile's traffic law reform pushed police enforcement."
+          },
+          "no_rag": {
+            "label": "maybe",
+            "reason": "The research results on Chile's traffic law reform suggest that while there was an increase in police presence and enforcement after the reforms were implemented, this did not necessarily lead to significant improvements in road safety outcomes such as reduced accidents or fatalities."
+          },
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "25432938",
+              "chunk_id": "pubmedqa_25432938_adaptive_256_chunk_0",
+              "passage": "The objective of the current study is to determine to what extent the reduction of Chile's traffic fatalities and injuries during 2000-2012 was related to the police traffic enforcement increment registered after the introduction of its 2005 traffic law reform.",
+              "text": "The objective of the current study is to determine to what extent the reduction of Chile's traffic fatalities and injuries during 2000-2012 was related to the police traffic enforcement increment registered after the introduction of its 2005 traffic law reform. A unique dataset with assembled information from public institutions and analyses based on ordinary least square and robust random effects models was carried out. Dependent variables were traffic fatality and severe injury rates per population and vehicle fleet. Independent variables were: (1) presence of new national traffic law; (2) police officers per population; (3) number of traffic tickets per police officer; and (4) interaction effect of number of traffic tickets per police officer with traffic law reform. Oil prices, alcohol consumption, proportion of male population 15-24 years old, unemployment, road infrastructure investment, years' effects and regions' effects represented control variables. Empirical estimates from instrumental variables suggest that the enactment of the traffic law reform in interaction with number of traffic tickets per police officer is significantly associated with a decrease of 8% in traffic fatalities and 7% in severe injuries. Piecewise regression model results for the 2007-2012 period suggest that police traffic enforcement reduced traffic fatalities by 59% and severe injuries by 37%.",
+              "score": 0.03278688524590164,
+              "rerank_score": 6.548244476318359
+            },
+            {
+              "rank": 2,
+              "doc_id": "24652474",
+              "chunk_id": "pubmedqa_24652474_adaptive_256_chunk_2",
+              "passage": "This was a cross-sectional study.",
+              "text": "Adhesive capsulitis is often difficult to diagnose in its early stage and to differentiate from other common shoulder disorders. The aim of this study was to validate any or all of the 8 clinical identifiers of early-stage primary/idiopathic adhesive capsulitis established in an earlier Delphi study. This was a cross-sectional study. Sixty-four patients diagnosed with early-stage adhesive capsulitis by a physical therapist or medical practitioner were included in the study. Eight active and 8 passive shoulder movements and visual analog scale pain scores for each movement were recorded prior to and immediately following an intra-articular injection of corticosteroid and local anesthetic. Using the local anesthetic as the reference standard, pain relief of ≥70% for passive external rotation was deemed a positive anesthetic response (PAR). Sixteen participants (25%) demonstrated a PAR. Univariate logistic regression identified that of the proposed identifiers, global loss of passive range of movement (odds ratio [OR]=0.26, P=.03), pain at the end of range of all measured active movements (OR=0.06, P=.02), and global loss of passive glenohumeral movements (OR=0.23, P=.02) were associated with a PAR. Following stepwise removal of the variables, pain at the end of range of all measured active movements remained the only identifier but was associated with reduced odds of a PAR. The lack of a recognized reference standard for diagnosing early-stage adhesive capsulitis remains problematic in all related research.",
+              "score": 0.009009009009009009,
+              "rerank_score": -10.388477325439453
+            },
+            {
+              "rank": 3,
+              "doc_id": "25103647",
+              "chunk_id": "pubmedqa_25103647_adaptive_256_chunk_1",
+              "passage": "Cross-sectional survey.",
+              "text": "To examine whether government-funded, low-income vision care programs improve use of eye care services by low-income individuals in Canada. Cross-sectional survey. 27,375 white respondents to the Canadian Community Health Survey (CCHS) Healthy Aging 2008/2009. Government-funded, low-income vision care programs were reviewed. The amount of assistance provided was compared with professional fee schedules for general/routine eye examinations and market prices for eyeglasses. The utilization of eye care providers was derived from the CCHS. To receive low-income vision care assistance, individuals must be in receipt of social assistance. Criteria for receiving social assistance are stringent. The Canadian Financial Capability Survey revealed that 7.9% of Canadians aged 45 to 64 years and 5.5% aged ≥65 years received social assistance in 2009. The CCHS found in 2008/2009 that 12.5% of citizens aged 45 to 64 years and 13.2% of those aged ≥65 years had difficulty paying for basic expenses such as food. In 5 provinces, low-income vision care assistance fully covers a general/routine eye examination. In the remainder, the assistance provided is insufficient for a general/routine eye examination. The assistance for eyeglasses is inadequate in 5 provinces, requiring out-of-pocket copayments. Among middle-aged whites who self-reported not having glaucoma, cataracts, diabetes, or vision problems not corrected by lenses, utilization of eye care providers was 28.1% among those with financial difficulty versus 41.9% among those without (p<0.05), giving a prevalence ratio 0.68 (95% CI 0.57-0.80) adjusted for age, sex and education.",
+              "score": 0.008928571428571428,
+              "rerank_score": -10.60653018951416
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 145,
+            "generation_ms": 6083,
+            "total_ms": 6228
+          },
+          "reference": {
+            "pubid": "25432938",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        },
+        "explain": {
+          "question": "Did Chile's traffic law reform push police enforcement?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": "Yes, according to the study [1], the enactment of Chile's traffic law reform was significantly associated with a decrease in traffic fatalities and severe injuries, likely due to increased police traffic enforcement.",
+            "cited_ranks": [
+              1
+            ]
+          },
+          "no_rag": null,
+          "weak_evidence": false,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "25432938",
+              "chunk_id": "pubmedqa_25432938_adaptive_256_chunk_0",
+              "passage": "The objective of the current study is to determine to what extent the reduction of Chile's traffic fatalities and injuries during 2000-2012 was related to the police traffic enforcement increment registered after the introduction of its 2005 traffic law reform.",
+              "text": "The objective of the current study is to determine to what extent the reduction of Chile's traffic fatalities and injuries during 2000-2012 was related to the police traffic enforcement increment registered after the introduction of its 2005 traffic law reform. A unique dataset with assembled information from public institutions and analyses based on ordinary least square and robust random effects models was carried out. Dependent variables were traffic fatality and severe injury rates per population and vehicle fleet. Independent variables were: (1) presence of new national traffic law; (2) police officers per population; (3) number of traffic tickets per police officer; and (4) interaction effect of number of traffic tickets per police officer with traffic law reform. Oil prices, alcohol consumption, proportion of male population 15-24 years old, unemployment, road infrastructure investment, years' effects and regions' effects represented control variables. Empirical estimates from instrumental variables suggest that the enactment of the traffic law reform in interaction with number of traffic tickets per police officer is significantly associated with a decrease of 8% in traffic fatalities and 7% in severe injuries. Piecewise regression model results for the 2007-2012 period suggest that police traffic enforcement reduced traffic fatalities by 59% and severe injuries by 37%.",
+              "score": 0.03278688524590164,
+              "rerank_score": 6.548244476318359
+            },
+            {
+              "rank": 2,
+              "doc_id": "24652474",
+              "chunk_id": "pubmedqa_24652474_adaptive_256_chunk_2",
+              "passage": "This was a cross-sectional study.",
+              "text": "Adhesive capsulitis is often difficult to diagnose in its early stage and to differentiate from other common shoulder disorders. The aim of this study was to validate any or all of the 8 clinical identifiers of early-stage primary/idiopathic adhesive capsulitis established in an earlier Delphi study. This was a cross-sectional study. Sixty-four patients diagnosed with early-stage adhesive capsulitis by a physical therapist or medical practitioner were included in the study. Eight active and 8 passive shoulder movements and visual analog scale pain scores for each movement were recorded prior to and immediately following an intra-articular injection of corticosteroid and local anesthetic. Using the local anesthetic as the reference standard, pain relief of ≥70% for passive external rotation was deemed a positive anesthetic response (PAR). Sixteen participants (25%) demonstrated a PAR. Univariate logistic regression identified that of the proposed identifiers, global loss of passive range of movement (odds ratio [OR]=0.26, P=.03), pain at the end of range of all measured active movements (OR=0.06, P=.02), and global loss of passive glenohumeral movements (OR=0.23, P=.02) were associated with a PAR. Following stepwise removal of the variables, pain at the end of range of all measured active movements remained the only identifier but was associated with reduced odds of a PAR. The lack of a recognized reference standard for diagnosing early-stage adhesive capsulitis remains problematic in all related research.",
+              "score": 0.009009009009009009,
+              "rerank_score": -10.388477325439453
+            },
+            {
+              "rank": 3,
+              "doc_id": "25103647",
+              "chunk_id": "pubmedqa_25103647_adaptive_256_chunk_1",
+              "passage": "Cross-sectional survey.",
+              "text": "To examine whether government-funded, low-income vision care programs improve use of eye care services by low-income individuals in Canada. Cross-sectional survey. 27,375 white respondents to the Canadian Community Health Survey (CCHS) Healthy Aging 2008/2009. Government-funded, low-income vision care programs were reviewed. The amount of assistance provided was compared with professional fee schedules for general/routine eye examinations and market prices for eyeglasses. The utilization of eye care providers was derived from the CCHS. To receive low-income vision care assistance, individuals must be in receipt of social assistance. Criteria for receiving social assistance are stringent. The Canadian Financial Capability Survey revealed that 7.9% of Canadians aged 45 to 64 years and 5.5% aged ≥65 years received social assistance in 2009. The CCHS found in 2008/2009 that 12.5% of citizens aged 45 to 64 years and 13.2% of those aged ≥65 years had difficulty paying for basic expenses such as food. In 5 provinces, low-income vision care assistance fully covers a general/routine eye examination. In the remainder, the assistance provided is insufficient for a general/routine eye examination. The assistance for eyeglasses is inadequate in 5 provinces, requiring out-of-pocket copayments. Among middle-aged whites who self-reported not having glaucoma, cataracts, diabetes, or vision problems not corrected by lenses, utilization of eye care providers was 28.1% among those with financial difficulty versus 41.9% among those without (p<0.05), giving a prevalence ratio 0.68 (95% CI 0.57-0.80) adjusted for age, sex and education.",
+              "score": 0.008928571428571428,
+              "rerank_score": -10.60653018951416
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 146,
+            "generation_ms": 1435,
+            "total_ms": 1581
+          },
+          "reference": {
+            "pubid": "25432938",
+            "gold_answer": "yes",
+            "gold_doc_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "pubid": null,
+      "question": "Does coffee cause pancreatic cancer?",
+      "results": {
+        "label": {
+          "question": "Does coffee cause pancreatic cancer?",
+          "settings": {
+            "mode": "label",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "label": "no",
+            "reason": "the research results do not support the idea that coffee causes pancreatic cancer."
+          },
+          "no_rag": {
+            "label": "no",
+            "reason": "Coffee consumption has been associated with an increased risk of pancreatic cancer, but the evidence from epidemiological studies and randomized controlled trials is inconsistent."
+          },
+          "weak_evidence": true,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "16713745",
+              "chunk_id": "pubmedqa_16713745_adaptive_256_chunk_2",
+              "passage": "Of 130 patients screened, 118 met the inclusion criteria. Multivariate analysis revealed that only interleukin-8 was able to discriminate between normal pancreas and chronic pancreatitis (P = .011), pancreatic cancer (P = .044), and the presence of pancreatic diseases (P = .007). Individual cytokine concentrations were not significantly different in chronic pancreatitis compared with pancreatic cancer.",
+              "text": "Cytokine concentration in pancreatic juice of patients with pancreatic disease is unknown. Secretin stimulation allows endoscopic collection of pancreatic juice secreted into the duodenum. We aimed to evaluate the cytokine concentrations in pancreatic juice of patients with abdominal pain to discriminate presence from absence of pancreatic disease. From January 2003-December 2004, consecutive patients with abdominal pain compatible with pancreatic origin were enrolled. Patients underwent upper endoscopy. Intravenous secretin (0.2 mug/kg) was given immediately before scope intubation. Pancreatic juice collected from the duodenum was immediately snap-frozen in liquid nitrogen until assays were performed. Pancreatic juice levels of interleukin-8, interleukin-6, intercellular adhesion molecule 1, and transforming growth factor-beta 1 were measured by modified enzyme-linked immunosorbent assays. The final diagnosis was made by the primary gastroenterologist on the basis of medical history; laboratory, endoscopic, and imaging studies; and clinical follow-up. Fisher exact test and Kruskal-Wallis rank sum test were used for statistical analysis. Of 130 patients screened, 118 met the inclusion criteria. Multivariate analysis revealed that only interleukin-8 was able to discriminate between normal pancreas and chronic pancreatitis (P = .011), pancreatic cancer (P = .044), and the presence of pancreatic diseases (P = .007). Individual cytokine concentrations were not significantly different in chronic pancreatitis compared with pancreatic cancer.",
+              "score": 0.03252247488101534,
+              "rerank_score": -7.486335754394531
+            },
+            {
+              "rank": 2,
+              "doc_id": "11601252",
+              "chunk_id": "pubmedqa_11601252_adaptive_256_chunk_2",
+              "passage": "Acute hemorrhagic pancreatitis was induced in all rats treated with cerulin + stress. The score for pancreatic hemorrhage was 2.4 +/- 0.2 in this group. In the rats pretreated with BQ123, the score was reduced to 1.0 +/- 0.0, pancreas wet weight and serum amylase activity were significantly reduced, and histologic alterations in the pancreas lightened, also the local pancreatic blood flow improved without affecting the systemic blood pressure.",
+              "text": "We have reported previously that cerulein-induced edematous pancreatitis would transform into hemorrhagic pancreatitis by administration of endothelin-1 in rats. In the present study, we tried to protect rat model from developing into hemorrhagic pancreatitis with BQ123 (an ETA receptor antagonist). The rat model was made by 5-hour restraint water-immersion stress and two intraperitoneal injections of cerulein (40 micrograms/kg) at hourly interval. BQ123 (3 or 6 mg/kg) was administered intravenously 30 minutes before and 2 hours after the first cerulein injection. Acute hemorrhagic pancreatitis was induced in all rats treated with cerulin + stress. The score for pancreatic hemorrhage was 2.4 +/- 0.2 in this group. In the rats pretreated with BQ123, the score was reduced to 1.0 +/- 0.0, pancreas wet weight and serum amylase activity were significantly reduced, and histologic alterations in the pancreas lightened, also the local pancreatic blood flow improved without affecting the systemic blood pressure.",
+              "score": 0.02408450704225352,
+              "rerank_score": -9.87225341796875
+            },
+            {
+              "rank": 3,
+              "doc_id": "24073931",
+              "chunk_id": "pubmedqa_24073931_adaptive_256_chunk_2",
+              "passage": "Main indications for pancreatic surgery were insulinoma (n=18, 24%), ductal adenocarcinoma (n=9, 12%), non-single-insulinoma-pancreatogenic-hypoglycemia-syndrome (NSIPHS) (n=8, 11%), and pancreatic cysts with pancreatitis (n=8, 11%). In 39 of 74 (53%) patients no postoperative complications were noted. In detail we found that 23/42 (55%) patients with coverage vs. 16/32 (50%) without coverage of the resection margins had no postoperative complications. The most common complications were pancreatic fistulas in eleven patients (15%), and postoperative bleeding in nine patients (12%). Pancreatic fistulas occurred in patients without coverage of the resection margins in 7/32 (22%) vs. 4/42 (1011%) with coverage are of the resection margins, yet without reaching statistical significance. Postoperative bleeding ensued with equal frequency in both groups (12% with coverage versus 13% without coverage of the resection margins).",
+              "text": "In recent years, many advances in pancreatic surgery have been achieved. Nevertheless, the rate of pancreatic fistula following pancreatic tail resection does not differ between various techniques, still reaching up to 30% in prospective multicentric studies. Taking into account contradictory results concerning the usefulness of covering resection margins after distal pancreatectomy, we sought to perform a systematic, retrospective analysis of patients that underwent distal pancreatectomy at our center. We retrospectively analysed the data of 74 patients that underwent distal pancreatectomy between 2001 and 2011 at the community hospital in Neuss. Demographic factors, indications, postoperative complications, surgical or interventional revisions, and length of hospital stay were registered to compare the outcome of patients undergoing distal pancreatectomy with coverage of the resection margins vs. patients undergoing distal pancreatectomy without coverage of the resection margins. Differences between groups were calculated using Fisher's exact and Mann-Whitney U test. Main indications for pancreatic surgery were insulinoma (n=18, 24%), ductal adenocarcinoma (n=9, 12%), non-single-insulinoma-pancreatogenic-hypoglycemia-syndrome (NSIPHS) (n=8, 11%), and pancreatic cysts with pancreatitis (n=8, 11%). In 39 of 74 (53%) patients no postoperative complications were noted. In detail we found that 23/42 (55%) patients with coverage vs. 16/32 (50%) without coverage of the resection margins had no postoperative complications. The most common complications were pancreatic fistulas in eleven patients (15%), and postoperative bleeding in nine patients (12%). Pancreatic fistulas occurred in patients without coverage of the resection margins in 7/32 (22%) vs. 4/42 (1011%) with coverage are of the resection margins, yet without reaching statistical significance. Postoperative bleeding ensued with equal frequency in both groups (12% with coverage versus 13% without coverage of the resection margins). The reoperation rate was 8%. The hospital stay for patients without coverage was 13 days (5-60) vs. 17 days (8-60) for patients with coverage.",
+              "score": 0.025914384123339348,
+              "rerank_score": -9.996553421020508
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 149,
+            "generation_ms": 7283,
+            "total_ms": 7432
+          },
+          "reference": null
+        },
+        "explain": {
+          "question": "Does coffee cause pancreatic cancer?",
+          "settings": {
+            "mode": "explain",
+            "chunking": "adaptive",
+            "retrieval": "hybrid",
+            "rerank": true,
+            "top_k": 3,
+            "compare_no_rag": true
+          },
+          "answer": {
+            "text": null,
+            "cited_ranks": []
+          },
+          "no_rag": null,
+          "weak_evidence": true,
+          "sources": [
+            {
+              "rank": 1,
+              "doc_id": "16713745",
+              "chunk_id": "pubmedqa_16713745_adaptive_256_chunk_2",
+              "passage": "Of 130 patients screened, 118 met the inclusion criteria. Multivariate analysis revealed that only interleukin-8 was able to discriminate between normal pancreas and chronic pancreatitis (P = .011), pancreatic cancer (P = .044), and the presence of pancreatic diseases (P = .007). Individual cytokine concentrations were not significantly different in chronic pancreatitis compared with pancreatic cancer.",
+              "text": "Cytokine concentration in pancreatic juice of patients with pancreatic disease is unknown. Secretin stimulation allows endoscopic collection of pancreatic juice secreted into the duodenum. We aimed to evaluate the cytokine concentrations in pancreatic juice of patients with abdominal pain to discriminate presence from absence of pancreatic disease. From January 2003-December 2004, consecutive patients with abdominal pain compatible with pancreatic origin were enrolled. Patients underwent upper endoscopy. Intravenous secretin (0.2 mug/kg) was given immediately before scope intubation. Pancreatic juice collected from the duodenum was immediately snap-frozen in liquid nitrogen until assays were performed. Pancreatic juice levels of interleukin-8, interleukin-6, intercellular adhesion molecule 1, and transforming growth factor-beta 1 were measured by modified enzyme-linked immunosorbent assays. The final diagnosis was made by the primary gastroenterologist on the basis of medical history; laboratory, endoscopic, and imaging studies; and clinical follow-up. Fisher exact test and Kruskal-Wallis rank sum test were used for statistical analysis. Of 130 patients screened, 118 met the inclusion criteria. Multivariate analysis revealed that only interleukin-8 was able to discriminate between normal pancreas and chronic pancreatitis (P = .011), pancreatic cancer (P = .044), and the presence of pancreatic diseases (P = .007). Individual cytokine concentrations were not significantly different in chronic pancreatitis compared with pancreatic cancer.",
+              "score": 0.03252247488101534,
+              "rerank_score": -7.486335754394531
+            },
+            {
+              "rank": 2,
+              "doc_id": "11601252",
+              "chunk_id": "pubmedqa_11601252_adaptive_256_chunk_2",
+              "passage": "Acute hemorrhagic pancreatitis was induced in all rats treated with cerulin + stress. The score for pancreatic hemorrhage was 2.4 +/- 0.2 in this group. In the rats pretreated with BQ123, the score was reduced to 1.0 +/- 0.0, pancreas wet weight and serum amylase activity were significantly reduced, and histologic alterations in the pancreas lightened, also the local pancreatic blood flow improved without affecting the systemic blood pressure.",
+              "text": "We have reported previously that cerulein-induced edematous pancreatitis would transform into hemorrhagic pancreatitis by administration of endothelin-1 in rats. In the present study, we tried to protect rat model from developing into hemorrhagic pancreatitis with BQ123 (an ETA receptor antagonist). The rat model was made by 5-hour restraint water-immersion stress and two intraperitoneal injections of cerulein (40 micrograms/kg) at hourly interval. BQ123 (3 or 6 mg/kg) was administered intravenously 30 minutes before and 2 hours after the first cerulein injection. Acute hemorrhagic pancreatitis was induced in all rats treated with cerulin + stress. The score for pancreatic hemorrhage was 2.4 +/- 0.2 in this group. In the rats pretreated with BQ123, the score was reduced to 1.0 +/- 0.0, pancreas wet weight and serum amylase activity were significantly reduced, and histologic alterations in the pancreas lightened, also the local pancreatic blood flow improved without affecting the systemic blood pressure.",
+              "score": 0.02408450704225352,
+              "rerank_score": -9.87225341796875
+            },
+            {
+              "rank": 3,
+              "doc_id": "24073931",
+              "chunk_id": "pubmedqa_24073931_adaptive_256_chunk_2",
+              "passage": "Main indications for pancreatic surgery were insulinoma (n=18, 24%), ductal adenocarcinoma (n=9, 12%), non-single-insulinoma-pancreatogenic-hypoglycemia-syndrome (NSIPHS) (n=8, 11%), and pancreatic cysts with pancreatitis (n=8, 11%). In 39 of 74 (53%) patients no postoperative complications were noted. In detail we found that 23/42 (55%) patients with coverage vs. 16/32 (50%) without coverage of the resection margins had no postoperative complications. The most common complications were pancreatic fistulas in eleven patients (15%), and postoperative bleeding in nine patients (12%). Pancreatic fistulas occurred in patients without coverage of the resection margins in 7/32 (22%) vs. 4/42 (1011%) with coverage are of the resection margins, yet without reaching statistical significance. Postoperative bleeding ensued with equal frequency in both groups (12% with coverage versus 13% without coverage of the resection margins).",
+              "text": "In recent years, many advances in pancreatic surgery have been achieved. Nevertheless, the rate of pancreatic fistula following pancreatic tail resection does not differ between various techniques, still reaching up to 30% in prospective multicentric studies. Taking into account contradictory results concerning the usefulness of covering resection margins after distal pancreatectomy, we sought to perform a systematic, retrospective analysis of patients that underwent distal pancreatectomy at our center. We retrospectively analysed the data of 74 patients that underwent distal pancreatectomy between 2001 and 2011 at the community hospital in Neuss. Demographic factors, indications, postoperative complications, surgical or interventional revisions, and length of hospital stay were registered to compare the outcome of patients undergoing distal pancreatectomy with coverage of the resection margins vs. patients undergoing distal pancreatectomy without coverage of the resection margins. Differences between groups were calculated using Fisher's exact and Mann-Whitney U test. Main indications for pancreatic surgery were insulinoma (n=18, 24%), ductal adenocarcinoma (n=9, 12%), non-single-insulinoma-pancreatogenic-hypoglycemia-syndrome (NSIPHS) (n=8, 11%), and pancreatic cysts with pancreatitis (n=8, 11%). In 39 of 74 (53%) patients no postoperative complications were noted. In detail we found that 23/42 (55%) patients with coverage vs. 16/32 (50%) without coverage of the resection margins had no postoperative complications. The most common complications were pancreatic fistulas in eleven patients (15%), and postoperative bleeding in nine patients (12%). Pancreatic fistulas occurred in patients without coverage of the resection margins in 7/32 (22%) vs. 4/42 (1011%) with coverage are of the resection margins, yet without reaching statistical significance. Postoperative bleeding ensued with equal frequency in both groups (12% with coverage versus 13% without coverage of the resection margins). The reoperation rate was 8%. The hospital stay for patients without coverage was 13 days (5-60) vs. 17 days (8-60) for patients with coverage.",
+              "score": 0.025914384123339348,
+              "rerank_score": -9.996553421020508
+            }
+          ],
+          "timing": {
+            "retrieval_ms": 137,
+            "generation_ms": 0,
+            "total_ms": 137
+          },
+          "reference": null
+        }
+      }
+    }
+  ]
+}

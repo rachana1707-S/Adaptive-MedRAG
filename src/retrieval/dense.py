@@ -9,7 +9,9 @@ class DenseRetriever:
         self,
         corpus,
         model_name="sentence-transformers/all-MiniLM-L6-v2",
-        batch_size=32
+        batch_size=32,
+        model=None,
+        document_embeddings=None
     ):
         # Storing the corpus and document IDs
         self.corpus = corpus
@@ -20,8 +22,8 @@ class DenseRetriever:
 
         self.model_name = model_name
 
-        # Loading the Sentence Transformer model
-        self.model = SentenceTransformer(model_name)
+        # Loading the Sentence Transformer model (or reusing one already loaded)
+        self.model = model if model is not None else SentenceTransformer(model_name)
 
         # Combining the title and text of each document
         self.doc_texts = []
@@ -33,6 +35,13 @@ class DenseRetriever:
             text = document.get("text", "") or ""
 
             self.doc_texts.append(title + " " + text)
+
+        # Reusing saved embeddings when given, in the same order as the corpus
+        if document_embeddings is not None:
+            if len(document_embeddings) != len(self.doc_ids):
+                raise ValueError("Saved embeddings do not match the corpus size")
+            self.document_embeddings = document_embeddings
+            return
 
         # Generating embeddings for all documents
         # We normalize them for cosine similarity

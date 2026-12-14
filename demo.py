@@ -1,31 +1,28 @@
 """
-Demo for Neeraj's part of Adaptive MedRAG: answer generation.
+Adaptive MedRAG demo.
 
-Asks one PubMedQA question two ways, without evidence (no-RAG) and with
-the top abstracts from the hybrid retriever (RAG), then prints both
-answers, the model's one-sentence reason, the sources and the timings.
+    python demo.py                 the Gradio app (same as python app.py)
+    python demo.py --saved-only    the app with precomputed example answers, no model needed
+    python demo.py --cpu           the app on the CPU
 
-Run from the repo root (a GPU is strongly recommended):
-    python demo.py                          first PubMedQA question
-    python demo.py --pubid 21645374         a PubMedQA question by its ID
-    python demo.py --question "Does ...?"   any question you type
-    python demo.py --top-k 5                send 5 abstracts instead of 3
+Original terminal demo (Neeraj's part: answer generation). Asks one PubMedQA question
+without evidence (no-RAG) and with the top hybrid-retrieved abstracts (RAG), then prints
+both answers, the model's one-sentence reason, the sources and the timings:
+    python demo.py --cli                          first PubMedQA question
+    python demo.py --cli --pubid 21645374         a PubMedQA question by its ID
+    python demo.py --cli --question "Does ...?"   any question you type
+    python demo.py --cli --top-k 5                send 5 abstracts instead of 3
 """
 
 import argparse
+import sys
 import textwrap
-
-from datasets import load_dataset
-
-from src.generation.llm import MODEL_NAME, load_model
-from src.generation.rag_pipeline import DEFAULT_TOP_K, answer_question, build_pubmedqa_corpus
-from src.retrieval.bm25 import BM25Retriever
-from src.retrieval.dense import DenseRetriever
-from src.retrieval.hybrid import HybridRetriever
 
 
 def read_arguments():
-    # Reading the options typed after "python demo.py"
+    from src.generation.rag_pipeline import DEFAULT_TOP_K
+
+    # Reading the options typed after "python demo.py --cli"
     parser = argparse.ArgumentParser(description="Ask PubMedQA questions with and without RAG.")
     parser.add_argument("--question", help="any biomedical question to ask")
     parser.add_argument("--pubid", help="PubMed ID of a PubMedQA question, to also show its gold answer")
@@ -63,7 +60,15 @@ def print_answer(setup_name, result, gold_answer):
         print(textwrap.fill("Reason: " + result["reason"], width=100, subsequent_indent="        "))
 
 
-def main():
+def run_cli():
+    from datasets import load_dataset
+
+    from src.generation.llm import MODEL_NAME, load_model
+    from src.generation.rag_pipeline import answer_question, build_pubmedqa_corpus
+    from src.retrieval.bm25 import BM25Retriever
+    from src.retrieval.dense import DenseRetriever
+    from src.retrieval.hybrid import HybridRetriever
+
     arguments = read_arguments()
 
     print("Loading PubMedQA...")
@@ -113,6 +118,15 @@ def main():
         print("Gold  :", gold_answer)
 
     print("Times include only the label call; the reason is a second, separate call.")
+
+
+def main():
+    if "--cli" in sys.argv:
+        sys.argv.remove("--cli")
+        run_cli()
+    else:
+        import app
+        app.main()
 
 
 if __name__ == "__main__":

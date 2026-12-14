@@ -14,3 +14,6 @@ __pycache__/
 # Secrets
 .env
 .env.*
+
+# Demo app index cache (rebuilt automatically)
+app_data/index/

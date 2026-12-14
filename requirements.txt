@@ -11,3 +11,4 @@ pyarrow
 ipykernel
 spacy
 transformers
+gradio>=6,<7

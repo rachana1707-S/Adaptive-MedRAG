@@ -33,6 +33,7 @@ python demo.py                # the app with live answers, then open http://127.
 python demo.py --saved-only   # offline preview: precomputed answers, starts instantly, downloads nothing
 python demo.py --cpu          # force the CPU
 python demo.py --cli --pubid 21645374   # original terminal demo (also --question "..." and --top-k N)
+python demo.py --share        # also print a temporary public gradio.live link
 ```
 
 `python app.py` takes the same options as `python demo.py` without `--cli`.
@@ -56,6 +57,14 @@ retrieval (hybrid, BM25, dense), reranking, number of abstracts, and a compariso
 
 Limits: only 1,000 PubMedQA abstracts are searchable; the explanation mode was not evaluated and the
 1.5B model can still misread an abstract; this is a research demo, not medical advice.
+
+## Google Colab
+
+Open `notebooks/colab_demo.ipynb` in Colab (File → Open notebook → GitHub), choose
+**Runtime → Change runtime type → T4 GPU**, then **Runtime → Run all**. The last cell starts the app
+with `--share` and prints a public `https://….gradio.live` link to open. The first start takes a few
+minutes to download the models; without a GPU it falls back to the CPU. Set `BRANCH` in the first
+code cell to the branch you want to run.
 
 ## Other entry points
 

@@ -29,9 +29,8 @@ python demo.py --share          # also print a temporary public gradio.live link
 python demo.py --cli --pubid 21645374   # original terminal demo (also --question "..." and --top-k N)
 ```
 
-The first live start downloads the data and models (about 3.2 GB) and builds a search index that is reused
-afterwards. On a laptop RTX 3050 an answer takes about 4 s; on a CPU, about 40-60 s. If the model cannot be
-loaded, the app opens the offline preview instead. `python app.py` takes the same options except `--cli`.
+The first live start downloads the models (about 3.2 GB). Answers are much faster on a GPU than on a CPU.
+`python app.py` takes the same options except `--cli`.
 
 ### Option 2: run on Google Colab
 

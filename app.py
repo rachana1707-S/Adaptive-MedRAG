@@ -7,6 +7,7 @@ Adaptive MedRAG demo app.
 """
 
 import argparse
+import json
 import os
 import traceback
 
@@ -35,7 +36,7 @@ SEND_ICON = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 
 CSS = """
 :root { --navy: #293865; --navy-dark: #222f57; --burgundy: #843054; --mint: #8BCCB9; --mint-light: #C4FFE6;
-        --nav-h: 76px; --side-w: 310px; }
+        --nav-h: 64px; --side-w: 300px; }
 body, .gradio-container { background: var(--navy) !important; }
 .gradio-container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
 .gradio-container .main, .gradio-container .wrap, .gradio-container .contain { padding: 0 !important; gap: 0 !important; }
@@ -43,26 +44,28 @@ body, .gradio-container { background: var(--navy) !important; }
 #nav-block { position: fixed !important; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 50; padding: 0 !important;
              margin: 0 !important; border: none !important; background: var(--navy) !important; }
 .mr-nav { height: var(--nav-h); display: flex;
-          align-items: center; gap: 14px; padding: 0 28px; background: var(--navy); color: #fff; }
-.mr-nav h1 { font-size: 1.55rem; font-weight: 700; margin: 0; color: #fff; letter-spacing: -0.01em; }
-.mr-nav p { margin: 2px 0 0; color: #c9d0e6; font-size: 0.92rem; }
+          align-items: center; gap: 12px; padding: 0 24px; background: var(--navy); color: #fff; }
+.mr-nav svg { width: 38px; height: 38px; flex: none; }
+.mr-nav h1 { font-size: 1.35rem; font-weight: 700; margin: 0; color: #fff; letter-spacing: -0.01em; }
+.mr-nav p { margin: 2px 0 0; color: #c9d0e6; font-size: 0.85rem; }
 .mr-pill { margin-left: auto; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px;
            background: var(--mint-light); color: var(--navy); font-weight: 600; }
 
 #layout { margin-top: var(--nav-h); gap: 0 !important; flex-wrap: nowrap; }
 #sidebar { position: fixed !important; top: var(--nav-h); left: 8px; bottom: 8px; width: var(--side-w) !important;
            min-width: 0 !important; background: var(--navy-dark); border: 1px solid #34437a; border-radius: 16px;
-           padding: 0 22px 18px !important; gap: 0 !important; display: flex; flex-direction: column; z-index: 20;
+           padding: 0 20px 14px !important; gap: 0 !important; display: flex; flex-direction: column; z-index: 20;
+           flex-wrap: nowrap !important;
            box-sizing: border-box; }
 #sidebar .block, #sidebar .form { background: transparent !important; border: none !important; box-shadow: none !important; }
-#side-head { margin: 0 -22px 6px !important; width: auto !important; padding: 0 !important; }
+#side-head { margin: 0 -20px 4px !important; width: auto !important; padding: 0 !important; }
 #side-head .html-container { padding: 0 !important; }
 .mr-side-head svg, .mr-side-head svg * { stroke: #8BCCB9 !important; }
-.mr-side-head { display: flex; align-items: center; gap: 10px; padding: 20px 22px;
-                background: #1d2850; border-radius: 16px 16px 0 0; color: #fff; font-weight: 700; font-size: 1.08rem; }
+.mr-side-head { display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+                background: #1d2850; border-radius: 16px 16px 0 0; color: #fff; font-weight: 700; font-size: 1rem; }
 .mr-side-head .mr-info { margin-left: auto; }
-.mr-label { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: 0.95rem;
-            margin: 14px 0 8px; position: relative; }
+.mr-label { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: 0.9rem;
+            margin: 12px 0 6px; position: relative; }
 .mr-info { display: inline-flex; width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid #c9d0e6;
            color: #c9d0e6; font-size: 11px; font-weight: 700; align-items: center; justify-content: center;
            cursor: help; position: relative; font-style: normal; flex: none; }
@@ -75,12 +78,13 @@ body, .gradio-container { background: var(--navy) !important; }
 #sidebar input:not([type=checkbox]):not([type=range]), #sidebar .wrap-inner, #sidebar .secondary-wrap { background: #2f3d6c !important; color: #fff !important;
                                                                  border-radius: 10px; }
 #sidebar .wrap { background: transparent !important; }
+#sidebar input:not([type=checkbox]):not([type=range]) { font-size: 0.85rem; text-overflow: ellipsis; }
 #sidebar .wrap:has(.wrap-inner) { background: #2f3d6c !important; border: 1px solid #3f4e84 !important; border-radius: 10px !important; }
 #sidebar .reset-button { display: none !important; }
 #sidebar .head { justify-content: flex-end; margin-bottom: 16px; }
 #topk { margin-top: -34px !important; position: relative; z-index: 2; pointer-events: none; }
 #topk input { pointer-events: auto; }
-#sidebar .head input { width: 54px !important; height: 32px !important; padding: 0 !important; line-height: 30px !important;
+#sidebar .head input { width: 42px !important; height: 32px !important; padding: 0 !important; line-height: 30px !important;
                        box-sizing: border-box; text-align: center; font-weight: 600;
                        border: 1px solid #3f4e84 !important; border-radius: 8px !important; }
 #sidebar .min_value, #sidebar .max_value { color: #c9d0e6; font-size: 0.8rem; }
@@ -89,55 +93,56 @@ body, .gradio-container { background: var(--navy) !important; }
 #sidebar ul.options { background: #fff !important; }
 #sidebar ul.options li { color: #1f2a4d !important; }
 #sidebar ul.options li.selected, #sidebar ul.options li:hover { background: var(--mint-light) !important; }
-.mr-check { align-items: center !important; gap: 8px !important; margin-top: 16px !important; flex-wrap: nowrap !important; }
+.mr-check { align-items: center !important; gap: 8px !important; margin-top: 12px !important; flex-wrap: nowrap !important; }
 .mr-check > * { flex: 0 0 auto !important; min-width: 0 !important; width: auto !important; }
 #sidebar label, #sidebar label span { color: #fff !important; font-weight: 500; }
-#sidebar input[type=checkbox] { width: 22px; height: 22px; border-radius: 5px; border: 1.5px solid #8d98bf !important;
+#sidebar input[type=checkbox] { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid #8d98bf !important;
                                 background-color: transparent; }
 #sidebar input[type=checkbox]:checked { background-color: var(--mint) !important; border-color: var(--mint) !important; }
 .mr-check label { padding: 0 !important; background: transparent !important; }
 .mr-check > .block, .mr-check .html-container { margin: 0 !important; padding: 0 !important; }
 #sidebar input[type=number] { width: 58px; text-align: center; border: 1px solid #3f4e84 !important; }
-#results-btn { margin-top: auto !important; background: transparent !important; color: #c9d0e6 !important;
+#results-btn { flex: none !important; margin-top: auto !important; background: transparent !important; color: #c9d0e6 !important;
                border: 1px solid #3f4e84 !important; box-shadow: none !important; }
 #new-chat { margin-top: 10px !important; background: var(--mint-light) !important; color: var(--navy) !important;
-            font-weight: 700; font-size: 1.05rem; border: none !important; border-radius: 12px !important; padding: 14px !important; }
+            font-weight: 700; font-size: 1rem; border: none !important; border-radius: 10px !important; padding: 11px !important;
+            flex: none !important; }
 #new-chat:hover { background: var(--mint) !important; }
 
 #main { margin-left: calc(var(--side-w) + 16px) !important; margin-right: 8px; height: calc(100vh - var(--nav-h) - 8px);
         background: #f6f7fb; border-radius: 16px; display: flex; flex-direction: column; gap: 0 !important;
         overflow: hidden; min-width: 0; }
-#chat { flex: 1 1 0 !important; min-height: 0 !important; overflow-y: auto !important; padding: 24px 32px 8px !important; background: transparent !important;
+#chat { flex: 1 1 0 !important; min-height: 0 !important; overflow-y: auto !important; padding: 18px 26px 8px !important; background: transparent !important;
         border: none !important; }
 #results { flex: 1 1 0 !important; min-height: 0 !important; overflow-y: auto !important; padding: 8px 32px 24px !important; }
-#composer { flex: 0 0 auto !important; padding: 12px 32px 16px !important; gap: 10px !important; background: #f6f7fb; }
+#composer { flex: 0 0 auto !important; padding: 10px 26px 12px !important; gap: 8px !important; background: #f6f7fb; }
 #input-row { gap: 14px !important; align-items: stretch; flex-wrap: nowrap !important; }
 #question textarea { color: #1f2a37 !important; -webkit-text-fill-color: #1f2a37;
                      background: #fff !important; border: 1.5px solid #cfd4e3 !important; border-radius: 14px !important;
-                     padding: 13px 18px !important; font-size: 1rem; box-shadow: none !important; }
+                     padding: 10px 16px !important; font-size: 0.97rem; box-shadow: none !important; }
 #question textarea:focus { border-color: var(--mint) !important; }
 #question, #question .block { background: transparent !important; border: none !important; box-shadow: none !important; }
-#ask-btn { min-width: 116px !important; border-radius: 12px !important; font-weight: 700; font-size: 1.02rem; gap: 8px; }
+#ask-btn { min-width: 100px !important; border-radius: 12px !important; font-weight: 700; font-size: 0.97rem; gap: 8px; }
 #ask-btn::before { content: ""; width: 18px; height: 18px; background: SEND_ICON no-repeat center / contain; }
 #examples-acc { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
 #examples-acc > button { display: inline-flex !important; width: auto !important; background: #f3e1e8; color: var(--burgundy);
-                         border-radius: 999px; padding: 7px 16px !important; font-weight: 600; gap: 8px; }
+                         border-radius: 999px; padding: 5px 14px !important; font-weight: 600; gap: 8px; font-size: 0.9rem; }
 #examples-acc > button span { color: var(--burgundy) !important; }
-#examples { flex-wrap: wrap; gap: 8px !important; padding-top: 10px; }
+#examples { flex-wrap: wrap; gap: 6px !important; padding-top: 8px; max-height: 26vh; overflow-y: auto; }
 #examples button { flex: 0 1 auto !important; min-width: 0 !important; width: auto !important; border-radius: 999px;
-                   font-weight: 400; background: #fff !important; border: 1px solid #e3c9d4 !important; color: #3b2230 !important; }
+                   font-weight: 400; font-size: 0.82rem; background: #fff !important; border: 1px solid #e3c9d4 !important; color: #3b2230 !important; }
 #examples button:hover { background: #fbf0f4 !important; }
 
 .mr-chat { max-width: 1080px; margin: 0 auto; }
-.mr-turn { margin-bottom: 26px; }
-.mr-row { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
-.mr-avatar { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #e4e7f2; color: var(--navy);
+.mr-turn { margin-bottom: 20px; }
+.mr-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.mr-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #e4e7f2; color: var(--navy);
              display: flex; align-items: center; justify-content: center; }
-.mr-question { flex: 1; background: #e4e7f2; border-radius: 14px; padding: 11px 18px; font-weight: 700; color: #1f2a4d;
-               font-size: 1.02rem; line-height: 1.5; }
-.mr-cards { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.mr-card { border-radius: 14px; padding: 14px 22px 16px; }
-.mr-card-head { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.02rem; margin-bottom: 6px; }
+.mr-question { flex: 1; background: #e4e7f2; border-radius: 12px; padding: 8px 16px; font-weight: 700; color: #1f2a4d;
+               font-size: 0.97rem; line-height: 1.5; }
+.mr-cards { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.mr-card { border-radius: 12px; padding: 10px 18px 12px; }
+.mr-card-head { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.97rem; margin-bottom: 4px; }
 .mr-answer-card { background: #dcf9ec; border: 1px solid #bfeedb; }
 .mr-answer-card .mr-card-head { color: #1f5c47; }
 .mr-answer-card .mr-card-head svg { color: #3f9c7f; }
@@ -145,16 +150,16 @@ body, .gradio-container { background: var(--navy) !important; }
 .mr-sources-card .mr-card-head { color: var(--burgundy); }
 .mr, .mr p, .mr li, .mr summary, .mr td, .mr th, .mr-question { color: #1f2a37 !important; }
 .mr { line-height: 1.6; }
-.mr-answer { font-size: 1rem; margin: 0 0 6px; }
-.mr-muted, .mr .mr-muted { font-size: 0.88rem; margin: 4px 0; color: #5b6478 !important; }
+.mr-answer { font-size: 0.95rem; margin: 0 0 4px; }
+.mr-muted, .mr .mr-muted { font-size: 0.84rem; margin: 4px 0; color: #5b6478 !important; }
 .mr .mr-cite { color: var(--burgundy) !important; font-weight: 600; font-size: 0.9em; }
 .mr-sources details { padding: 3px 0; }
-.mr-sources summary { cursor: pointer; font-size: 0.95rem; list-style: none; padding-left: 20px; position: relative; }
+.mr-sources summary { cursor: pointer; font-size: 0.9rem; list-style: none; padding-left: 20px; position: relative; }
 .mr-sources summary::-webkit-details-marker { display: none; }
 .mr-sources summary::before { content: "\\25B6"; position: absolute; left: 0; top: 4px; font-size: 0.7rem; color: #6b4a5a;
                               transition: transform .15s; }
 .mr-sources details[open] summary::before { transform: rotate(90deg); }
-.mr-sources details > p { font-size: 0.92rem; margin: 6px 0 8px 20px; }
+.mr-sources details > p { font-size: 0.88rem; margin: 6px 0 8px 20px; }
 .mr .mr-num { color: var(--burgundy) !important; font-weight: 600; margin-right: 4px; }
 .mr-meta a { color: var(--burgundy); }
 .mr mark { background: rgba(196, 255, 230, 0.9); color: inherit; padding: 0 1px; }
@@ -176,6 +181,24 @@ body, .gradio-container { background: var(--navy) !important; }
 .mr-table th, .mr-table td { text-align: left; padding: 6px 8px; border: none !important;
                              border-bottom: 1px solid #e2e5ee !important; }
 
+@media (max-height: 760px) and (min-width: 901px) {
+  :root { --nav-h: 54px; --side-w: 260px; }
+  .mr-nav svg { width: 30px; height: 30px; } .mr-nav h1 { font-size: 1.12rem; } .mr-nav p { font-size: 0.76rem; margin: 0; }
+  .mr-side-head { padding: 10px 18px; font-size: 0.93rem; }
+  #sidebar { padding: 0 18px 10px !important; } #side-head { margin: 0 -18px 2px !important; }
+  .mr-label { margin: 8px 0 4px; font-size: 0.84rem; }
+  #sidebar input:not([type=checkbox]):not([type=range]) { font-size: 0.8rem; }
+  #sidebar .wrap-inner { padding-top: 2px !important; padding-bottom: 2px !important; }
+  .mr-check { margin-top: 8px !important; } #sidebar label span { font-size: 0.84rem; }
+  #sidebar .head input { height: 26px !important; line-height: 24px !important; width: 40px !important; }
+  #sidebar .head { margin-bottom: 10px; } #topk { margin-top: -28px !important; }
+  #results-btn { padding: 4px !important; } #new-chat { padding: 8px !important; font-size: 0.93rem; margin-top: 8px !important; }
+  #chat { padding: 12px 20px 6px !important; } #composer { padding: 8px 20px 10px !important; gap: 6px !important; }
+  #question textarea { padding: 8px 14px !important; font-size: 0.93rem; }
+  .mr-answer, .mr-question { font-size: 0.92rem; } .mr-card { padding: 8px 16px 10px; }
+}
+@media (max-height: 540px) and (min-width: 901px) { #sidebar { overflow-y: auto; } }
+
 @media (max-width: 900px) {
   :root { --nav-h: 68px; }
   .mr-nav { padding: 0 16px; } .mr-nav p { display: none; }
@@ -187,15 +210,18 @@ body, .gradio-container { background: var(--navy) !important; }
 }
 """.replace("SEND_ICON", SEND_ICON)
 
-# forces the light theme (Gradio follows the browser's dark mode otherwise), then keeps the newest question in view
+# keeps the light theme: Gradio follows the browser's dark mode by adding a "dark" class, which this removes
+LIGHT_THEME_HEAD = """<script>
+(() => {
+  const keepLight = () => document.querySelectorAll(".dark").forEach((el) => el.classList.remove("dark"));
+  new MutationObserver(keepLight).observe(document.documentElement,
+    { attributes: true, attributeFilter: ["class"], subtree: true });
+})();
+</script>"""
+
+# keeps the newest question in view whenever the conversation changes
 SCROLL_JS = """
 () => {
-  const url = new URL(window.location.href);
-  if (url.searchParams.get("__theme") !== "light") {
-    url.searchParams.set("__theme", "light");
-    window.location.replace(url.href);
-    return;
-  }
   let lastKey = "";
   new MutationObserver(() => {
     const chat = document.querySelector("#chat");
@@ -272,15 +298,18 @@ def build_app(pipeline, saved, tables):
                 entry["result"] = example["results"][MODES[mode]]
         return entry
 
-    def ask(question, history, *settings):
+    # two steps: show the question at once (unqueued), then answer it (queued, one at a time)
+    def start(question, history):
         question = (question or "").strip()
         if not question:
-            yield render_conversation(history), history, gr.update(), gr.update()
-            return
-        yield (render_conversation(history, pending_question=question), history,
-               gr.update(value="", interactive=False), gr.update(interactive=False))
-        history = history + [answer_entry(question, *settings)]
-        yield render_conversation(history), history, gr.update(interactive=True), gr.update(interactive=True)
+            return gr.update(), "", gr.update(), gr.update()
+        return (render_conversation(history, pending_question=question), question,
+                gr.update(value="", interactive=False), gr.update(interactive=False))
+
+    def finish(pending, history, *settings):
+        if pending:
+            history = history + [answer_entry(pending, *settings)]
+        return render_conversation(history), history, gr.update(interactive=True), gr.update(interactive=True)
 
     def new_chat():
         return gr.update(value=render_conversation([]), visible=True), [], False, gr.update(visible=False), \
@@ -297,6 +326,7 @@ def build_app(pipeline, saved, tables):
 
     with gr.Blocks(title="Adaptive MedRAG") as app:
         history = gr.State([])
+        pending = gr.State("")
         showing_results = gr.State(False)
         gr.HTML(nav, elem_id="nav-block")
         with gr.Row(elem_id="layout"):
@@ -341,12 +371,17 @@ def build_app(pipeline, saved, tables):
                         with gr.Row(elem_id="examples"):
                             example_buttons = [gr.Button(e["question"], size="sm", scale=0) for e in EXAMPLES]
 
-        inputs = [question, history, mode, chunking, retrieval, rerank, top_k, compare]
-        outputs = [chat, history, question, ask_button]
-        ask_button.click(ask, inputs, outputs, api_name="ask", concurrency_limit=1, show_progress="hidden")
-        question.submit(ask, inputs, outputs, concurrency_limit=1, show_progress="hidden")
+        settings = [mode, chunking, retrieval, rerank, top_k, compare]
+        for trigger in (ask_button.click, question.submit):
+            trigger(start, [question, history], [chat, pending, question, ask_button], queue=False,
+                    show_progress="hidden").then(finish, [pending, history] + settings,
+                                                 [chat, history, question, ask_button], concurrency_limit=1,
+                                                 show_progress="hidden")
         for button in example_buttons:
-            button.click(lambda text: text, button, question, show_progress="hidden")
+            # runs in the browser: fills the input instantly and closes the examples panel
+            button.click(None, None, question, queue=False,
+                         js="() => { document.querySelector('#examples-acc > button')?.click(); return "
+                            + json.dumps(button.value) + "; }")
         new_chat_button.click(new_chat, None, [chat, history, showing_results, results, composer, results_button],
                               api_name="new_chat")
         results_button.click(toggle_results, showing_results, [showing_results, chat, results, composer, results_button])
@@ -369,7 +404,7 @@ def main():
         checkbox_border_color_selected="#8BCCB9", slider_color="#8BCCB9", color_accent="#8BCCB9",
         color_accent_soft="#C4FFE6", loader_color="#8BCCB9")
     app.launch(server_name=arguments.host, server_port=arguments.port, share=arguments.share,
-               theme=theme, css=CSS, js=SCROLL_JS, footer_links=[])
+               theme=theme, css=CSS, js=SCROLL_JS, head=LIGHT_THEME_HEAD, footer_links=[])
 
 
 if __name__ == "__main__":

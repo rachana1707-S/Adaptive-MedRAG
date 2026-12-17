@@ -63,8 +63,7 @@ Limits: only 1,000 PubMedQA abstracts are searchable; the explanation mode was n
 Open `notebooks/colab_demo.ipynb` in Colab (File → Open notebook → GitHub), choose
 **Runtime → Change runtime type → T4 GPU**, then **Runtime → Run all**. The last cell starts the app
 with `--share` and prints a public `https://….gradio.live` link to open. The first start takes a few
-minutes to download the models; without a GPU it falls back to the CPU. Set `BRANCH` in the first
-code cell to the branch you want to run.
+minutes to download the models; without a GPU it falls back to the CPU.
 
 ## Other entry points
 

@@ -34,8 +34,8 @@ The first live start downloads the models (about 3.2 GB). Answers are much faste
 
 ### Option 2: run on Google Colab
 
-1. Open the [Colab notebook](https://colab.research.google.com/github/rachana1707-S/Adaptive-MedRAG/blob/main/notebooks/colab_demo.ipynb)
-   (`notebooks/colab_demo.ipynb`).
+1. Open the [Colab notebook](https://colab.research.google.com/github/rachana1707-S/Adaptive-MedRAG/blob/main/colab_demo.ipynb)
+   (`colab_demo.ipynb`).
 2. **Runtime → Change runtime type → T4 GPU**, then **Runtime → Run all**.
 3. Open the public `https://….gradio.live` link printed by the last cell (the first start takes a few minutes).
 
@@ -76,5 +76,6 @@ python -m pytest tests                    # unit tests (no model downloads)
 | `src/generation/` | Qwen loading, prompts, `answer_question`, explanation mode |
 | `src/evaluation/` | Answer and retrieval metrics |
 | `src/demo_app/` | App pipeline, saved examples, rendering |
-| `notebooks/` | Experiments 01-04 and the Colab demo |
+| `notebooks/` | Experiments 01-04 |
+| `colab_demo.ipynb` | Run the app on Google Colab |
 | `results/` | Saved evaluation outputs |

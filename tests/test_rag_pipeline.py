@@ -53,21 +53,19 @@ def test_every_prompt_has_definitions_question_and_format():
     question = "Does treatment lower blood pressure?"
     retrieved_docs = FakeRetriever().search(question, top_k=2)
 
-    prompts = [
-        build_no_rag_prompt(question),
-        build_gold_abstract_prompt(question, ["Part one.", "Part two."]),
-        build_rag_prompt(question, retrieved_docs),
-    ]
-    for prompt in prompts:
-        assert LABEL_DEFINITIONS in prompt
-        assert "Question: " + question in prompt
-        assert prompt.endswith(ONE_WORD_FORMAT)
+        prompts = [
+            build_no_rag_prompt(question),
+            build_gold_abstract_prompt(question, ["Part one.", "Part two."]),
+            build_rag_prompt(question, retrieved_docs),
+        ]
+        for prompt in prompts:
+            self.assertIn(LABEL_DEFINITIONS, prompt)
+            self.assertIn("Question: " + question, prompt)
+            self.assertTrue(prompt.endswith(ONE_WORD_FORMAT))
 
-
-def test_no_rag_prompt_has_no_evidence():
-    prompt = build_no_rag_prompt("Is it safe?")
-    assert "Abstract" not in prompt
-
+    def test_no_rag_prompt_has_no_evidence(self):
+        prompt = build_no_rag_prompt("Is it safe?")
+        self.assertNotIn("Abstract", prompt)
 
 # Checking the RAG prompt numbers abstracts by their rank
 def test_rag_prompt_numbers_abstracts_by_rank():
@@ -77,9 +75,9 @@ def test_rag_prompt_numbers_abstracts_by_rank():
     assert "[2] An unrelated study." in prompt
 
 
-def test_gold_prompt_joins_abstract_sections():
-    prompt = build_gold_abstract_prompt("q", ["Part one.", "Part two."])
-    assert "Abstract: Part one. Part two." in prompt
+    def test_gold_prompt_joins_abstract_sections(self):
+        prompt = build_gold_abstract_prompt("q", ["Part one.", "Part two."])
+        self.assertIn("Abstract: Part one. Part two.", prompt)
 
 
 # Tests for building the PubMedQA corpus
@@ -100,39 +98,38 @@ def test_corpus_uses_empty_titles_and_never_the_long_answer():
     assert "X helps." not in corpus["123"]["text"]
 
 
-# Tests for the reason helpers
+class TestReasonHelpers(unittest.TestCase):
 
 # Checking the reason prompt only changes the last line
 def test_reason_request_swaps_only_the_last_line():
     label_prompt = build_no_rag_prompt("Is it safe?")
     reason_prompt = build_reason_request(label_prompt, "no")
 
-    assert ONE_WORD_FORMAT not in reason_prompt
-    assert reason_prompt.endswith("The answer is no. In one short sentence, explain why.")
-    assert reason_prompt.replace("The answer is no. In one short sentence, explain why.", ONE_WORD_FORMAT) == label_prompt
+        self.assertNotIn(ONE_WORD_FORMAT, reason_prompt)
+        self.assertTrue(reason_prompt.endswith("The answer is no. In one short sentence, explain why."))
+        self.assertEqual(
+            reason_prompt.replace("The answer is no. In one short sentence, explain why.", ONE_WORD_FORMAT),
+            label_prompt,
+        )
+
+    def test_reason_request_rejects_an_unknown_prompt(self):
+        with self.assertRaises(ValueError):
+            build_reason_request("A prompt with no answer format line.", "yes")
+
+    def test_clean_reason_drops_a_repeated_label(self):
+        self.assertEqual(clean_reason("Yes, the study found it."), "the study found it.")
+        self.assertEqual(clean_reason("No. The trial was negative"), "The trial was negative")
+
+    def test_clean_reason_keeps_words_that_start_like_a_label(self):
+        # "Not" begins with "No" but is part of the reason
+        self.assertEqual(clean_reason("Not enough patients were studied."), "Not enough patients were studied.")
+
+    def test_first_sentence_keeps_only_the_first(self):
+        self.assertEqual(first_sentence("First point. Second point."), "First point.")
+        self.assertEqual(first_sentence("Only one sentence"), "Only one sentence")
 
 
-def test_reason_request_rejects_an_unknown_prompt():
-    with pytest.raises(ValueError):
-        build_reason_request("A prompt with no answer format line.", "yes")
-
-
-def test_clean_reason_drops_a_repeated_label():
-    assert clean_reason("Yes, the study found it.") == "the study found it."
-    assert clean_reason("No. The trial was negative") == "The trial was negative"
-
-
-def test_clean_reason_keeps_words_that_start_like_a_label():
-    # "Not" begins with "No" but is part of the reason
-    assert clean_reason("Not enough patients were studied.") == "Not enough patients were studied."
-
-
-def test_first_sentence_keeps_only_the_first():
-    assert first_sentence("First point. Second point.") == "First point."
-    assert first_sentence("Only one sentence") == "Only one sentence"
-
-
-# Tests for answer_question
+class TestAnswerQuestion(unittest.TestCase):
 
 # Checking the no-RAG answer calls the model once with no sources
 def test_no_rag_answer(patched_ask_model):

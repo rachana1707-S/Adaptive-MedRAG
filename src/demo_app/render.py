@@ -10,6 +10,9 @@ PREVIEW_WORDS = 28
 PUBMED_URL = "https://pubmed.ncbi.nlm.nih.gov/"
 NOT_ENOUGH_EVIDENCE = ("The indexed abstracts don't contain enough evidence to answer this question, "
                        "so no answer was generated.")
+CLOSEST_MATCHES = "Closest matches"
+CLOSEST_MATCHES_NOTE = ("These were the nearest abstracts, but none answers your question. "
+                        "They were not used to generate an answer.")
 SETTING_NAMES = {"adaptive": "Adaptive chunks", "fixed": "Fixed-size chunks", "whole": "Whole abstracts",
                  "hybrid": "hybrid search", "bm25": "BM25 search", "dense": "dense search"}
 
@@ -22,16 +25,21 @@ def format_ms(ms):
     return f"{ms / 1000:.1f} s" if ms >= 1000 else f"{ms} ms"
 
 
+def no_answer(result):
+    """True when the explanation mode declined to answer for lack of evidence."""
+    return result["settings"]["mode"] == MODE_EXPLAIN and result["answer"].get("text") is None
+
+
 def render_answer(result, show_no_rag=True):
     answer = result["answer"]
     reference = result.get("reference")
     parts = []
 
     if result["settings"]["mode"] == MODE_EXPLAIN:
-        if answer.get("text") is None:
+        if no_answer(result):
             parts.append('<p class="mr-answer">' + NOT_ENOUGH_EVIDENCE + "</p>")
             parts.append('<p class="mr-muted">Only 1,000 PubMedQA research abstracts are searchable. '
-                         "The closest matches are listed under Sources.</p>")
+                         "The closest matches are listed below.</p>")
         else:
             text = re.sub(r"\[(\d+(?:,\s*\d+)*)\]", r'<span class="mr-cite">[\1]</span>', escape(answer["text"]))
             parts.append('<p class="mr-answer">' + text + "</p>")
@@ -67,6 +75,8 @@ def render_sources(result):
 
     cited = set(result["answer"].get("cited_ranks") or [])
     parts = ['<div class="mr mr-sources">']
+    if no_answer(result):
+        parts.append('<p class="mr-muted">' + CLOSEST_MATCHES_NOTE + "</p>")
     for source in sources:
         words = source["passage"].split()
         preview = " ".join(words[:PREVIEW_WORDS]) + (" …" if len(words) > PREVIEW_WORDS else "")
@@ -107,7 +117,7 @@ GENERATING = ('<div class="mr-overlay"><div class="mr-popup"><div class="mr-spin
               "<span>Generating answer...</span></div></div>")
 
 
-def _turn(question, answer_html, sources_html=None, pending=False):
+def _turn(question, answer_html, sources_html=None, pending=False, sources_title="Sources"):
     parts = ['<div class="mr-turn' + (" pending" if pending else "") + '">',
              '<div class="mr-row"><span class="mr-avatar">' + USER_ICON + "</span>"
              '<div class="mr-question">' + escape(question) + "</div></div>"]
@@ -117,7 +127,7 @@ def _turn(question, answer_html, sources_html=None, pending=False):
                      + answer_html + "</div>")
         if sources_html:
             parts.append('<div class="mr-card mr-sources-card"><div class="mr-card-head">' + SOURCES_ICON
-                         + "Sources</div>" + sources_html + "</div>")
+                         + sources_title + "</div>" + sources_html + "</div>")
         parts.append("</div></div>")
     parts.append("</div>")
     return "".join(parts)
@@ -132,8 +142,10 @@ def render_conversation(history, pending_question=None):
     parts = ['<div class="mr-chat">']
     for entry in history:
         if entry.get("result"):
-            parts.append(_turn(entry["question"], render_answer(entry["result"], entry.get("show_no_rag", True)),
-                               render_sources(entry["result"])))
+            result = entry["result"]
+            parts.append(_turn(entry["question"], render_answer(result, entry.get("show_no_rag", True)),
+                               render_sources(result),
+                               sources_title=CLOSEST_MATCHES if no_answer(result) else "Sources"))
         else:
             parts.append(_turn(entry["question"], '<div class="mr"><p class="mr-answer">' + entry["message"] + "</p></div>"))
     if pending_question is not None:

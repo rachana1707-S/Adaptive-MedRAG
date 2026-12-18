@@ -13,7 +13,9 @@ import spacy
 from src.demo_app.pipeline import (
     EXAMPLES, MODE_EXPLAIN, MODE_LABEL, Prefetched, index_fingerprint, load_index, make_chunks, save_index,
 )
-from src.demo_app.render import NOT_ENOUGH_EVIDENCE, render_answer, render_conversation, render_sources
+from src.demo_app.render import (
+    CLOSEST_MATCHES, CLOSEST_MATCHES_NOTE, NOT_ENOUGH_EVIDENCE, render_answer, render_conversation, render_sources,
+)
 from src.demo_app.saved import find_saved_example, load_saved_examples
 from src.retrieval.chunked import build_chunk_corpus, search_chunked_documents
 
@@ -165,6 +167,16 @@ class TestRender(unittest.TestCase):
     def test_explanation_and_insufficient_evidence(self):
         self.assertIn('<span class="mr-cite">[1]</span>', render_answer(make_result(MODE_EXPLAIN)))
         self.assertIn(NOT_ENOUGH_EVIDENCE, render_answer(make_result(MODE_EXPLAIN, text=None)))
+
+    def test_sources_are_labelled_closest_matches_only_when_no_answer_was_generated(self):
+        declined = render_conversation([{"question": "Q?", "result": make_result(MODE_EXPLAIN, text=None)}])
+        self.assertIn(CLOSEST_MATCHES + "</div>", declined)
+        self.assertIn(CLOSEST_MATCHES_NOTE, declined)
+        self.assertNotIn("Sources</div>", declined)
+        for result in [make_result(MODE_EXPLAIN), dict(make_result(), weak_evidence=True)]:
+            answered = render_conversation([{"question": "Q?", "result": result}])
+            self.assertIn("Sources</div>", answered)
+            self.assertNotIn(CLOSEST_MATCHES_NOTE, answered)
 
     def test_sources_highlight_the_matched_passage(self):
         sources = render_sources(make_result(MODE_EXPLAIN))

@@ -27,6 +27,7 @@ def make_result(gold_answer, prediction, response_time_ms=100):
     }
 
 
+# Tests for reading yes, no or maybe out of the model's reply
 class TestExtractLabel(unittest.TestCase):
 
     # Checking that capitalised answers like Yes and No. are read correctly
@@ -35,6 +36,7 @@ class TestExtractLabel(unittest.TestCase):
         self.assertEqual(extract_label("No."), "no")
         self.assertEqual(extract_label("Maybe"), "maybe")
 
+    # Checking that bold text and punctuation around the label are ignored
     def test_ignores_punctuation_and_markdown(self):
         self.assertEqual(extract_label("**No**"), "no")
         self.assertEqual(extract_label("Answer: yes!"), "yes")
@@ -43,9 +45,11 @@ class TestExtractLabel(unittest.TestCase):
         # "not" and "know" contain "no" but are not the answer
         self.assertEqual(extract_label("I do not know"), "unknown")
 
+    # Checking that only the first label in the reply is used
     def test_takes_the_first_label_in_the_text(self):
         self.assertEqual(extract_label("Yes, not maybe"), "yes")
 
+    # Checking that an empty reply counts as unknown
     def test_empty_answer_is_unknown(self):
         self.assertEqual(extract_label(""), "unknown")
 
@@ -73,10 +77,11 @@ class TestAccuracy(unittest.TestCase):
         ]
         self.assertEqual(calculate_always_yes_accuracy(results), 0.5)
 
+    # Checking that accuracy on no results is 0 instead of an error
     def test_empty_results_give_zero(self):
         self.assertEqual(calculate_accuracy([]), 0.0)
 
-
+# Tests for precision, recall, F1 and macro F1
 class TestLabelMetrics(unittest.TestCase):
 
     def setUp(self):
@@ -109,9 +114,10 @@ class TestLabelMetrics(unittest.TestCase):
         self.assertAlmostEqual(macro_f1, expected)
         self.assertAlmostEqual(macro_f1, 1 / 3)
 
-
+# Tests for the confusion matrix and median response time
 class TestConfusionMatrixAndTime(unittest.TestCase):
-
+    
+    # Checking each gold and predicted pair is counted in the right cell
     def test_confusion_matrix_counts(self):
         results = [
             make_result("no", "yes"),

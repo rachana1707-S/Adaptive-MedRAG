@@ -40,7 +40,7 @@ def search_chunked_documents(
         mapped["doc_id"] = parent_ids[result["doc_id"]]
         mapped_candidates.append(mapped)
 
-    if use_reranking:
+    if use_reranking and mapped_candidates:
         ranked = reranker.rerank(query, mapped_candidates, top_k=len(mapped_candidates))
     else:
         ranked = mapped_candidates

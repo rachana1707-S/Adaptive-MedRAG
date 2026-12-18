@@ -39,6 +39,8 @@ The first live start downloads the models (about 3.2 GB). Answers are much faste
 2. **Runtime → Change runtime type → T4 GPU**, then **Runtime → Run all**.
 3. Open the public `https://….gradio.live` link printed by the last cell (the first start takes a few minutes).
 
+The notebook also runs the unit tests (`python -m pytest -q tests`) before starting the app; that cell is optional.
+
 ## Using the app
 
 **Ask:** type a question, or click one in the *Example questions* card on the left to fill the box. The default answer is a short

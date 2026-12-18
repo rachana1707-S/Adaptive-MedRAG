@@ -13,8 +13,8 @@ import spacy
 from src.demo_app.pipeline import (
     EXAMPLES, MODE_EXPLAIN, MODE_LABEL, Prefetched, index_fingerprint, load_index, make_chunks, save_index,
 )
-from src.demo_app.render import NOT_ENOUGH_EVIDENCE, render_answer, render_conversation, render_sources, render_tables
-from src.demo_app.saved import find_saved_example, load_results_tables, load_saved_examples
+from src.demo_app.render import NOT_ENOUGH_EVIDENCE, render_answer, render_conversation, render_sources
+from src.demo_app.saved import find_saved_example, load_saved_examples
 from src.retrieval.chunked import build_chunk_corpus, search_chunked_documents
 
 
@@ -151,11 +151,6 @@ class TestSavedExamples(unittest.TestCase):
         self.assertIsNotNone(find_saved_example(self.saved, "  " + EXAMPLES[0]["question"].upper() + " "))
         self.assertIsNone(find_saved_example(self.saved, "Not an example?"))
 
-    def test_results_tables_have_rows(self):
-        tables = load_results_tables()
-        self.assertEqual(len(tables), 4)
-        self.assertTrue(all(rows for _, _, _, rows in tables))
-        self.assertIn(["No retrieval", "20.1%", "0.182"], tables[0][3])
 
 
 class TestRender(unittest.TestCase):
@@ -195,8 +190,6 @@ class TestRender(unittest.TestCase):
         self.assertIn("Generating answer...", page)
         self.assertNotIn("Generating answer...", render_conversation(history))
 
-    def test_tables_render(self):
-        self.assertIn("<td>1</td>", render_tables([("T", "n", ["a"], [["1"]])]))
 
 
 class TestDemoEntryPoint(unittest.TestCase):
@@ -220,8 +213,8 @@ class TestOfflineMode(unittest.TestCase):
 
     def test_offline_page_builds_without_torch(self):
         code = ("import sys, app\n"
-                "from src.demo_app.saved import load_saved_examples, load_results_tables\n"
-                "app.build_app(None, load_saved_examples(), load_results_tables())\n"
+                "from src.demo_app.saved import load_saved_examples\n"
+                "app.build_app(None, load_saved_examples())\n"
                 "assert 'torch' not in sys.modules and 'transformers' not in sys.modules\n"
                 "print('ok')\n")
         completed = subprocess.run([sys.executable, "-c", code], cwd=REPO_ROOT, capture_output=True, text=True, timeout=180)

@@ -12,22 +12,14 @@ import os
 import traceback
 
 
-MODES = {"Short explanation (experimental)": "explain", "Yes / No / Maybe (evaluated)": "label"}
-CHUNKINGS = {"Adaptive chunks": "adaptive", "Fixed-size chunks": "fixed", "Whole abstracts (baseline)": "whole"}
-RETRIEVALS = {"Hybrid (BM25 + dense)": "hybrid", "BM25": "bm25", "Dense": "dense"}
+MODES = {"Short explanation": "explain", "Yes / No / Maybe": "label"}
 
 TIPS = {
-    "settings": "Options for how evidence is found and how the model answers. They apply to the next question.",
-    "mode": "Short explanation: 2-4 sentences citing the retrieved abstracts (experimental). "
-            "Yes / No / Maybe: the one-word answer evaluated on PubMedQA, with a short reason.",
-    "chunking": "How abstracts are split before retrieval. Adaptive: sentence- and section-aware chunks. "
-                "Fixed-size: 256-token windows. Whole abstracts: no splitting (evaluated baseline).",
-    "retrieval": "Hybrid merges BM25 keyword search with dense semantic search (MiniLM). "
-                 "BM25: keywords only. Dense: meaning only.",
-    "rerank": "Re-scores the top candidates with a cross-encoder for a more accurate order, "
-              "and flags questions without enough evidence.",
-    "compare": "Yes / No / Maybe mode only: also shows what the model answers with no abstracts.",
-    "top_k": "How many top-ranked abstracts are given to the model (1-5).",
+    "settings": "Every question runs through the full pipeline: adaptive chunking, hybrid search (BM25 + dense) "
+                "and cross-encoder reranking, then the model answers from the top 3 abstracts.",
+    "mode": "Short explanation: 2-4 sentences citing the retrieved abstracts. "
+            "Yes / No / Maybe: the one-word answer the project was evaluated on, with a short reason.",
+    "examples": "Questions from the PubMedQA test set, which have an expert answer to compare with, plus one outside the 1,000 abstracts.",
 }
 
 SEND_ICON = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' "
@@ -36,14 +28,14 @@ SEND_ICON = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 
 CSS = """
 :root { --navy: #293865; --navy-dark: #222f57; --burgundy: #843054; --mint: #8BCCB9; --mint-light: #C4FFE6;
-        --nav-h: 64px; --side-w: 300px; }
+        --nav-h: 64px; --side-w: 300px; --gap: 12px; }
 body, .gradio-container { background: var(--navy) !important; }
 .gradio-container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
 .gradio-container .main, .gradio-container .wrap, .gradio-container .contain { padding: 0 !important; gap: 0 !important; }
 
 #nav-block { position: fixed !important; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 50; padding: 0 !important;
              margin: 0 !important; border: none !important; background: var(--navy) !important; }
-.mr-nav { height: var(--nav-h); display: flex;
+.mr-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 51; height: var(--nav-h); display: flex;
           align-items: center; gap: 12px; padding: 0 24px; background: var(--navy); color: #fff; }
 .mr-nav svg { width: 38px; height: 38px; flex: none; }
 .mr-nav h1 { font-size: 1.35rem; font-weight: 700; margin: 0; color: #fff; letter-spacing: -0.01em; }
@@ -51,15 +43,20 @@ body, .gradio-container { background: var(--navy) !important; }
 .mr-pill { margin-left: auto; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px;
            background: var(--mint-light); color: var(--navy); font-weight: 600; }
 
-#layout { margin-top: var(--nav-h); gap: 0 !important; flex-wrap: nowrap; }
-#sidebar { position: fixed !important; top: var(--nav-h); left: 8px; bottom: 8px; width: var(--side-w) !important;
-           min-width: 0 !important; background: var(--navy-dark); border: 1px solid #34437a; border-radius: 16px;
-           padding: 0 20px 14px !important; gap: 0 !important; display: flex; flex-direction: column; z-index: 20;
+#layout { margin-top: calc(var(--nav-h) + var(--gap)); gap: 0 !important; flex-wrap: nowrap; }
+#sidebar { position: fixed !important; top: calc(var(--nav-h) + var(--gap)); left: 8px; bottom: 8px; width: var(--side-w) !important;
+           min-width: 0 !important; background: transparent !important; border: none !important;
+           padding: 0 !important; gap: 10px !important; display: flex; flex-direction: column; z-index: 55;
            flex-wrap: nowrap !important;
            box-sizing: border-box; }
 #sidebar .block, #sidebar .form { background: transparent !important; border: none !important; box-shadow: none !important; }
-#side-head { margin: 0 -20px 4px !important; width: auto !important; padding: 0 !important; }
-#side-head .html-container { padding: 0 !important; }
+.mr-side-card { background: var(--navy-dark) !important; border: 1px solid #34437a !important; border-radius: 16px !important;
+                padding: 0 0 14px !important; gap: 0 !important; flex: none !important; overflow: visible !important; }
+.mr-side-card > *:not(.mr-head-block) { padding-left: 18px !important; padding-right: 18px !important; box-sizing: border-box; }
+#examples-card { flex: 1 1 0 !important; min-height: 0 !important; }
+.mr-head-block { margin: 0 0 4px !important; width: auto !important; padding: 0 !important; }
+.mr-head-block .html-container { padding: 0 !important; }
+.mr-hint { color: #b9c2dc; font-size: 0.8rem; margin: 2px 0 8px; }
 .mr-side-head svg, .mr-side-head svg * { stroke: #8BCCB9 !important; }
 .mr-side-head { display: flex; align-items: center; gap: 10px; padding: 14px 20px;
                 background: #1d2850; border-radius: 16px 16px 0 0; color: #fff; font-weight: 700; font-size: 1rem; }
@@ -80,41 +77,29 @@ body, .gradio-container { background: var(--navy) !important; }
 #sidebar .wrap { background: transparent !important; }
 #sidebar input:not([type=checkbox]):not([type=range]) { font-size: 0.85rem; text-overflow: ellipsis; }
 #sidebar .wrap:has(.wrap-inner) { background: #2f3d6c !important; border: 1px solid #3f4e84 !important; border-radius: 10px !important; }
-#sidebar .reset-button { display: none !important; }
-#sidebar .head { justify-content: flex-end; margin-bottom: 16px; }
-#topk { margin-top: -34px !important; position: relative; z-index: 2; pointer-events: none; }
-#topk input { pointer-events: auto; }
-#sidebar .head input { width: 42px !important; height: 32px !important; padding: 0 !important; line-height: 30px !important;
-                       box-sizing: border-box; text-align: center; font-weight: 600;
-                       border: 1px solid #3f4e84 !important; border-radius: 8px !important; }
-#sidebar .min_value, #sidebar .max_value { color: #c9d0e6; font-size: 0.8rem; }
 #sidebar .dropdown-arrow { color: #fff; fill: #fff; }
-#sidebar input:disabled { color: #c9d0e6 !important; -webkit-text-fill-color: #c9d0e6; opacity: 1; }
 #sidebar ul.options { background: #fff !important; }
 #sidebar ul.options li { color: #1f2a4d !important; }
 #sidebar ul.options li.selected, #sidebar ul.options li:hover { background: var(--mint-light) !important; }
-.mr-check { align-items: center !important; gap: 8px !important; margin-top: 12px !important; flex-wrap: nowrap !important; }
-.mr-check > * { flex: 0 0 auto !important; min-width: 0 !important; width: auto !important; }
 #sidebar label, #sidebar label span { color: #fff !important; font-weight: 500; }
-#sidebar input[type=checkbox] { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid #8d98bf !important;
-                                background-color: transparent; }
-#sidebar input[type=checkbox]:checked { background-color: var(--mint) !important; border-color: var(--mint) !important; }
-.mr-check label { padding: 0 !important; background: transparent !important; }
-.mr-check > .block, .mr-check .html-container { margin: 0 !important; padding: 0 !important; }
-#sidebar input[type=number] { width: 58px; text-align: center; border: 1px solid #3f4e84 !important; }
-#results-btn { flex: none !important; margin-top: auto !important; background: transparent !important; color: #c9d0e6 !important;
-               border: 1px solid #3f4e84 !important; box-shadow: none !important; }
-#new-chat { margin-top: 10px !important; background: var(--mint-light) !important; color: var(--navy) !important;
+#examples { flex: 1 1 0 !important; min-height: 0 !important; overflow-y: auto; gap: 6px !important; padding: 0 16px 0 18px !important;
+            background: transparent !important; border: none !important; }
+#examples button { flex: none !important; justify-content: flex-start !important; text-align: left !important;
+                   white-space: normal !important; height: auto !important; min-height: 0 !important; padding: 8px 11px !important;
+                   font-weight: 400 !important; font-size: 0.82rem !important; line-height: 1.35 !important;
+                   background: #2b3966 !important; color: #e8ecf8 !important; border: 1px solid #3f4e84 !important;
+                   border-radius: 10px !important; box-shadow: none !important; }
+#examples button:hover { border-color: var(--mint) !important; background: #31416f !important; }
+#new-chat { background: var(--mint-light) !important; color: var(--navy) !important;
             font-weight: 700; font-size: 1rem; border: none !important; border-radius: 10px !important; padding: 11px !important;
-            flex: none !important; }
+            flex: none !important; margin: 0 !important; }
 #new-chat:hover { background: var(--mint) !important; }
 
-#main { margin-left: calc(var(--side-w) + 16px) !important; margin-right: 8px; height: calc(100vh - var(--nav-h) - 8px);
+#main { margin-left: calc(var(--side-w) + 16px) !important; margin-right: 8px; height: calc(100vh - var(--nav-h) - var(--gap) - 8px);
         background: #f6f7fb; border-radius: 16px; display: flex; flex-direction: column; gap: 0 !important;
         overflow: hidden; min-width: 0; }
 #chat { flex: 1 1 0 !important; min-height: 0 !important; overflow-y: auto !important; padding: 18px 26px 8px !important; background: transparent !important;
         border: none !important; }
-#results { flex: 1 1 0 !important; min-height: 0 !important; overflow-y: auto !important; padding: 8px 32px 24px !important; }
 #composer { flex: 0 0 auto !important; padding: 10px 26px 12px !important; gap: 8px !important; background: #f6f7fb; }
 #input-row { gap: 14px !important; align-items: stretch; flex-wrap: nowrap !important; }
 #question textarea { color: #1f2a37 !important; -webkit-text-fill-color: #1f2a37;
@@ -124,14 +109,6 @@ body, .gradio-container { background: var(--navy) !important; }
 #question, #question .block { background: transparent !important; border: none !important; box-shadow: none !important; }
 #ask-btn { min-width: 100px !important; border-radius: 12px !important; font-weight: 700; font-size: 0.97rem; gap: 8px; }
 #ask-btn::before { content: ""; width: 18px; height: 18px; background: SEND_ICON no-repeat center / contain; }
-#examples-acc { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
-#examples-acc > button { display: inline-flex !important; width: auto !important; background: #f3e1e8; color: var(--burgundy);
-                         border-radius: 999px; padding: 5px 14px !important; font-weight: 600; gap: 8px; font-size: 0.9rem; }
-#examples-acc > button span { color: var(--burgundy) !important; }
-#examples { flex-wrap: wrap; gap: 6px !important; padding-top: 8px; max-height: 26vh; overflow-y: auto; }
-#examples button { flex: 0 1 auto !important; min-width: 0 !important; width: auto !important; border-radius: 999px;
-                   font-weight: 400; font-size: 0.82rem; background: #fff !important; border: 1px solid #e3c9d4 !important; color: #3b2230 !important; }
-#examples button:hover { background: #fbf0f4 !important; }
 
 .mr-chat { max-width: 1080px; margin: 0 auto; }
 .mr-turn { margin-bottom: 20px; }
@@ -175,37 +152,31 @@ body, .gradio-container { background: var(--navy) !important; }
               animation: mr-spin .8s linear infinite; }
 @keyframes mr-spin { to { transform: rotate(360deg); } }
 
-.mr h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin: 22px 0 2px; }
-.mr-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 6px; border: none !important; }
-.mr-table tr, .mr-table thead, .mr-table tbody { border: none !important; }
-.mr-table th, .mr-table td { text-align: left; padding: 6px 8px; border: none !important;
-                             border-bottom: 1px solid #e2e5ee !important; }
+
 
 @media (max-height: 760px) and (min-width: 901px) {
-  :root { --nav-h: 54px; --side-w: 260px; }
+  :root { --nav-h: 54px; --side-w: 260px; --gap: 8px; }
   .mr-nav svg { width: 30px; height: 30px; } .mr-nav h1 { font-size: 1.12rem; } .mr-nav p { font-size: 0.76rem; margin: 0; }
   .mr-side-head { padding: 10px 18px; font-size: 0.93rem; }
-  #sidebar { padding: 0 18px 10px !important; } #side-head { margin: 0 -18px 2px !important; }
+  #sidebar { gap: 8px !important; } .mr-side-card { padding-bottom: 10px !important; }
+  .mr-hint { margin: 0 0 6px; }
   .mr-label { margin: 8px 0 4px; font-size: 0.84rem; }
   #sidebar input:not([type=checkbox]):not([type=range]) { font-size: 0.8rem; }
   #sidebar .wrap-inner { padding-top: 2px !important; padding-bottom: 2px !important; }
-  .mr-check { margin-top: 8px !important; } #sidebar label span { font-size: 0.84rem; }
-  #sidebar .head input { height: 26px !important; line-height: 24px !important; width: 40px !important; }
-  #sidebar .head { margin-bottom: 10px; } #topk { margin-top: -28px !important; }
-  #results-btn { padding: 4px !important; } #new-chat { padding: 8px !important; font-size: 0.93rem; margin-top: 8px !important; }
+  #new-chat { padding: 8px !important; font-size: 0.93rem; }
   #chat { padding: 12px 20px 6px !important; } #composer { padding: 8px 20px 10px !important; gap: 6px !important; }
   #question textarea { padding: 8px 14px !important; font-size: 0.93rem; }
   .mr-answer, .mr-question { font-size: 0.92rem; } .mr-card { padding: 8px 16px 10px; }
 }
-@media (max-height: 540px) and (min-width: 901px) { #sidebar { overflow-y: auto; } }
 
 @media (max-width: 900px) {
   :root { --nav-h: 68px; }
   .mr-nav { padding: 0 16px; } .mr-nav p { display: none; }
   #layout { flex-direction: column; }
   #sidebar { position: static !important; width: auto !important; margin: 8px; }
+  #layout { margin-top: var(--nav-h); }
   #main { margin: 8px !important; height: 85vh !important; flex: none !important; }
-  #results-btn { margin-top: 18px !important; }
+  #examples-card { flex: none !important; } #examples { flex: none !important; max-height: 40vh; }
   #chat, #composer { padding-left: 14px !important; padding-right: 14px !important; }
 }
 """.replace("SEND_ICON", SEND_ICON)
@@ -265,27 +236,38 @@ def load_pipeline(arguments):
         return None
 
 
+SETTINGS_ICON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+                 'stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/>'
+                 '<circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>')
+QUESTIONS_ICON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+                  'stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>'
+                  '<path d="M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.5-2.2 2-2.2 3.2M12 16.3h.01"/></svg>')
+
+
+def card_head(icon, title, tip):
+    return ('<div class="mr-side-head">' + icon + title + ' <i class="mr-info">i<span class="mr-tip">' + tip
+            + "</span></i></div>")
+
+
 def label(text, tip):
     return '<div class="mr-label">' + text + ' <i class="mr-info">i<span class="mr-tip">' + tip + "</span></i></div>"
 
 
-def build_app(pipeline, saved, tables):
+def build_app(pipeline, saved):
     import gradio as gr
 
     from src.demo_app.pipeline import DEFAULTS, EXAMPLES
-    from src.demo_app.render import LOGO, render_conversation, render_tables
+    from src.demo_app.render import LOGO, render_conversation
     from src.demo_app.saved import find_saved_example
 
     live = pipeline is not None
-    label_of = lambda choices, value: next(k for k, v in choices.items() if v == value)
+    default_mode = next(label for label, value in MODES.items() if value == DEFAULTS["mode"])
 
-    def answer_entry(question, mode, chunking, retrieval, rerank, top_k, compare):
-        entry = {"question": question, "result": None, "message": None, "show_no_rag": bool(compare)}
+    def answer_entry(question, mode):
+        entry = {"question": question, "result": None, "message": None, "show_no_rag": False}
         if live:
             try:
-                entry["result"] = pipeline.run(question, mode=MODES[mode], chunking=CHUNKINGS[chunking],
-                                               retrieval=RETRIEVALS[retrieval], rerank=bool(rerank),
-                                               top_k=int(top_k), compare_no_rag=bool(compare))
+                entry["result"] = pipeline.run(question, mode=MODES[mode])
             except Exception:
                 traceback.print_exc()
                 entry["message"] = "Something went wrong while answering. Details are in the terminal."
@@ -306,19 +288,10 @@ def build_app(pipeline, saved, tables):
         return (render_conversation(history, pending_question=question), question,
                 gr.update(value="", interactive=False), gr.update(interactive=False))
 
-    def finish(pending, history, *settings):
+    def finish(pending, history, mode):
         if pending:
-            history = history + [answer_entry(pending, *settings)]
+            history = history + [answer_entry(pending, mode)]
         return render_conversation(history), history, gr.update(interactive=True), gr.update(interactive=True)
-
-    def new_chat():
-        return gr.update(value=render_conversation([]), visible=True), [], False, gr.update(visible=False), \
-            gr.update(visible=True), gr.update(value="Evaluation results")
-
-    def toggle_results(showing):
-        showing = not showing
-        return showing, gr.update(visible=not showing), gr.update(visible=showing), gr.update(visible=not showing), \
-            gr.update(value="Back to chat" if showing else "Evaluation results")
 
     nav = ('<div class="mr-nav">' + LOGO + '<div><h1>Adaptive MedRAG</h1>'
            "<p>Biomedical RAG with adaptive chunking, hybrid retrieval and reranking</p></div>"
@@ -327,81 +300,54 @@ def build_app(pipeline, saved, tables):
     with gr.Blocks(title="Adaptive MedRAG") as app:
         history = gr.State([])
         pending = gr.State("")
-        showing_results = gr.State(False)
         gr.HTML(nav, elem_id="nav-block")
         with gr.Row(elem_id="layout"):
             with gr.Column(elem_id="sidebar", scale=0, min_width=0):
-                gr.HTML(elem_id="side-head", value='<div class="mr-side-head"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" '
-                        'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4'
-                        'M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/>'
-                        '<circle cx="18" cy="18" r="2"/></svg>Advanced Settings <i class="mr-info">i<span class="mr-tip">'
-                        + TIPS["settings"] + "</span></i></div>")
-                gr.HTML(label("Answer Mode", TIPS["mode"]))
-                mode = gr.Dropdown(list(MODES), value=label_of(MODES, DEFAULTS["mode"]), show_label=False,
-                                   container=False)
-                gr.HTML(label("Chunking", TIPS["chunking"]))
-                chunking = gr.Dropdown(list(CHUNKINGS), value=label_of(CHUNKINGS, DEFAULTS["chunking"]),
-                                       show_label=False, container=False, interactive=live)
-                gr.HTML(label("Retrieval", TIPS["retrieval"]))
-                retrieval = gr.Dropdown(list(RETRIEVALS), value=label_of(RETRIEVALS, DEFAULTS["retrieval"]),
-                                        show_label=False, container=False, interactive=live)
-                with gr.Row(elem_classes="mr-check"):
-                    rerank = gr.Checkbox(value=DEFAULTS["rerank"], label="Cross-encoder reranking", container=False,
-                                         interactive=live)
-                    gr.HTML('<i class="mr-info">i<span class="mr-tip">' + TIPS["rerank"] + "</span></i>")
-                with gr.Row(elem_classes="mr-check"):
-                    compare = gr.Checkbox(value=not live, label="Also answer without retrieval", container=False)
-                    gr.HTML('<i class="mr-info">i<span class="mr-tip">' + TIPS["compare"] + "</span></i>")
-                gr.HTML(label("Abstracts to the model", TIPS["top_k"]))
-                top_k = gr.Slider(1, 5, value=DEFAULTS["top_k"], step=1, show_label=False, container=False, elem_id="topk",
-                                  interactive=live)
-                results_button = gr.Button("Evaluation results", elem_id="results-btn", size="sm")
+                with gr.Column(elem_classes="mr-side-card"):
+                    gr.HTML(card_head(SETTINGS_ICON, "Settings", TIPS["settings"]), elem_classes="mr-head-block")
+                    gr.HTML(label("Answer Mode", TIPS["mode"]))
+                    mode = gr.Dropdown(list(MODES), value=default_mode, show_label=False, container=False)
+                with gr.Column(elem_classes="mr-side-card", elem_id="examples-card"):
+                    gr.HTML(card_head(QUESTIONS_ICON, "Example questions", TIPS["examples"]), elem_classes="mr-head-block")
+                    gr.HTML('<p class="mr-hint">Click one to fill the question box.</p>')
+                    with gr.Column(elem_id="examples"):
+                        example_buttons = [gr.Button(e["question"], size="sm") for e in EXAMPLES]
                 new_chat_button = gr.Button("+  New Chat", elem_id="new-chat")
 
             with gr.Column(elem_id="main"):
                 chat = gr.HTML(render_conversation([]), elem_id="chat")
-                results = gr.HTML('<div class="mr">' + render_tables(tables) + "</div>", elem_id="results",
-                                  visible=False)
-                with gr.Column(elem_id="composer") as composer:
+                with gr.Column(elem_id="composer"):
                     with gr.Row(elem_id="input-row"):
                         question = gr.Textbox(show_label=False, container=False, lines=1, max_lines=4, scale=1,
                                               placeholder="Ask a biomedical research question...", elem_id="question")
                         ask_button = gr.Button("Ask", variant="primary", elem_id="ask-btn", scale=0)
-                    with gr.Accordion("Example questions to ask", open=False, elem_id="examples-acc"):
-                        with gr.Row(elem_id="examples"):
-                            example_buttons = [gr.Button(e["question"], size="sm", scale=0) for e in EXAMPLES]
 
-        settings = [mode, chunking, retrieval, rerank, top_k, compare]
         for trigger in (ask_button.click, question.submit):
             trigger(start, [question, history], [chat, pending, question, ask_button], queue=False,
-                    show_progress="hidden").then(finish, [pending, history] + settings,
+                    show_progress="hidden").then(finish, [pending, history, mode],
                                                  [chat, history, question, ask_button], concurrency_limit=1,
                                                  show_progress="hidden")
         for button in example_buttons:
-            # runs in the browser: fills the input instantly and closes the examples panel
-            button.click(None, None, question, queue=False,
-                         js="() => { document.querySelector('#examples-acc > button')?.click(); return "
-                            + json.dumps(button.value) + "; }")
-        new_chat_button.click(new_chat, None, [chat, history, showing_results, results, composer, results_button],
-                              api_name="new_chat")
-        results_button.click(toggle_results, showing_results, [showing_results, chat, results, composer, results_button])
+            # runs in the browser, so the question box fills instantly
+            button.click(None, None, question, queue=False, js="() => " + json.dumps(button.value))
+        new_chat_button.click(lambda: (render_conversation([]), []), None, [chat, history], api_name="new_chat")
     return app
 
 
 def main():
     arguments = read_arguments()
 
-    from src.demo_app.saved import load_results_tables, load_saved_examples
+    from src.demo_app.saved import load_saved_examples
 
     pipeline = load_pipeline(arguments)
-    app = build_app(pipeline, load_saved_examples(), load_results_tables())
+    app = build_app(pipeline, load_saved_examples())
 
     import gradio as gr
 
     theme = gr.themes.Base(font=[gr.themes.Font(f) for f in ["Segoe UI", "system-ui", "sans-serif"]]).set(
         button_primary_background_fill="#843054", button_primary_background_fill_hover="#6d2645",
-        button_primary_text_color="#ffffff", checkbox_background_color_selected="#8BCCB9",
-        checkbox_border_color_selected="#8BCCB9", slider_color="#8BCCB9", color_accent="#8BCCB9",
+        button_primary_text_color="#ffffff",
+        color_accent="#8BCCB9",
         color_accent_soft="#C4FFE6", loader_color="#8BCCB9")
     app.launch(server_name=arguments.host, server_port=arguments.port, share=arguments.share,
                theme=theme, css=CSS, js=SCROLL_JS, head=LIGHT_THEME_HEAD, footer_links=[])

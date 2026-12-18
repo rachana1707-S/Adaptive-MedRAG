@@ -1,4 +1,4 @@
-"""HTML for the answer, sources and results. All model and dataset text is escaped."""
+"""HTML for the conversation, answers and sources. All model and dataset text is escaped."""
 
 import html
 import re
@@ -138,20 +138,5 @@ def render_conversation(history, pending_question=None):
             parts.append(_turn(entry["question"], '<div class="mr"><p class="mr-answer">' + entry["message"] + "</p></div>"))
     if pending_question is not None:
         parts.append(_turn(pending_question, "", pending=True) + GENERATING)
-    parts.append("</div>")
-    return "".join(parts)
-
-
-def render_tables(tables):
-    parts = ['<div class="mr">']
-    for title, note, headers, rows in tables:
-        if not rows:
-            continue
-        parts.append("<h3>" + escape(title) + "</h3><p class=\"mr-muted\">" + escape(note) + "</p>")
-        parts.append('<table class="mr-table"><thead><tr>'
-                     + "".join("<th>" + escape(h) + "</th>" for h in headers) + "</tr></thead><tbody>")
-        for row in rows:
-            parts.append("<tr>" + "".join("<td>" + escape(cell) + "</td>" for cell in row) + "</tr>")
-        parts.append("</tbody></table>")
     parts.append("</div>")
     return "".join(parts)

@@ -41,13 +41,12 @@ The first live start downloads the models (about 3.2 GB). Answers are much faste
 
 ## Using the app
 
-**Ask:** type a question or pick one under *Example questions to ask*. The default answer is a short
+**Ask:** type a question, or click one in the *Example questions* card on the left to fill the box. The default answer is a short
 explanation built from the retrieved abstracts; **Sources** shows each abstract with the matched passage
 highlighted. When the evidence is too weak, the app says so instead of answering.
 
-**Advanced settings:** answer mode (short explanation, experimental; or Yes / No / Maybe, the evaluated
-setup), chunking (adaptive, fixed-size, whole abstracts), retrieval (hybrid, BM25, dense), reranking,
-number of abstracts, and a comparison without retrieval. **Evaluation results** shows the saved scores below.
+**Answer Mode** (*Settings* card): a short explanation (default) or *Yes / No / Maybe*, the one-word answer the project was
+evaluated on. Every question uses the full pipeline: adaptive chunking, hybrid search and reranking.
 
 Limits: only those 1,000 abstracts are searchable; the explanation mode was not evaluated and the 1.5B model
 can misread an abstract. This is a research demo, not medical advice.

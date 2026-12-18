@@ -1,6 +1,7 @@
 """Chunk-level retrieval with parent-document mapping, moved from notebooks/04_reranking.ipynb."""
 
 
+# Turning chunks into a corpus and remembering each chunk's parent document
 def build_chunk_corpus(chunks, original_corpus):
     chunk_corpus = {}
     parent_ids = {}

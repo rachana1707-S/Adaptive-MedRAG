@@ -29,6 +29,7 @@ def make_result(gold_answer, prediction, response_time_ms=100):
 
 class TestExtractLabel(unittest.TestCase):
 
+    # Checking that capitalised answers like Yes and No. are read correctly
     def test_reads_capitalised_answers(self):
         self.assertEqual(extract_label("Yes"), "yes")
         self.assertEqual(extract_label("No."), "no")
@@ -49,8 +50,10 @@ class TestExtractLabel(unittest.TestCase):
         self.assertEqual(extract_label(""), "unknown")
 
 
+# Tests for accuracy and the always-yes baseline
 class TestAccuracy(unittest.TestCase):
 
+    # Checking accuracy is correct predictions divided by total
     def test_counts_correct_predictions(self):
         results = [
             make_result("yes", "yes"),
@@ -60,6 +63,7 @@ class TestAccuracy(unittest.TestCase):
         ]
         self.assertEqual(calculate_accuracy(results), 0.75)
 
+    # Checking the always-yes baseline counts only the yes answers
     def test_always_yes_baseline(self):
         results = [
             make_result("yes", "no"),
@@ -84,6 +88,7 @@ class TestLabelMetrics(unittest.TestCase):
             make_result("yes", "yes"),
         ]
 
+    # Checking precision, recall and F1 for the no label
     def test_precision_recall_f1_for_one_label(self):
         metrics = calculate_label_metrics(self.results, "no")
         self.assertEqual(metrics["precision"], 0.5)
@@ -97,6 +102,7 @@ class TestLabelMetrics(unittest.TestCase):
         self.assertEqual(metrics["recall"], 0.0)
         self.assertEqual(metrics["f1"], 0.0)
 
+    # Checking macro F1 is the average F1 of yes, no and maybe
     def test_macro_f1_is_the_average_of_the_three_labels(self):
         all_metrics, macro_f1 = calculate_all_metrics(self.results)
         expected = (all_metrics["yes"]["f1"] + all_metrics["no"]["f1"] + all_metrics["maybe"]["f1"]) / 3
@@ -119,6 +125,7 @@ class TestConfusionMatrixAndTime(unittest.TestCase):
         self.assertEqual(matrix.loc["maybe", "unknown"], 1)
         self.assertEqual(matrix.loc["yes", "yes"], 0)
 
+    # Checking the median is not pulled up by one slow answer
     def test_median_ignores_one_slow_call(self):
         results = [
             make_result("yes", "yes", 70),

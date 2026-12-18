@@ -34,6 +34,7 @@ class FakeCrossEncoder:
         return [self.scores[passage] for _, passage in pairs]
 
 
+# Making a small spaCy model that only splits sentences
 @pytest.fixture
 def nlp():
     model = spacy.blank("en")
@@ -62,6 +63,7 @@ def test_fixed_chunks_respect_size_overlap_and_preserve_text():
     assert len({c["chunk_id"] for c in chunks}) == len(chunks)
 
 
+# Checking empty text, short text and bad size or overlap values
 def test_fixed_chunking_edge_cases():
     tok = WordTokenizer()
     assert fixed_size_chunking({"doc_id": "1", "source": "s", "text": "   \n"}, tok) == []
@@ -93,6 +95,7 @@ def test_adaptive_chunks_stay_within_token_limit_and_sections(nlp):
     assert len({c["chunk_id"] for c in chunks}) == len(chunks)
 
 
+# Checking a word longer than the token limit gets split and empty text gives no chunks
 def test_adaptive_splits_oversized_word_and_skips_empty_text(nlp):
     assert adaptive_chunking({"doc_id": "1", "source": "s", "text": " "}, CharTokenizer(), nlp) == []
 
@@ -134,6 +137,7 @@ def test_reranker_edge_cases():
     assert len(model.calls[-1]) == 2
 
 
+# Checking duplicate chunks are merged so each parent document appears once
 def test_chunked_search_collapses_duplicate_chunks_to_unique_parents():
     retriever = ListRetriever([{"doc_id": c, "text": c, "score": s}
                                for c, s in [("a1", 0.9), ("a1", 0.9), ("b1", 0.5), ("a2", 0.4), ("c1", 0.1)]])
@@ -146,6 +150,7 @@ def test_chunked_search_collapses_duplicate_chunks_to_unique_parents():
     assert hits[0]["retrieval_score"] == 0.4 and hits[0]["rerank_score"] == 5.0
 
 
+# Checking an empty search gives an empty result with and without reranking
 def test_chunked_search_returns_empty_when_nothing_is_retrieved():
     reranker = CrossEncoderReranker(model=FakeCrossEncoder({}))
     for use_reranking in (True, False):

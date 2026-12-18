@@ -7,6 +7,7 @@ from src.retrieval.dense import DenseRetriever
 from tests.retrieval_helpers import FakeEmbedder, check_results, question, sample_corpus
 
 
+# Checking dense search returns all 3 documents in the right format with doc1 first
 def test_search_returns_all_documents_ranked(dense):
     results = dense.search(question, top_k=3)
 

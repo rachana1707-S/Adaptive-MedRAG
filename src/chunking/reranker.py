@@ -92,6 +92,7 @@ class CrossEncoderReranker:
         rerank_score
     """
 
+    # Setting up the reranker and checking the settings
     def __init__(
         self,
         base_retriever=None,

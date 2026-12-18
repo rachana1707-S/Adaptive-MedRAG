@@ -31,6 +31,7 @@ class FakeRetriever:
     def __init__(self):
         self.last_top_k = None
 
+    # Returning two fixed documents and remembering top_k
     def search(self, query, top_k=5):
         self.last_top_k = top_k
         return [
@@ -39,8 +40,10 @@ class FakeRetriever:
         ][:top_k]
 
 
+# Tests for building the prompts
 class TestPrompts(unittest.TestCase):
 
+    # Checking every prompt has the label definitions, question and answer format
     def test_every_prompt_has_definitions_question_and_format(self):
         question = "Does treatment lower blood pressure?"
         retrieved_docs = FakeRetriever().search(question, top_k=2)
@@ -59,6 +62,7 @@ class TestPrompts(unittest.TestCase):
         prompt = build_no_rag_prompt("Is it safe?")
         self.assertNotIn("Abstract", prompt)
 
+    # Checking the RAG prompt numbers abstracts by their rank
     def test_rag_prompt_numbers_abstracts_by_rank(self):
         retrieved_docs = FakeRetriever().search("q", top_k=2)
         prompt = build_rag_prompt("q", retrieved_docs)
@@ -70,8 +74,10 @@ class TestPrompts(unittest.TestCase):
         self.assertIn("Abstract: Part one. Part two.", prompt)
 
 
+# Tests for building the PubMedQA corpus
 class TestCorpus(unittest.TestCase):
 
+    # Checking the corpus has empty titles and never includes the long answer
     def test_corpus_uses_empty_titles_and_never_the_long_answer(self):
         labeled_data = [{
             "pubid": 123,
@@ -89,6 +95,7 @@ class TestCorpus(unittest.TestCase):
 
 class TestReasonHelpers(unittest.TestCase):
 
+    # Checking the reason prompt only changes the last line
     def test_reason_request_swaps_only_the_last_line(self):
         label_prompt = build_no_rag_prompt("Is it safe?")
         reason_prompt = build_reason_request(label_prompt, "no")
@@ -119,6 +126,7 @@ class TestReasonHelpers(unittest.TestCase):
 
 class TestAnswerQuestion(unittest.TestCase):
 
+    # Checking the no-RAG answer calls the model once with no sources
     @patch("src.generation.rag_pipeline.ask_model")
     def test_no_rag_answer(self, fake_ask_model):
         fake_ask_model.return_value = "Maybe"
@@ -148,6 +156,7 @@ class TestAnswerQuestion(unittest.TestCase):
         label_prompt = fake_ask_model.call_args_list[0][0][2]
         self.assertTrue(label_prompt.endswith(ONE_WORD_FORMAT))
 
+    # Checking no reason is asked for when the label cannot be read
     @patch("src.generation.rag_pipeline.ask_model")
     def test_no_reason_when_the_label_is_unreadable(self, fake_ask_model):
         fake_ask_model.return_value = "I am not sure"

@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
+# Re-running the example questions and saving the answers for offline mode
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cpu", action="store_true")

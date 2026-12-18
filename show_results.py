@@ -79,6 +79,7 @@ def gold_abstract_found_rate(results):
     return str(round(found_count / len(results) * 100, 1)) + "%"
 
 
+# Printing a section title between two lines
 def print_heading(title):
     print()
     print("=" * 90)
@@ -117,6 +118,7 @@ def print_main_table(test_runs):
     print("Times come from different Colab sessions for some rows, so compare them roughly.")
 
 
+# Printing precision, recall and F1 for each label
 def print_label_table(test_runs):
     rows = []
 
@@ -151,6 +153,7 @@ def print_confusion_matrices(test_runs):
             print(build_confusion_matrix(results).to_string())
 
 
+# Printing how often each setup hallucinated
 def print_hallucination_results():
     hallucination_file = load_json("hallucination_runs.json")
     if hallucination_file is None:
@@ -196,6 +199,7 @@ def print_hallucination_results():
         print("and Hybrid RAG is not.")
 
 
+# Printing all the result tables
 def main():
     test_runs = load_test_runs()
 

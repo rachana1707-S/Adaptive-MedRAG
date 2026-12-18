@@ -13,6 +13,7 @@ def adaptive_chunking(doc, tokenizer, nlp, max_tokens=256):
     source = doc["source"]
     chunks = []
 
+    # Counting the tokens in a piece of text
     def count_tokens(value):
         return len(tokenizer(
             value,
@@ -20,6 +21,7 @@ def adaptive_chunking(doc, tokenizer, nlp, max_tokens=256):
             truncation=False
         )["input_ids"])
 
+    # Saving a chunk if it is not empty
     def add_chunk(start, end, section_index):
         if start >= end or not text[start:end].strip():
             return

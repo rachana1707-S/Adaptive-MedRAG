@@ -21,6 +21,7 @@ DOCS = [
 ]
 
 
+# Fake retriever that returns the first top_k sample documents
 class FakeRetriever:
 
     def search(self, query, top_k=5):
@@ -28,8 +29,10 @@ class FakeRetriever:
         return DOCS[:top_k]
 
 
+# Tests for the explanation prompt
 class TestPrompt(unittest.TestCase):
 
+    # Checking the prompt has the instructions, numbered abstracts and question
     def test_prompt_has_instructions_evidence_and_question(self):
         prompt = build_explanation_prompt("Does treatment work?", DOCS)
         self.assertTrue(prompt.startswith(EXPLANATION_INSTRUCTIONS))
@@ -38,8 +41,10 @@ class TestPrompt(unittest.TestCase):
         self.assertNotIn(ONE_WORD_FORMAT, prompt)
 
 
+# Tests for cleaning up the generated answer
 class TestPostProcessing(unittest.TestCase):
 
+    # Checking an unfinished last sentence is cut off
     def test_trim_to_last_sentence(self):
         self.assertEqual(trim_to_last_sentence("One. Two."), "One. Two.")
         self.assertEqual(trim_to_last_sentence("One [1]. Two was cut"), "One [1].")
@@ -53,6 +58,7 @@ class TestPostProcessing(unittest.TestCase):
         text = "Treatment lowered blood pressure in older patients [1]."
         self.assertEqual(keep_supported_citations(text, DOCS), text)
 
+    # Checking citations to missing or unrelated abstracts are removed
     def test_unsupported_and_unknown_citations_are_removed(self):
         text = "Treatment lowered blood pressure [2]. Something else entirely [7]."
         self.assertEqual(keep_supported_citations(text, DOCS),
@@ -62,8 +68,10 @@ class TestPostProcessing(unittest.TestCase):
         self.assertEqual(keep_supported_citations("Lowered blood pressure [1, 2].", DOCS), "Lowered blood pressure [1].")
 
 
+# Tests for the full explain_question function
 class TestExplainQuestion(unittest.TestCase):
 
+    # Checking the answer is trimmed and only real citations are kept
     @patch("src.generation.explain.ask_model")
     def test_returns_trimmed_cited_answer(self, fake_ask_model):
         fake_ask_model.return_value = "Treatment lowered blood pressure [1]. And then"

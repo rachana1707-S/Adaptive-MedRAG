@@ -6,6 +6,7 @@ from src.retrieval.bm25 import BM25Retriever
 from tests.retrieval_helpers import check_results, question, sample_corpus
 
 
+# Checking BM25 returns all 3 documents in the right format with doc1 first
 def test_search_returns_all_documents_ranked(bm25):
     results = bm25.search(question, top_k=3)
 
@@ -44,6 +45,7 @@ def test_searches_the_title():
     assert BM25Retriever(corpus).search("melatonin", top_k=1)[0]["doc_id"] == "doc4"
 
 
+# Checking documents with a missing or empty title or text still work
 def test_handles_missing_title_or_text():
     corpus = {
         "a": {"text": "calcium intake"},

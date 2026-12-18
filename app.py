@@ -208,6 +208,7 @@ SCROLL_JS = """
 """
 
 
+# Reading the command line options
 def read_arguments():
     parser = argparse.ArgumentParser(description="Adaptive MedRAG demo app")
     parser.add_argument("--saved-only", action="store_true", help="show precomputed example answers only")
@@ -263,6 +264,7 @@ def build_app(pipeline, saved):
     live = pipeline is not None
     default_mode = next(label for label, value in MODES.items() if value == DEFAULTS["mode"])
 
+    # Getting the answer for one question (live model or saved example)
     def answer_entry(question, mode):
         entry = {"question": question, "result": None, "message": None, "show_no_rag": False}
         if live:
@@ -288,6 +290,7 @@ def build_app(pipeline, saved):
         return (render_conversation(history, pending_question=question), question,
                 gr.update(value="", interactive=False), gr.update(interactive=False))
 
+    # Adding the new answer to the chat and turning the buttons back on
     def finish(pending, history, mode):
         if pending:
             history = history + [answer_entry(pending, mode)]
@@ -334,6 +337,7 @@ def build_app(pipeline, saved):
     return app
 
 
+# Loading everything and starting the Gradio app
 def main():
     arguments = read_arguments()
 

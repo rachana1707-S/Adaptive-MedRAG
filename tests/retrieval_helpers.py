@@ -35,6 +35,7 @@ class FakeEmbedder:
     def __init__(self):
         self.encode_document_calls = 0
 
+    # Counting the vocabulary words and normalizing the vector
     def embed(self, text):
         words = re.findall(r"\w+", text.lower())
         vector = np.array([words.count(word) for word in self.vocabulary], dtype=float)

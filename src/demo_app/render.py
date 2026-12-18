@@ -30,6 +30,7 @@ def no_answer(result):
     return result["settings"]["mode"] == MODE_EXPLAIN and result["answer"].get("text") is None
 
 
+# Building the HTML for the answer
 def render_answer(result, show_no_rag=True):
     answer = result["answer"]
     reference = result.get("reference")
@@ -60,6 +61,7 @@ def render_answer(result, show_no_rag=True):
     return '<div class="mr">' + "".join(parts) + "</div>"
 
 
+# Highlighting the matched passage inside the abstract
 def highlight_passage(text, passage):
     start = text.find(passage) if passage and passage != text else -1
     if start == -1:
@@ -68,6 +70,7 @@ def highlight_passage(text, passage):
     return escape(text[:start]) + "<mark>" + escape(passage) + "</mark>" + escape(text[end:])
 
 
+# Building the HTML list of sources
 def render_sources(result):
     sources = result.get("sources") or []
     if not sources:
@@ -117,6 +120,7 @@ GENERATING = ('<div class="mr-overlay"><div class="mr-popup"><div class="mr-spin
               "<span>Generating answer...</span></div></div>")
 
 
+# Building the HTML for one question and answer in the chat
 def _turn(question, answer_html, sources_html=None, pending=False, sources_title="Sources"):
     parts = ['<div class="mr-turn' + (" pending" if pending else "") + '">',
              '<div class="mr-row"><span class="mr-avatar">' + USER_ICON + "</span>"

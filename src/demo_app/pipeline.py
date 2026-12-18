@@ -50,6 +50,7 @@ def normalize_question(question):
     return " ".join(question.lower().split())
 
 
+# Hashing the corpus and settings to check if the saved index is still valid
 def index_fingerprint(corpus, chunking, tokenizer_name):
     corpus_hash = hashlib.sha256()
     for doc_id, doc in corpus.items():
@@ -60,6 +61,7 @@ def index_fingerprint(corpus, chunking, tokenizer_name):
     return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
 
 
+# Loading the saved index, or None if it is missing or out of date
 def load_index(folder, fingerprint):
     try:
         with open(os.path.join(folder, "manifest.json"), encoding="utf-8") as file:
@@ -84,6 +86,7 @@ def save_index(folder, fingerprint, chunks, embeddings):
                    "embedding_model": EMBEDDING_MODEL}, file)
 
 
+# Splitting every abstract into chunks (whole, fixed or adaptive)
 def make_chunks(corpus, sections, chunking, tokenizer, nlp):
     from src.chunking.adaptive_chunking import adaptive_chunking
     from src.chunking.fixed_chunking import fixed_size_chunking
@@ -112,14 +115,17 @@ class Prefetched:
         return self.docs[:top_k]
 
 
+# Running the full app pipeline: retrieval, reranking and the language model
 class LivePipeline:
 
+    # Starting with an empty pipeline, the models are loaded later
     def __init__(self, index_dir=INDEX_DIR, log=print):
         self.index_dir = index_dir
         self.log = log
         self.indexes = {}
         self.loaded = False
 
+    # Loading the dataset and all the models
     def load(self):
         import spacy
         from datasets import load_dataset
@@ -153,6 +159,7 @@ class LivePipeline:
         self.loaded = True
         self.log(f"Ready on {self.model.device.type} in {time.perf_counter() - start:.0f} s.")
 
+    # Building or loading the search index for one chunking method
     def get_index(self, chunking):
         if chunking in self.indexes:
             return self.indexes[chunking]
@@ -183,6 +190,7 @@ class LivePipeline:
                                   "parents": parent_ids, "chunks": chunk_corpus}
         return self.indexes[chunking]
 
+    # Searching for the top abstracts for a question
     def retrieve(self, question, chunking, retrieval, rerank, top_k):
         from src.retrieval.chunked import search_chunked_documents
 
@@ -194,6 +202,7 @@ class LivePipeline:
                  "score": hit.get("retrieval_score", hit.get("score")),
                  "rerank_score": hit.get("rerank_score")} for hit in hits]
 
+    # Answering a question with the chosen settings
     def run(self, question, mode=DEFAULTS["mode"], chunking=DEFAULTS["chunking"],
             retrieval=DEFAULTS["retrieval"], rerank=DEFAULTS["rerank"], top_k=DEFAULTS["top_k"],
             compare_no_rag=DEFAULTS["compare_no_rag"]):

@@ -10,6 +10,7 @@ from tests.retrieval_helpers import question, sample_corpus
 
 # ---------------------------------------------------------------- Chunk corpus
 
+# Checking chunks get their parent title and map back to their document
 def test_build_chunk_corpus_copies_parent_title_and_maps_ids():
     chunks = [
         {"chunk_id": "doc1_0", "doc_id": "doc1", "text": "Vitamin D helps"},
@@ -25,6 +26,7 @@ def test_build_chunk_corpus_copies_parent_title_and_maps_ids():
 
 # ---------------------------------------------------------------- Metrics
 
+# Checking recall and nDCG are both 1 for a perfect ranking
 def test_metrics_for_a_perfect_ranking():
     relevant = {"doc1": 2}
     retrieved = ["doc1", "doc2", "doc3"]
@@ -43,6 +45,7 @@ def test_recall_at_k():
     assert recall_at_k(["doc1"], {}, 1) == 0.0
 
 
+# Checking nDCG against a value worked out by hand
 def test_ndcg_at_k_matches_a_hand_calculation():
     relevant = {"doc1": 2, "doc3": 1}
     retrieved = ["doc3", "doc2", "doc1"]

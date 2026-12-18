@@ -120,6 +120,7 @@ def run_cli():
     print("Times include only the label call; the reason is a second, separate call.")
 
 
+# Running the terminal demo with --cli, otherwise the app
 def main():
     if "--cli" in sys.argv:
         sys.argv.remove("--cli")

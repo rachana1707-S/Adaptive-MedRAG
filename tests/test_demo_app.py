@@ -37,6 +37,7 @@ class WordTokenizer:
         return {"input_ids": list(range(len(offsets))), "offset_mapping": offsets}
 
 
+# Fake retriever that returns a fixed list of results
 class ListRetriever:
     def __init__(self, results):
         self.results = results
@@ -51,12 +52,14 @@ class ScoreReranker:
     def __init__(self, scores):
         self.scores = scores
 
+    # Sorting the candidates by their fixed scores
     def rerank(self, query, candidates, top_k=10):
         ranked = sorted((dict(c, rerank_score=self.scores[c["chunk_id"]]) for c in candidates),
                         key=lambda c: -c["rerank_score"])
         return ranked[:top_k]
 
 
+# Making a fake answer result to test the rendering
 def make_result(mode=MODE_LABEL, text="It works [1].", label="yes"):
     answer = {"label": label, "reason": "<b>Because</b>."} if mode == MODE_LABEL else {"text": text, "cited_ranks": [1]}
     return {"question": "Q?", "answer": answer, "no_rag": {"label": "maybe", "reason": "Unclear."},
@@ -69,8 +72,10 @@ def make_result(mode=MODE_LABEL, text="It works [1].", label="yes"):
             "reference": {"pubid": "111", "gold_answer": "yes", "gold_doc_rank": 1}}
 
 
+# Tests for splitting the corpus into chunks
 class TestChunking(unittest.TestCase):
 
+    # Checking every chunk comes from its own document for all chunking methods
     def test_chunks_map_back_to_their_documents(self):
         nlp = spacy.blank("en")
         nlp.add_pipe("sentencizer")
@@ -84,6 +89,7 @@ class TestChunking(unittest.TestCase):
         self.assertEqual(len(make_chunks(CORPUS, SECTIONS, "whole", WordTokenizer(), nlp)), 2)
 
 
+# Tests for searching chunks and mapping them to documents
 class TestChunkedSearch(unittest.TestCase):
 
     def setUp(self):
@@ -94,14 +100,17 @@ class TestChunkedSearch(unittest.TestCase):
         hits = search_chunked_documents("q", self.retriever, self.parents, None, top_k=3, use_reranking=False)
         self.assertEqual([(h["doc_id"], h["chunk_id"], h["rank"]) for h in hits], [("A", "a1", 1), ("B", "b1", 2), ("C", "c1", 3)])
 
+    # Checking reranking changes the order before duplicates are removed
     def test_reranking_reorders_before_deduplication(self):
         reranker = ScoreReranker({"a1": 0.1, "a2": 0.9, "b1": 0.5, "c1": 2.0})
         hits = search_chunked_documents("q", self.retriever, self.parents, reranker, top_k=2, use_reranking=True)
         self.assertEqual([(h["doc_id"], h["chunk_id"]) for h in hits], [("C", "c1"), ("A", "a2")])
 
 
+# Tests for saving and loading the search index
 class TestIndexCache(unittest.TestCase):
 
+    # Checking the index can be saved, loaded and rejected when settings change
     def test_save_load_and_invalidate(self):
         chunks = [{"chunk_id": "1", "doc_id": "1", "text": "x"}, {"chunk_id": "2", "doc_id": "2", "text": "y"}]
         embeddings = np.eye(2, dtype=np.float32)
@@ -114,6 +123,7 @@ class TestIndexCache(unittest.TestCase):
             self.assertIsNone(load_index(folder, index_fingerprint(CORPUS, "fixed", "tok")))
             self.assertIsNone(load_index(os.path.join(folder, "missing"), fingerprint))
 
+    # Checking the fingerprint changes when the corpus or tokenizer changes
     def test_fingerprint_changes_with_corpus_and_config(self):
         base = index_fingerprint(CORPUS, "adaptive", "tok")
         changed = dict(CORPUS, **{"2": {"title": "", "text": "different"}})
@@ -125,12 +135,14 @@ class TestIndexCache(unittest.TestCase):
         self.assertEqual(Prefetched([1, 2, 3]).search("q", top_k=2), [1, 2])
 
 
+# Tests for the saved offline example answers
 class TestSavedExamples(unittest.TestCase):
 
     def setUp(self):
         os.chdir(REPO_ROOT)
         self.saved = load_saved_examples()
 
+    # Checking every saved example has answers for both modes
     def test_every_example_has_both_modes(self):
         self.assertEqual([e["question"] for e in self.saved["examples"]], [e["question"] for e in EXAMPLES])
         for example in self.saved["examples"]:
@@ -139,6 +151,7 @@ class TestSavedExamples(unittest.TestCase):
                 self.assertEqual(result["settings"]["mode"], mode)
                 self.assertTrue(result["sources"])
 
+    # Checking saved examples find their source abstract and match the expert answer
     def test_corpus_examples_retrieve_their_source_and_match_the_expert(self):
         for example in self.saved["examples"]:
             reference = example["results"][MODE_LABEL]["reference"]
@@ -155,8 +168,10 @@ class TestSavedExamples(unittest.TestCase):
 
 
 
+# Tests for the HTML rendering of answers and sources
 class TestRender(unittest.TestCase):
 
+    # Checking the yes/no answer is escaped and shows the no-RAG comparison
     def test_label_answer_escapes_and_shows_comparison(self):
         page = render_answer(make_result())
         self.assertIn("<strong>Yes</strong>", page)
@@ -168,6 +183,7 @@ class TestRender(unittest.TestCase):
         self.assertIn('<span class="mr-cite">[1]</span>', render_answer(make_result(MODE_EXPLAIN)))
         self.assertIn(NOT_ENOUGH_EVIDENCE, render_answer(make_result(MODE_EXPLAIN, text=None)))
 
+    # Checking sources are called closest matches only when no answer was given
     def test_sources_are_labelled_closest_matches_only_when_no_answer_was_generated(self):
         declined = render_conversation([{"question": "Q?", "result": make_result(MODE_EXPLAIN, text=None)}])
         self.assertIn(CLOSEST_MATCHES + "</div>", declined)
@@ -178,17 +194,20 @@ class TestRender(unittest.TestCase):
             self.assertIn("Sources</div>", answered)
             self.assertNotIn(CLOSEST_MATCHES_NOTE, answered)
 
+    # Checking the matched passage is highlighted in the source
     def test_sources_highlight_the_matched_passage(self):
         sources = render_sources(make_result(MODE_EXPLAIN))
         self.assertIn("<mark>matched part</mark>", sources)
         self.assertIn("PubMed 111", sources)
         self.assertIn("cited", sources)
 
+    # Checking the page does not show GPU or model names
     def test_no_hardware_or_model_details_on_the_page(self):
         page = render_answer(make_result()) + render_sources(make_result())
         for word in ["cuda", "GPU", "Qwen", "NVIDIA"]:
             self.assertNotIn(word, page)
 
+    # Checking the chat keeps questions in order and shows each state
     def test_conversation_keeps_order_and_states(self):
         self.assertIn("mr-empty", render_conversation([]))
         history = [{"question": "First <q>?", "result": make_result(MODE_EXPLAIN), "show_no_rag": False},
@@ -204,8 +223,10 @@ class TestRender(unittest.TestCase):
 
 
 
+# Tests for choosing between the app and the terminal demo
 class TestDemoEntryPoint(unittest.TestCase):
 
+    # Checking demo.py starts the right mode without loading torch
     def test_demo_routes_to_app_or_cli_without_importing_torch(self):
         code = ("import sys\n"
                 "from unittest.mock import patch\n"
@@ -221,8 +242,10 @@ class TestDemoEntryPoint(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr[-2000:])
 
 
+# Tests for the offline preview mode
 class TestOfflineMode(unittest.TestCase):
 
+    # Checking the offline page builds without loading torch
     def test_offline_page_builds_without_torch(self):
         code = ("import sys, app\n"
                 "from src.demo_app.saved import load_saved_examples\n"

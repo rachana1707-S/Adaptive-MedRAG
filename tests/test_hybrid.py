@@ -9,6 +9,7 @@ from src.retrieval.hybrid import HybridRetriever
 from tests.retrieval_helpers import FakeEmbedder, check_results, question, sample_corpus
 
 
+# Checking hybrid search returns all 3 documents in the right format with doc1 first
 def test_search_returns_all_documents_ranked(hybrid):
     results = hybrid.search(question, top_k=3)
 
@@ -84,6 +85,7 @@ def test_asks_each_method_for_enough_candidates(bm25, dense):
     assert calls == [10, 10]
 
 
+# Checking hybrid fails if BM25 and Dense use different documents
 def test_rejects_retrievers_with_different_corpora(bm25):
     other_dense = DenseRetriever({"x": {"title": "", "text": "calcium"}}, model=FakeEmbedder())
 

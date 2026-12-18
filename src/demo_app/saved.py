@@ -9,6 +9,7 @@ from src.demo_app.pipeline import normalize_question
 SAVED_EXAMPLES_PATH = os.path.join("app_data", "saved_examples.json")
 
 
+# Loading the saved example answers from the JSON file
 def load_saved_examples(path=SAVED_EXAMPLES_PATH):
     if not os.path.exists(path):
         return None
@@ -16,6 +17,7 @@ def load_saved_examples(path=SAVED_EXAMPLES_PATH):
         return json.load(file)
 
 
+# Finding the saved example that matches the question
 def find_saved_example(saved, question):
     if saved is None:
         return None

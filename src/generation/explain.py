@@ -24,6 +24,7 @@ CITATION = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 MIN_CITATION_OVERLAP = 0.3
 
 
+# Putting the instructions, numbered abstracts and question into one prompt
 def build_explanation_prompt(question, retrieved_docs):
     evidence_text = ""
     for doc in retrieved_docs:
@@ -32,6 +33,7 @@ def build_explanation_prompt(question, retrieved_docs):
     return EXPLANATION_INSTRUCTIONS + "\n\nAbstracts:\n" + evidence_text + "Question: " + question
 
 
+# Cutting off an unfinished sentence at the end
 def trim_to_last_sentence(text):
     text = text.strip()
     if text.endswith((".", "!", "?")):
@@ -52,6 +54,7 @@ def keep_supported_citations(answer_text, retrieved_docs):
     for sentence in re.split(r"(?<=[.!?])\s+", answer_text.strip()):
         words = content_words(CITATION.sub("", sentence))
 
+        # Keeping only the citations whose abstract shares enough words with the sentence
         def check(match):
             kept = []
             for number in match.group(1).split(","):
@@ -65,6 +68,7 @@ def keep_supported_citations(answer_text, retrieved_docs):
     return re.sub(r"\s+([.,;:])", r"\1", " ".join(sentences)).strip()
 
 
+# Getting the cited abstract numbers that actually exist
 def find_citations(answer_text, retrieved_docs):
     valid_ranks = {doc["rank"] for doc in retrieved_docs}
     cited = []
@@ -76,6 +80,7 @@ def find_citations(answer_text, retrieved_docs):
     return cited
 
 
+# Retrieving abstracts and generating an explained answer
 def explain_question(question, tokenizer, model, retriever, top_k=DEFAULT_TOP_K,
                      max_new_tokens=EXPLANATION_TOKEN_LIMIT):
     retrieval_start = time.perf_counter()

@@ -1,8 +1,5 @@
 """Tests for src/generation/explain.py. The language model is replaced with a fake."""
 
-import unittest
-from unittest.mock import patch
-
 from src.generation.explain import (
     EXPLANATION_INSTRUCTIONS,
     EXPLANATION_TOKEN_LIMIT,
@@ -30,61 +27,57 @@ class FakeRetriever:
 
 
 # Tests for the explanation prompt
-class TestPrompt(unittest.TestCase):
 
-    # Checking the prompt has the instructions, numbered abstracts and question
-    def test_prompt_has_instructions_evidence_and_question(self):
-        prompt = build_explanation_prompt("Does treatment work?", DOCS)
-        self.assertTrue(prompt.startswith(EXPLANATION_INSTRUCTIONS))
-        self.assertIn("[1] Treatment lowered blood pressure", prompt)
-        self.assertTrue(prompt.endswith("Question: Does treatment work?"))
-        self.assertNotIn(ONE_WORD_FORMAT, prompt)
+# Checking the prompt has the instructions, numbered abstracts and question
+def test_prompt_has_instructions_evidence_and_question():
+    prompt = build_explanation_prompt("Does treatment work?", DOCS)
+    assert prompt.startswith(EXPLANATION_INSTRUCTIONS)
+    assert "[1] Treatment lowered blood pressure" in prompt
+    assert prompt.endswith("Question: Does treatment work?")
+    assert ONE_WORD_FORMAT not in prompt
 
 
 # Tests for cleaning up the generated answer
-class TestPostProcessing(unittest.TestCase):
 
-    # Checking an unfinished last sentence is cut off
-    def test_trim_to_last_sentence(self):
-        self.assertEqual(trim_to_last_sentence("One. Two."), "One. Two.")
-        self.assertEqual(trim_to_last_sentence("One [1]. Two was cut"), "One [1].")
-        self.assertEqual(trim_to_last_sentence("no ending"), "no ending")
+# Checking an unfinished last sentence is cut off
+def test_trim_to_last_sentence():
+    assert trim_to_last_sentence("One. Two.") == "One. Two."
+    assert trim_to_last_sentence("One [1]. Two was cut") == "One [1]."
+    assert trim_to_last_sentence("no ending") == "no ending"
 
-    def test_find_citations(self):
-        self.assertEqual(find_citations("A [2]. B [1, 2].", DOCS), [2, 1])
-        self.assertEqual(find_citations("A [7].", DOCS), [])
 
-    def test_supported_citation_is_kept(self):
-        text = "Treatment lowered blood pressure in older patients [1]."
-        self.assertEqual(keep_supported_citations(text, DOCS), text)
+def test_find_citations():
+    assert find_citations("A [2]. B [1, 2].", DOCS) == [2, 1]
+    assert find_citations("A [7].", DOCS) == []
 
-    # Checking citations to missing or unrelated abstracts are removed
-    def test_unsupported_and_unknown_citations_are_removed(self):
-        text = "Treatment lowered blood pressure [2]. Something else entirely [7]."
-        self.assertEqual(keep_supported_citations(text, DOCS),
-                         "Treatment lowered blood pressure. Something else entirely.")
 
-    def test_group_keeps_only_supporting_numbers(self):
-        self.assertEqual(keep_supported_citations("Lowered blood pressure [1, 2].", DOCS), "Lowered blood pressure [1].")
+def test_supported_citation_is_kept():
+    text = "Treatment lowered blood pressure in older patients [1]."
+    assert keep_supported_citations(text, DOCS) == text
+
+
+# Checking citations to missing or unrelated abstracts are removed
+def test_unsupported_and_unknown_citations_are_removed():
+    text = "Treatment lowered blood pressure [2]. Something else entirely [7]."
+    assert keep_supported_citations(text, DOCS) == "Treatment lowered blood pressure. Something else entirely."
+
+
+def test_group_keeps_only_supporting_numbers():
+    assert keep_supported_citations("Lowered blood pressure [1, 2].", DOCS) == "Lowered blood pressure [1]."
 
 
 # Tests for the full explain_question function
-class TestExplainQuestion(unittest.TestCase):
 
-    # Checking the answer is trimmed and only real citations are kept
-    @patch("src.generation.explain.ask_model")
-    def test_returns_trimmed_cited_answer(self, fake_ask_model):
-        fake_ask_model.return_value = "Treatment lowered blood pressure [1]. And then"
-        retriever = FakeRetriever()
+# Checking the answer is trimmed and only real citations are kept
+def test_returns_trimmed_cited_answer(monkeypatch, fake_ask_model):
+    monkeypatch.setattr("src.generation.explain.ask_model", fake_ask_model)
+    fake_ask_model.replies = ["Treatment lowered blood pressure [1]. And then"]
+    retriever = FakeRetriever()
 
-        result = explain_question("Does treatment work?", "tokenizer", "model", retriever, top_k=2)
+    result = explain_question("Does treatment work?", "tokenizer", "model", retriever, top_k=2)
 
-        self.assertEqual(retriever.last_top_k, 2)
-        self.assertEqual(result["answer"], "Treatment lowered blood pressure [1].")
-        self.assertEqual(result["cited_ranks"], [1])
-        self.assertEqual([s["doc_id"] for s in result["sources"]], ["111", "222"])
-        self.assertEqual(fake_ask_model.call_args.kwargs["max_new_tokens"], EXPLANATION_TOKEN_LIMIT)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    assert retriever.last_top_k == 2
+    assert result["answer"] == "Treatment lowered blood pressure [1]."
+    assert result["cited_ranks"] == [1]
+    assert [s["doc_id"] for s in result["sources"]] == ["111", "222"]
+    assert fake_ask_model.calls[-1][1]["max_new_tokens"] == EXPLANATION_TOKEN_LIMIT

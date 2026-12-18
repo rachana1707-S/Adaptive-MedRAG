@@ -60,6 +60,7 @@ def print_answer(setup_name, result, gold_answer):
         print(textwrap.fill("Reason: " + result["reason"], width=100, subsequent_indent="        "))
 
 
+# Answering one question with and without RAG and printing both in the terminal
 def run_cli():
     from datasets import load_dataset
 

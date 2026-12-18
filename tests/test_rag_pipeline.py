@@ -58,6 +58,7 @@ class TestPrompts(unittest.TestCase):
             self.assertIn("Question: " + question, prompt)
             self.assertTrue(prompt.endswith(ONE_WORD_FORMAT))
 
+    # Checking the no-RAG prompt contains no abstract
     def test_no_rag_prompt_has_no_evidence(self):
         prompt = build_no_rag_prompt("Is it safe?")
         self.assertNotIn("Abstract", prompt)
@@ -69,6 +70,7 @@ class TestPrompts(unittest.TestCase):
         self.assertIn("[1] Treatment lowered blood pressure.", prompt)
         self.assertIn("[2] An unrelated study.", prompt)
 
+    # Checking the gold abstract's sections are joined into one abstract
     def test_gold_prompt_joins_abstract_sections(self):
         prompt = build_gold_abstract_prompt("q", ["Part one.", "Part two."])
         self.assertIn("Abstract: Part one. Part two.", prompt)
@@ -92,7 +94,7 @@ class TestCorpus(unittest.TestCase):
         self.assertEqual(corpus["123"]["text"], "Background. Results.")
         self.assertNotIn("X helps.", corpus["123"]["text"])
 
-
+# Tests for building the reason prompt and cleaning the reason
 class TestReasonHelpers(unittest.TestCase):
 
     # Checking the reason prompt only changes the last line
@@ -106,11 +108,12 @@ class TestReasonHelpers(unittest.TestCase):
             reason_prompt.replace("The answer is no. In one short sentence, explain why.", ONE_WORD_FORMAT),
             label_prompt,
         )
-
+    # Checking a prompt without the answer format line is rejected
     def test_reason_request_rejects_an_unknown_prompt(self):
         with self.assertRaises(ValueError):
             build_reason_request("A prompt with no answer format line.", "yes")
 
+    # Checking a "Yes," or "No." at the start of the reason is removed
     def test_clean_reason_drops_a_repeated_label(self):
         self.assertEqual(clean_reason("Yes, the study found it."), "the study found it.")
         self.assertEqual(clean_reason("No. The trial was negative"), "The trial was negative")
@@ -119,11 +122,13 @@ class TestReasonHelpers(unittest.TestCase):
         # "Not" begins with "No" but is part of the reason
         self.assertEqual(clean_reason("Not enough patients were studied."), "Not enough patients were studied.")
 
+    # Checking only the first sentence of the reason is kept
     def test_first_sentence_keeps_only_the_first(self):
         self.assertEqual(first_sentence("First point. Second point."), "First point.")
         self.assertEqual(first_sentence("Only one sentence"), "Only one sentence")
 
 
+# Tests for answer_question with a fake model
 class TestAnswerQuestion(unittest.TestCase):
 
     # Checking the no-RAG answer calls the model once with no sources

@@ -87,6 +87,7 @@ def print_heading(title):
     print("=" * 90)
 
 
+# Printing accuracy, macro F1, median time and retrieval rate for every setup
 def print_main_table(test_runs):
     rows = []
 
@@ -142,6 +143,7 @@ def print_label_table(test_runs):
     print("Recall: of all questions with this label, how many the model caught.")
 
 
+# Printing the confusion matrices for No-RAG and hybrid top 3
 def print_confusion_matrices(test_runs):
     print_heading("3. Confusion matrices (rows = correct answer, columns = model's answer)")
 

@@ -27,27 +27,34 @@ def make_result(gold_answer, prediction, response_time_ms=100):
     }
 
 
-class TestExtractLabel(unittest.TestCase):
+# Tests for reading yes, no or maybe out of the model's reply
 
-    # Checking that capitalised answers like Yes and No. are read correctly
-    def test_reads_capitalised_answers(self):
-        self.assertEqual(extract_label("Yes"), "yes")
-        self.assertEqual(extract_label("No."), "no")
-        self.assertEqual(extract_label("Maybe"), "maybe")
+# Checking that capitalised answers like Yes and No. are read correctly
+def test_reads_capitalised_answers():
+    assert extract_label("Yes") == "yes"
+    assert extract_label("No.") == "no"
+    assert extract_label("Maybe") == "maybe"
 
-    def test_ignores_punctuation_and_markdown(self):
-        self.assertEqual(extract_label("**No**"), "no")
-        self.assertEqual(extract_label("Answer: yes!"), "yes")
 
-    def test_does_not_mistake_similar_words_for_no(self):
-        # "not" and "know" contain "no" but are not the answer
-        self.assertEqual(extract_label("I do not know"), "unknown")
+# Checking that bold text and punctuation around the label are ignored
+def test_ignores_punctuation_and_markdown():
+    assert extract_label("**No**") == "no"
+    assert extract_label("Answer: yes!") == "yes"
 
-    def test_takes_the_first_label_in_the_text(self):
-        self.assertEqual(extract_label("Yes, not maybe"), "yes")
 
-    def test_empty_answer_is_unknown(self):
-        self.assertEqual(extract_label(""), "unknown")
+def test_does_not_mistake_similar_words_for_no():
+    # "not" and "know" contain "no" but are not the answer
+    assert extract_label("I do not know") == "unknown"
+
+
+# Checking that only the first label in the reply is used
+def test_takes_the_first_label_in_the_text():
+    assert extract_label("Yes, not maybe") == "yes"
+
+
+# Checking that an empty reply counts as unknown
+def test_empty_answer_is_unknown():
+    assert extract_label("") == "unknown"
 
 
 # Tests for accuracy and the always-yes baseline
@@ -74,11 +81,12 @@ def test_always_yes_baseline():
     assert calculate_always_yes_accuracy(results) == 0.5
 
 
-    def test_empty_results_give_zero(self):
-        self.assertEqual(calculate_accuracy([]), 0.0)
+# Checking that accuracy on no results is 0 instead of an error
+def test_empty_results_give_zero():
+    assert calculate_accuracy([]) == 0.0
 
 
-class TestLabelMetrics(unittest.TestCase):
+# Tests for precision, recall, F1 and macro F1
 
 @pytest.fixture
 def label_results():
@@ -115,15 +123,16 @@ def test_macro_f1_is_the_average_of_the_three_labels(label_results):
     assert macro_f1 == pytest.approx(1 / 3, abs=1e-7)
 
 
-class TestConfusionMatrixAndTime(unittest.TestCase):
+# Tests for the confusion matrix and median response time
 
-    def test_confusion_matrix_counts(self):
-        results = [
-            make_result("no", "yes"),
-            make_result("no", "yes"),
-            make_result("maybe", "unknown"),
-        ]
-        matrix = build_confusion_matrix(results)
+# Checking each gold and predicted pair is counted in the right cell
+def test_confusion_matrix_counts():
+    results = [
+        make_result("no", "yes"),
+        make_result("no", "yes"),
+        make_result("maybe", "unknown"),
+    ]
+    matrix = build_confusion_matrix(results)
 
     # rows are gold answers, columns are predictions
     assert matrix.loc["no", "yes"] == 2

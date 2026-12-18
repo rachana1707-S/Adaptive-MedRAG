@@ -42,6 +42,7 @@ def trim_to_last_sentence(text):
     return text if last_end == -1 else text[:last_end + 1]
 
 
+# Getting the longer words in a text to check if a citation matches
 def content_words(text):
     return set(re.findall(r"[a-z0-9][a-z0-9\-]{3,}", text.lower()))
 

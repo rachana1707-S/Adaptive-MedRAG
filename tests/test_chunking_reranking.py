@@ -17,6 +17,7 @@ from tests.test_demo_app import ListRetriever, WordTokenizer
 class CharTokenizer:
     """One token per non-space character, so a single long word exceeds the token limit."""
 
+    # Splitting text into one token per character
     def __call__(self, text, add_special_tokens=False, return_offsets_mapping=False, truncation=False):
         offsets = [(m.start(), m.end()) for m in re.finditer(r"\S", text)]
         return {"input_ids": list(range(len(offsets))), "offset_mapping": offsets}
@@ -25,10 +26,12 @@ class CharTokenizer:
 class FakeCrossEncoder:
     """Scores a passage from a fixed table, like CrossEncoder.predict."""
 
+    # Storing the score table and recording each call
     def __init__(self, scores):
         self.scores = scores
         self.calls = []
 
+    # Looking up the score for each passage
     def predict(self, pairs, batch_size=8, show_progress_bar=False):
         self.calls.append(pairs)
         return [self.scores[passage] for _, passage in pairs]
@@ -42,10 +45,12 @@ def nlp():
     return model
 
 
+# Counting the words in a text
 def n_tokens(text):
     return len(WordTokenizer()(text)["input_ids"])
 
 
+# Checking fixed chunks keep the size, overlap and original text
 def test_fixed_chunks_respect_size_overlap_and_preserve_text():
     text = "w0 w1 w2 w3 w4 w5 w6 w7 w8 w9"
     chunks = fixed_size_chunking({"doc_id": "7", "source": "pubmedqa", "text": text},
@@ -74,6 +79,7 @@ def test_fixed_chunking_edge_cases():
             fixed_size_chunking({"doc_id": "1", "source": "s", "text": "a b"}, tok, chunk_size=size, overlap=overlap)
 
 
+# Checking adaptive chunks stay under the token limit and inside sections
 def test_adaptive_chunks_stay_within_token_limit_and_sections(nlp):
     sections = ["One two. Three four five.", "Six seven eight nine ten eleven twelve thirteen. Fourteen."]
     text = " ".join(sections)
@@ -107,6 +113,7 @@ def test_adaptive_splits_oversized_word_and_skips_empty_text(nlp):
     assert len({c["chunk_id"] for c in chunks}) == len(chunks)
 
 
+# Checking the reranker sorts by score and breaks ties by the old rank
 def test_reranker_orders_by_score_breaks_ties_by_retrieval_rank_and_keeps_scores():
     model = FakeCrossEncoder({"T a": 1.0, "b": 3.0, "c": 1.0, "d": -2.0})
     candidates = [{"doc_id": "a", "title": "T", "text": "a", "score": 0.9, "rank": 1},
@@ -123,6 +130,7 @@ def test_reranker_orders_by_score_breaks_ties_by_retrieval_rank_and_keeps_scores
     assert candidates[0]["rank"] == 1 and "rerank_score" not in candidates[0]  # inputs not mutated
 
 
+# Checking the reranker with no candidates, NaN scores and candidate_k
 def test_reranker_edge_cases():
     model = FakeCrossEncoder({"x": math.nan, "y": 1.0, "z": 2.0})
     reranker = CrossEncoderReranker(model=model, candidate_k=2)

@@ -219,6 +219,7 @@ def read_arguments():
     return parser.parse_args()
 
 
+# Loading the live model, or None to use only the saved examples
 def load_pipeline(arguments):
     if arguments.saved_only:
         return None
@@ -245,15 +246,18 @@ QUESTIONS_ICON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" s
                   '<path d="M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.5-2.2 2-2.2 3.2M12 16.3h.01"/></svg>')
 
 
+# Building a sidebar card heading with an info tooltip
 def card_head(icon, title, tip):
     return ('<div class="mr-side-head">' + icon + title + ' <i class="mr-info">i<span class="mr-tip">' + tip
             + "</span></i></div>")
 
 
+# Building a small label with an info tooltip
 def label(text, tip):
     return '<div class="mr-label">' + text + ' <i class="mr-info">i<span class="mr-tip">' + tip + "</span></i></div>"
 
 
+# Building the Gradio page and connecting the buttons to the pipeline
 def build_app(pipeline, saved):
     import gradio as gr
 

@@ -17,10 +17,12 @@ SETTING_NAMES = {"adaptive": "Adaptive chunks", "fixed": "Fixed-size chunks", "w
                  "hybrid": "hybrid search", "bm25": "BM25 search", "dense": "dense search"}
 
 
+# Escaping text so it is shown as plain text, not HTML
 def escape(text):
     return html.escape(str(text))
 
 
+# Showing a time in seconds if it is over 1000 ms
 def format_ms(ms):
     return f"{ms / 1000:.1f} s" if ms >= 1000 else f"{ms} ms"
 
@@ -103,6 +105,7 @@ def render_sources(result):
     return "".join(parts)
 
 
+# Wrapping an SVG path in an icon of the given size
 def _icon(path, size=20):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{path}</svg>')

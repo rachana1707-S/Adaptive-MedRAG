@@ -1,3 +1,4 @@
+# Retrieval metrics (Recall@k and nDCG@k) and a function to score a retriever on many queries
 
 import numpy as np
 

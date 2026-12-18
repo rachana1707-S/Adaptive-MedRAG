@@ -31,6 +31,7 @@ class WordTokenizer:
     """Stands in for a Hugging Face fast tokenizer: one token per word."""
     name_or_path = "word-tokenizer"
 
+    # Splitting text into one token per word
     def __call__(self, text, add_special_tokens=False, return_offsets_mapping=False, truncation=False):
         offsets = [(m.start(), m.end()) for m in re.finditer(r"\S+", text)]
         return {"input_ids": list(range(len(offsets))), "offset_mapping": offsets}
@@ -38,9 +39,11 @@ class WordTokenizer:
 
 # Fake retriever that returns a fixed list of results
 class ListRetriever:
+    # Storing the fixed results
     def __init__(self, results):
         self.results = results
 
+    # Returning the first top_k results with their ranks
     def search(self, query, top_k=5):
         return [dict(r, rank=i) for i, r in enumerate(self.results[:top_k], start=1)]
 
@@ -48,6 +51,7 @@ class ListRetriever:
 class ScoreReranker:
     """Scores a candidate by a fixed table, like CrossEncoderReranker.rerank."""
 
+    # Storing the score table
     def __init__(self, scores):
         self.scores = scores
 
@@ -92,11 +96,13 @@ def test_chunks_map_back_to_their_documents():
 PARENTS = {"a1": "A", "a2": "A", "b1": "B", "c1": "C"}
 
 
+# Fake retriever returning four chunks from three documents
 @pytest.fixture
 def retriever():
     return ListRetriever([{"doc_id": c, "text": c, "score": 1.0} for c in ["a1", "a2", "b1", "c1"]])
 
 
+# Checking only the best chunk of each document is kept
 def test_keeps_best_chunk_per_parent_and_maps_ids(retriever):
     hits = search_chunked_documents("q", retriever, PARENTS, None, top_k=3, use_reranking=False)
     assert [(h["doc_id"], h["chunk_id"], h["rank"]) for h in hits] == [("A", "a1", 1), ("B", "b1", 2), ("C", "c1", 3)]
@@ -134,6 +140,7 @@ def test_fingerprint_changes_with_corpus_and_config():
     assert base == index_fingerprint(dict(CORPUS), "adaptive", "tok")
 
 
+# Checking Prefetched returns the first top_k documents
 def test_prefetched_returns_given_docs():
     assert Prefetched([1, 2, 3]).search("q", top_k=2) == [1, 2]
 
@@ -169,6 +176,7 @@ def test_corpus_examples_retrieve_their_source_and_match_the_expert(saved):
         assert example["results"][MODE_LABEL]["answer"]["label"] == reference["gold_answer"]
 
 
+# Checking saved examples are found even with different case or spaces
 def test_find_saved_example_ignores_case_and_spacing(saved):
     assert find_saved_example(saved, "  " + EXAMPLES[0]["question"].upper() + " ") is not None
     assert find_saved_example(saved, "Not an example?") is None
@@ -185,6 +193,7 @@ def test_label_answer_escapes_and_shows_comparison():
     assert "Without retrieval" not in render_answer(make_result(), show_no_rag=False)
 
 
+# Checking citations are shown and missing answers show a message
 def test_explanation_and_insufficient_evidence():
     assert '<span class="mr-cite">[1]</span>' in render_answer(make_result(MODE_EXPLAIN))
     assert NOT_ENOUGH_EVIDENCE in render_answer(make_result(MODE_EXPLAIN, text=None))

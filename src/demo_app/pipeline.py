@@ -46,6 +46,7 @@ EXAMPLES = [
 ]
 
 
+# Lowercasing and removing extra spaces so questions can be compared
 def normalize_question(question):
     return " ".join(question.lower().split())
 
@@ -75,6 +76,7 @@ def load_index(folder, fingerprint):
     return (chunks, embeddings) if len(chunks) == len(embeddings) else None
 
 
+# Saving the chunks and embeddings so they do not need to be built again
 def save_index(folder, fingerprint, chunks, embeddings):
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, "chunks.json"), "w", encoding="utf-8") as file:
@@ -108,9 +110,11 @@ def make_chunks(corpus, sections, chunking, tokenizer, nlp):
 class Prefetched:
     """Hands already-retrieved abstracts to answer_question / explain_question."""
 
+    # Storing the abstracts that were already retrieved
     def __init__(self, docs):
         self.docs = docs
 
+    # Returning the first top_k stored abstracts
     def search(self, query, top_k=5):
         return self.docs[:top_k]
 

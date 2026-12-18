@@ -21,6 +21,7 @@ DOCS = [
 # Fake retriever that returns the first top_k sample documents
 class FakeRetriever:
 
+    # Remembering top_k and returning that many documents
     def search(self, query, top_k=5):
         self.last_top_k = top_k
         return DOCS[:top_k]
@@ -46,11 +47,13 @@ def test_trim_to_last_sentence():
     assert trim_to_last_sentence("no ending") == "no ending"
 
 
+# Checking citation numbers are found and unknown ones are ignored
 def test_find_citations():
     assert find_citations("A [2]. B [1, 2].", DOCS) == [2, 1]
     assert find_citations("A [7].", DOCS) == []
 
 
+# Checking a citation that matches its abstract is kept
 def test_supported_citation_is_kept():
     text = "Treatment lowered blood pressure in older patients [1]."
     assert keep_supported_citations(text, DOCS) == text
@@ -62,6 +65,7 @@ def test_unsupported_and_unknown_citations_are_removed():
     assert keep_supported_citations(text, DOCS) == "Treatment lowered blood pressure. Something else entirely."
 
 
+# Checking only matching numbers are kept in a group like [1, 2]
 def test_group_keeps_only_supporting_numbers():
     assert keep_supported_citations("Lowered blood pressure [1, 2].", DOCS) == "Lowered blood pressure [1]."
 

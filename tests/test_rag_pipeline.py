@@ -27,6 +27,7 @@ from src.generation.rag_pipeline import (
 class FakeRetriever:
     # Stands in for a real retriever and returns two fixed abstracts
 
+    # Remembering the last top_k asked for
     def __init__(self):
         self.last_top_k = None
 

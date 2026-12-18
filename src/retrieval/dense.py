@@ -1,10 +1,13 @@
+# Dense search: turns documents and the question into embeddings and ranks them by cosine similarity
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
 
+# Embedding retriever built on a Sentence Transformer model
 class DenseRetriever:
 
+    # Embedding all documents once when the retriever is created
     def __init__(
         self,
         corpus,

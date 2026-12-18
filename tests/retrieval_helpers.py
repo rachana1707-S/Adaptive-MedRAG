@@ -32,6 +32,7 @@ class FakeEmbedder:
 
     vocabulary = ["vitamin", "calcium", "absorb", "fiber", "digestive", "exercise", "heart", "health"]
 
+    # Counting how many times documents are encoded
     def __init__(self):
         self.encode_document_calls = 0
 
@@ -42,10 +43,12 @@ class FakeEmbedder:
         norm = np.linalg.norm(vector)
         return vector / norm if norm else vector
 
+    # Embedding a list of documents
     def encode_document(self, texts, **kwargs):
         self.encode_document_calls += 1
         return np.array([self.embed(text) for text in texts])
 
+    # Embedding the question
     def encode_query(self, text, **kwargs):
         return self.embed(text)
 

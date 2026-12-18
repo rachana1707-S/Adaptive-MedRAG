@@ -1,9 +1,11 @@
+# BM25 keyword search: ranks documents by how well their words match the question
 
 import re
 import numpy as np
 from rank_bm25 import BM25Okapi
 
 
+# Keyword retriever built on rank_bm25
 class BM25Retriever:
 
     def __init__(self, corpus):

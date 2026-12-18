@@ -35,6 +35,7 @@ def test_metrics_for_a_perfect_ranking():
     assert abs(ndcg_at_k(retrieved, relevant, 3) - 1.0) < 1e-9
 
 
+# Checking Recall@k counts the relevant documents found
 def test_recall_at_k():
     relevant = {"doc1": 1, "doc3": 1, "doc2": 0}  # a score of 0 means not relevant
 
@@ -56,6 +57,7 @@ def test_ndcg_at_k_matches_a_hand_calculation():
     assert math.isclose(ndcg_at_k(retrieved, relevant, 3), dcg / idcg)
 
 
+# Checking nDCG for no matches, k of 0 and no relevant documents
 def test_ndcg_at_k_edge_cases():
     relevant = {"doc1": 2}
 
@@ -66,6 +68,7 @@ def test_ndcg_at_k_edge_cases():
     assert ndcg_at_k(["doc2", "doc1"], relevant, 2) < ndcg_at_k(["doc1", "doc2"], relevant, 2)
 
 
+# Checking every query with a question gets scored
 def test_evaluate_retriever_scores_each_known_query(bm25):
     queries = {"q1": question, "q2": "fiber and digestive health"}
     # "missing" has no question, so it is skipped

@@ -1,3 +1,5 @@
+# Adaptive chunking: splits an abstract into chunks along sentence and section boundaries
+
 import re
 
 # Sentence-aware and section-aware adaptive chunking

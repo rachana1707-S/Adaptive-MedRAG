@@ -1,3 +1,5 @@
+# Fixed-size chunking: splits a document into equal token windows that overlap a little
+
 # Split a document into fixed-size token windows
 def fixed_size_chunking(doc, tokenizer, chunk_size=256, overlap=50):
     if chunk_size <= 0:

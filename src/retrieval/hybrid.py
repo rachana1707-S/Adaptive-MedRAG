@@ -1,6 +1,9 @@
+# Hybrid search: combines the BM25 and dense rankings using reciprocal rank fusion (RRF)
 
+# Retriever that merges BM25 and dense results
 class HybridRetriever:
 
+    # Setting up the two retrievers and the fusion settings
     def __init__(
         self,
         bm25_retriever,

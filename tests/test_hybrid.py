@@ -17,6 +17,7 @@ def test_search_returns_all_documents_ranked(hybrid):
     assert results[0]["doc_id"] == "doc1"
 
 
+# Checking top_k controls how many results come back
 def test_top_k_limits_the_number_of_results(hybrid):
     assert len(hybrid.search(question, top_k=1)) == 1
     assert len(hybrid.search(question, top_k=2)) == 2
@@ -24,16 +25,19 @@ def test_top_k_limits_the_number_of_results(hybrid):
     assert len(hybrid.search(question, top_k=10)) == len(sample_corpus)
 
 
+# Checking top_k of 0 or less returns an empty list
 @pytest.mark.parametrize("top_k", [0, -1])
 def test_non_positive_top_k_returns_nothing(hybrid, top_k):
     assert hybrid.search(question, top_k=top_k) == []
 
 
+# Checking each question finds the document about it
 def test_each_query_finds_its_matching_document(hybrid):
     assert hybrid.search("fiber and digestive health", top_k=1)[0]["doc_id"] == "doc2"
     assert hybrid.search("exercise for the heart", top_k=1)[0]["doc_id"] == "doc3"
 
 
+# Checking the RRF score is worked out correctly
 def test_rrf_score_formula(hybrid):
     fused = dict(hybrid.reciprocal_rank_fusion(
         [{"doc_id": "a"}, {"doc_id": "b"}],
@@ -46,6 +50,7 @@ def test_rrf_score_formula(hybrid):
     assert math.isclose(fused["c"], 1 / 62)
 
 
+# Checking documents found by both methods rank highest
 def test_rrf_prefers_documents_found_by_both_methods(hybrid):
     ranked = hybrid.reciprocal_rank_fusion(
         [{"doc_id": "z"}, {"doc_id": "both"}],
@@ -62,6 +67,7 @@ def test_score_is_the_rrf_score(hybrid):
     assert math.isclose(top["score"], 2 / 61)
 
 
+# Checking each method is asked for enough candidates
 def test_asks_each_method_for_enough_candidates(bm25, dense):
     calls = []
 
@@ -71,6 +77,7 @@ def test_asks_each_method_for_enough_candidates(bm25, dense):
             self.retriever = retriever
             self.corpus = retriever.corpus
 
+        # Recording top_k and passing the search on
         def search(self, query, top_k=5):
             calls.append(top_k)
             return self.retriever.search(query, top_k=top_k)
